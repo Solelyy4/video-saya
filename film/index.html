@@ -3,228 +3,699 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920, height=1080">
-<title>Buat video tanpa browser</title>
+<title>SI BULAT — filem pendek 3D</title>
 <style>
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: #0a0f1c; }
+  html, body { margin: 0; background: #4fb8f5; }
   #root {
     position: relative; width: 1920px; height: 1080px; overflow: hidden;
-    background: #0a0f1c; color: #f4f1ea; font-family: Inter, sans-serif;
+    background: #4fb8f5; font-family: Nunito, sans-serif;
   }
-  .clip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
-  .inner { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    perspective: 1600px; perspective-origin: 75% 45%; transform-origin: 1390px 700px; }
+  .layer { position: absolute; left: 0; top: 0; width: 4800px; height: 1080px; }
 
-  /* background */
-  #bg { background: radial-gradient(1200px 800px at 15% 10%, #16203a 0%, #0a0f1c 62%); }
-  .grid {
-    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
-    background-size: 96px 96px;
-  }
-  .blob { position: absolute; border-radius: 50%; }
-  #blob1 {
-    left: -300px; top: -300px; width: 1000px; height: 1000px;
-    background: radial-gradient(circle, rgba(255,77,46,0.42) 0%, rgba(255,77,46,0) 68%);
-  }
-  #blob2 {
-    left: 1220px; top: 300px; width: 1000px; height: 1000px;
-    background: radial-gradient(circle, rgba(78,124,255,0.38) 0%, rgba(78,124,255,0) 68%);
-  }
+  /* ---------- langit, matahari ---------- */
+  #sky { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 1;
+    background: linear-gradient(180deg, #45b4f4 0%, #86d8ff 38%, #cdf1ff 66%, #fff2c7 100%); }
+  #sunGlow { position: absolute; left: 1330px; top: -110px; width: 720px; height: 720px; z-index: 2;
+    background: radial-gradient(circle, rgba(255,244,180,0.85) 0%, rgba(255,224,120,0.42) 36%, rgba(255,224,120,0) 70%); }
+  #sun { position: absolute; left: 1595px; top: 150px; width: 190px; height: 190px; z-index: 2;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #fffef0 0%, #ffe987 42%, #ffc93c 78%, #ffb020 100%); }
 
-  .kicker {
-    position: absolute; left: 140px; margin: 0;
-    font-family: 'JetBrains Mono', monospace; font-size: 30px;
-    letter-spacing: 8px; color: #ff8b6e;
-  }
+  /* ---------- gunung ---------- */
+  #mountains { z-index: 3; }
 
-  /* scene 1 */
-  #k1 { top: 250px; }
-  .hero {
-    position: absolute; left: 132px; margin: 0; font-weight: 800;
-    font-size: 190px; line-height: 1.02; letter-spacing: -0.035em; color: #f4f1ea;
-  }
-  #h1a { top: 310px; }
-  #h1b { top: 500px; color: #ff4d2e; }
-  #rule1 {
-    position: absolute; left: 140px; top: 772px; width: 560px; height: 8px;
-    border-radius: 4px; background: #c8ff3d; transform-origin: 0 50%;
-  }
-  #sub1 {
-    position: absolute; left: 140px; top: 812px; margin: 0;
-    font-family: 'JetBrains Mono', monospace; font-size: 34px;
-    color: #9aa3b8; letter-spacing: 1px;
-  }
+  /* ---------- awan ---------- */
+  #clouds { z-index: 4; }
+  .cloud { position: absolute; height: 84px; border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff 0%, #e2edff 100%); }
+  .cloud i { position: absolute; border-radius: 50%;
+    background: linear-gradient(180deg, #ffffff 0%, #e6f0ff 100%); }
+  .cloud .c1 { width: 46%; height: 150%; left: 14%; top: -78%; }
+  .cloud .c2 { width: 34%; height: 112%; left: 48%; top: -50%; }
+  .cloud .c3 { width: 24%; height: 80%; left: 4%; top: -24%; }
+  #cl1 { left: 180px; top: 150px; width: 300px; }
+  #cl2 { left: 880px; top: 250px; width: 230px; }
+  #cl3 { left: 1460px; top: 118px; width: 360px; }
+  #cl4 { left: 2280px; top: 205px; width: 280px; }
+  #cl5 { left: 2960px; top: 130px; width: 330px; }
+  #cl6 { left: 3740px; top: 235px; width: 260px; }
+  #cl7 { left: 4280px; top: 140px; width: 310px; }
 
-  /* scene 2 */
-  #k2 { top: 132px; }
-  .cards { position: absolute; left: 140px; top: 300px; width: 1640px; height: 520px; }
-  .card {
-    position: absolute; top: 0; width: 500px; height: 500px; border-radius: 28px;
-    padding: 44px 42px; background: rgba(255,255,255,0.045);
-    border: 2px solid rgba(255,255,255,0.10);
-  }
-  #c1 { left: 0; }
-  #c2 { left: 570px; }
-  #c3 { left: 1140px; }
-  .card .num {
-    font-family: 'JetBrains Mono', monospace; font-size: 26px;
-    color: #ff8b6e; letter-spacing: 4px;
-  }
-  .card h2 { margin: 140px 0 18px 0; font-size: 64px; letter-spacing: -0.02em; white-space: nowrap; color: #f4f1ea; }
-  .card p { margin: 0; font-size: 32px; color: #9aa3b8; line-height: 1.35; }
+  /* ---------- bukit jauh ---------- */
+  #farHills { z-index: 5; }
+  .hill { position: absolute; border-radius: 50%; }
+  #fh1 { left: -380px; top: 560px; width: 1800px; height: 900px;
+    background: linear-gradient(180deg, #b4e6e0 0%, #8dd3cf 60%, #7fc9c8 100%); }
+  #fh2 { left: 940px; top: 600px; width: 2000px; height: 900px;
+    background: linear-gradient(180deg, #bfeae2 0%, #93d6d2 60%, #86cfcf 100%); }
+  #fh3 { left: 2460px; top: 560px; width: 2200px; height: 900px;
+    background: linear-gradient(180deg, #b4e6e0 0%, #8dd3cf 60%, #7fc9c8 100%); }
 
-  /* scene 3 */
-  #term {
-    position: absolute; left: 240px; top: 200px; width: 1440px; height: 680px;
-    border-radius: 26px; background: #0d1424; border: 2px solid rgba(255,255,255,0.12);
-    overflow: hidden; box-shadow: 0 50px 120px rgba(0,0,0,0.5);
-  }
-  .bar { position: relative; height: 74px; background: rgba(255,255,255,0.05); border-bottom: 2px solid rgba(255,255,255,0.08); }
-  .bar i { position: absolute; top: 28px; width: 18px; height: 18px; border-radius: 50%; }
-  .bar i:nth-child(1) { left: 34px; background: #ff5f57; }
-  .bar i:nth-child(2) { left: 66px; background: #febc2e; }
-  .bar i:nth-child(3) { left: 98px; background: #28c840; }
-  .bar span {
-    position: absolute; left: 150px; right: 150px; top: 21px; text-align: center;
-    font-family: 'JetBrains Mono', monospace; font-size: 28px; color: #9aa3b8;
-  }
-  .code { padding: 52px 70px; font-family: 'JetBrains Mono', monospace; font-size: 40px; line-height: 1.9; }
-  .ln { color: #e8ecf5; white-space: nowrap; }
-  .ps { color: #c8ff3d; }
-  .ok { color: #c8ff3d; }
-  .dim { color: #7c8599; }
-  .lime { color: #c8ff3d; }
+  /* ---------- bukit sederhana ---------- */
+  #midHills { z-index: 6; }
+  #mh1 { left: -300px; top: 660px; width: 1700px; height: 900px;
+    background: linear-gradient(180deg, #86da96 0%, #62c482 55%, #4fb577 100%); }
+  #mh2 { left: 820px; top: 700px; width: 1900px; height: 900px;
+    background: linear-gradient(180deg, #8fde9a 0%, #68c886 55%, #55ba7c 100%); }
+  #mh3 { left: 2320px; top: 665px; width: 1900px; height: 900px;
+    background: linear-gradient(180deg, #86da96 0%, #62c482 55%, #4fb577 100%); }
+  #mh4 { left: 3760px; top: 705px; width: 1700px; height: 900px;
+    background: linear-gradient(180deg, #8fde9a 0%, #68c886 55%, #55ba7c 100%); }
 
-  /* scene 4 */
-  #e1 {
-    position: absolute; left: 140px; top: 290px; margin: 0; font-weight: 900;
-    font-size: 300px; line-height: 1; letter-spacing: -0.04em; color: #f4f1ea;
+  /* ---------- tanah dekat + hiasan ---------- */
+  #nearGroup { z-index: 7; }
+  #nearGround { left: -600px; top: 790px; width: 4600px; height: 1100px;
+    background: linear-gradient(180deg, #96e37f 0%, #6fd066 42%, #50b95a 100%); }
+  .bush { position: absolute; width: 200px; height: 110px; border-radius: 50%;
+    background: radial-gradient(ellipse at 38% 28%, #8fe07a 0%, #57b862 55%, #3d9952 100%); }
+  .tree { position: absolute; width: 220px; height: 360px; transform-origin: 50% 100%; }
+  .tree .trunk { position: absolute; left: 88px; top: 215px; width: 46px; height: 150px;
+    border-radius: 16px; background: linear-gradient(90deg, #c1834c 0%, #9a5f31 60%, #7d4a24 100%); }
+  .tree .t1 { position: absolute; left: 6px; top: 128px; width: 112px; height: 112px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #86dd78 0%, #46ad60 60%, #33904e 100%); }
+  .tree .t2 { position: absolute; left: 118px; top: 138px; width: 94px; height: 94px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #7dd673 0%, #3fa55a 60%, #2f8949 100%); }
+  .tree .t3 { position: absolute; left: 34px; top: 26px; width: 154px; height: 154px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #93e483 0%, #4db665 58%, #359450 100%); }
+  .flower { position: absolute; width: 60px; height: 96px; }
+  .flower .stem { position: absolute; left: 27px; top: 30px; width: 7px; height: 66px; border-radius: 4px;
+    background: linear-gradient(180deg, #4aa85a 0%, #2f8446 100%); }
+  .flower .petal { position: absolute; left: 8px; top: 0; width: 46px; height: 46px; border-radius: 50%; }
+  .flower .center { position: absolute; left: 22px; top: 14px; width: 18px; height: 18px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff3a6 0%, #ffcb2e 100%); }
+  .pink .petal { background: radial-gradient(circle at 38% 32%, #ffc2d4 0%, #ff7fa6 70%); }
+  .white .petal { background: radial-gradient(circle at 38% 32%, #ffffff 0%, #dfe9ff 70%); }
+
+  /* ---------- renda depan (bingkai) ---------- */
+  #fg { z-index: 14; }
+  .fgBush { position: absolute; border-radius: 50%; }
+  #fg1 { left: -150px; top: 930px; width: 560px; height: 300px;
+    background: radial-gradient(ellipse at 45% 25%, #5cc067 0%, #2f8f4a 60%, #226e3a 100%); }
+  #fg2 { left: 1540px; top: 950px; width: 580px; height: 300px;
+    background: radial-gradient(ellipse at 45% 25%, #5cc067 0%, #2f8f4a 60%, #226e3a 100%); }
+
+  /* ---------- cahaya senja ---------- */
+  #sunset { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 16; opacity: 0;
+    background: linear-gradient(180deg, rgba(255,105,80,0.62) 0%, rgba(255,150,70,0.44) 45%, rgba(255,214,110,0.30) 100%); }
+
+  /* ---------- bayang & watak ---------- */
+  #shadow { position: absolute; left: 850px; top: 878px; width: 220px; height: 56px; z-index: 8;
+    opacity: 0; transform-origin: 50% 50%;
+    background: radial-gradient(ellipse at center, rgba(20,55,30,0.52) 0%, rgba(20,55,30,0.28) 45%, rgba(20,55,30,0) 72%); }
+
+  #bulat { position: absolute; left: 810px; top: 588px; width: 300px; height: 320px; z-index: 11;
+    opacity: 0; transform-origin: 50% 100%; }
+  #bulat .foot { position: absolute; top: 276px; width: 78px; height: 36px; border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 30%, #b06a36 0%, #7d4a22 60%, #5e3416 100%); }
+  #bulat .fL { left: 30px; }
+  #bulat .fR { left: 192px; }
+  #bulat .arm { position: absolute; top: 108px; width: 50px; height: 98px; border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 28%, #ffc35a 0%, #f08a17 60%, #c95a06 100%);
+    transform-origin: 50% 14%; }
+  #armL { left: -8px; transform: rotate(-22deg); }
+  #armR { left: 258px; transform: rotate(22deg); }
+  #body { position: absolute; left: 20px; top: 30px; width: 260px; height: 250px; border-radius: 50%;
+    background: radial-gradient(circle at 34% 28%, #ffe08c 0%, #ffae32 40%, #f08118 74%, #c95a06 100%); }
+  #gloss { position: absolute; left: 38px; top: 26px; width: 74px; height: 46px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 70%); }
+  .eye { position: absolute; top: 80px; width: 64px; height: 74px; border-radius: 50%;
+    background: radial-gradient(circle at 42% 34%, #ffffff 0%, #e9eefc 100%); transform-origin: 50% 55%; }
+  #eyeL { left: 56px; }
+  #eyeR { left: 140px; }
+  .pupil { position: absolute; left: 19px; top: 24px; width: 27px; height: 31px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #4a3566 0%, #271a3a 70%); }
+  .pupil i { position: absolute; left: 5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: #ffffff; }
+  .cheek { position: absolute; top: 148px; width: 48px; height: 32px; border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255,92,92,0.72) 0%, rgba(255,92,92,0) 72%); }
+  #cheekL { left: 26px; }
+  #cheekR { left: 186px; }
+  #mouth { position: absolute; left: 104px; top: 148px; width: 52px; height: 28px;
+    border-bottom: 8px solid #7a3412; border-left: 8px solid transparent; border-right: 8px solid transparent;
+    border-radius: 50%; }
+  #mouthO { position: absolute; left: 100px; top: 138px; width: 60px; height: 56px; border-radius: 50%;
+    background: #6d2a0c; overflow: hidden; opacity: 0; transform-origin: 50% 60%; }
+  #mouthO .tongue { position: absolute; left: 11px; top: 30px; width: 38px; height: 26px; border-radius: 50%;
+    background: #ff6b81; }
+  #sprout { position: absolute; left: 126px; top: 0; width: 48px; height: 46px; transform-origin: 50% 100%; }
+  #sprout .stem { position: absolute; left: 21px; top: 10px; width: 7px; height: 36px; border-radius: 4px;
+    background: linear-gradient(180deg, #4fb45a 0%, #2f7d3a 100%); }
+  #sprout .leaf { position: absolute; width: 32px; height: 17px; border-radius: 50%;
+    background: radial-gradient(ellipse at 35% 30%, #8ee27c 0%, #3fa657 70%); }
+  #sprout .lfL { left: -8px; top: 12px; transform: rotate(-34deg); }
+  #sprout .lfR { left: 24px; top: 6px; transform: rotate(-30deg); }
+  #bang { position: absolute; left: 1002px; top: 512px; z-index: 12; font-family: Outfit, sans-serif;
+    font-weight: 900; font-size: 130px; color: #ffd23f; opacity: 0;
+    text-shadow: 0 4px 0 #c2570a, 0 10px 18px rgba(120,50,0,0.35); transform-origin: 50% 100%; }
+
+  /* ---------- bintang ---------- */
+  #star { position: absolute; left: 0; top: 0; width: 170px; height: 170px; z-index: 12; opacity: 0; }
+  #star .glow { position: absolute; left: -75px; top: -75px; width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,236,140,0.9) 0%, rgba(255,214,80,0.4) 40%, rgba(255,214,80,0) 70%); }
+  #star svg { position: absolute; left: 0; top: 0; width: 170px; height: 170px; }
+
+  /* ---------- zarah ---------- */
+  #fx { z-index: 13; }
+  .bx { position: absolute; left: 0; top: 0; width: 28px; height: 28px; opacity: 0; border-radius: 7px;
+    background: radial-gradient(circle at 35% 35%, #fffbe0 0%, #ffe36b 45%, #ffb020 100%); }
+  .sp { position: absolute; width: 18px; height: 18px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle at 38% 32%, #ffffff 0%, #ffe36b 55%, #ffb020 100%); }
+  .ff { position: absolute; width: 14px; height: 14px; border-radius: 50%; opacity: 0;
+    background: radial-gradient(circle, rgba(255,246,170,1) 0%, rgba(255,220,90,0.6) 55%, rgba(255,220,90,0) 100%); }
+  #sp1 { left: 1240px; top: 170px; } #sp2 { left: 1600px; top: 150px; }
+  #sp3 { left: 1680px; top: 300px; } #sp4 { left: 1260px; top: 330px; }
+  #sp5 { left: 1500px; top: 100px; } #sp6 { left: 1735px; top: 220px; }
+  #sp7 { left: 1195px; top: 245px; } #sp8 { left: 1560px; top: 365px; }
+  #ff1 { left: 380px; top: 760px; } #ff2 { left: 620px; top: 690px; }
+  #ff3 { left: 840px; top: 800px; } #ff4 { left: 1120px; top: 720px; }
+  #ff5 { left: 1260px; top: 860px; } #ff6 { left: 560px; top: 880px; }
+  #ff7 { left: 1500px; top: 780px; } #ff8 { left: 1720px; top: 840px; }
+  #ff9 { left: 980px; top: 660px; } #ff10 { left: 300px; top: 880px; }
+
+  /* ---------- sari kata ---------- */
+  #capWrap { position: absolute; left: 0; top: 924px; width: 1920px; height: 120px; z-index: 20; text-align: center; }
+  .cap { display: inline-block; opacity: 0; background: #fffdf4; border: 5px solid #22335c;
+    border-radius: 48px; padding: 20px 46px; font-weight: 800; font-size: 40px; line-height: 1.2;
+    color: #22335c; box-shadow: 0 10px 0 rgba(20,35,80,0.2); transform-origin: 50% 100%; }
+
+  /* ---------- tajuk ---------- */
+  #titleCard { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 35;
+    perspective: 1200px; }
+  #kicker { position: absolute; left: 0; top: 170px; width: 1920px; text-align: center; }
+  #kicker span { display: inline-block; background: rgba(255,255,255,0.92); color: #e85d04;
+    font-family: Outfit, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 6px;
+    padding: 14px 38px; border-radius: 999px; box-shadow: 0 8px 0 rgba(20,60,100,0.18); }
+  #titleTilt { position: absolute; left: 0; top: 300px; width: 1920px; text-align: center;
+    transform-origin: 50% 50%; }
+  #titleText { font-family: 'Archivo Black', Outfit, sans-serif; font-weight: 900; font-size: 224px;
+    line-height: 1; letter-spacing: 4px; white-space: nowrap; }
+  #titleText .ltr { display: inline-block; color: #ffffff;
+    text-shadow: 0 3px 0 #1d3270, 0 6px 0 #1a2c66, 0 9px 0 #17275c, 0 12px 0 #142252, 0 15px 0 #111d48,
+      0 22px 26px rgba(10,25,70,0.38); }
+  #titleText .hot { color: #ffd23f;
+    text-shadow: 0 3px 0 #c2570a, 0 6px 0 #b04e08, 0 9px 0 #9e4506, 0 12px 0 #8c3c04, 0 15px 0 #7a3403,
+      0 22px 26px rgba(90,40,0,0.38); }
+  #titleSub { position: absolute; left: 0; top: 645px; width: 1920px; text-align: center;
+    font-family: Nunito, sans-serif; font-weight: 800; font-size: 46px; color: #123a56; }
+
+  /* ---------- penutup ---------- */
+  #endShade { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 25; opacity: 0;
+    background: radial-gradient(ellipse at 50% 46%, rgba(10,14,34,0.74) 0%, rgba(10,14,34,0.58) 55%, rgba(10,14,34,0.38) 100%); }
+  #endCard { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 30; text-align: center; perspective: 900px; }
+  #tamat { position: absolute; left: 0; top: 280px; width: 1920px; font-family: 'Archivo Black', Outfit, sans-serif;
+    font-weight: 900; font-size: 236px; letter-spacing: 14px; color: #fff;
+    text-shadow: 0 4px 0 #b23a1e, 0 8px 0 #a3331a, 0 12px 0 #8e2b14, 0 17px 0 #7e2412, 0 28px 34px rgba(0,0,0,0.5);
   }
-  #e2 {
-    position: absolute; left: 148px; top: 652px; width: 900px; height: 12px;
-    border-radius: 6px; background: #ff4d2e; transform-origin: 0 50%;
-  }
-  #e3 {
-    position: absolute; left: 148px; top: 712px; margin: 0;
-    font-size: 44px; color: #c9cfdd;
-  }
-  #e3 code { font-family: 'JetBrains Mono', monospace; color: #ff8b6e; font-size: 42px; }
-  #e4 {
-    position: absolute; left: 148px; top: 804px; margin: 0;
-    font-family: 'JetBrains Mono', monospace; font-size: 28px; color: #7c8599; letter-spacing: 1px;
-  }
+  #endSub { position: absolute; left: 0; top: 608px; width: 1920px; font-family: Outfit, sans-serif;
+    font-weight: 800; font-size: 46px; letter-spacing: 10px; color: #ffd23f; }
+  #endCred { position: absolute; left: 0; top: 690px; width: 1920px; font-family: Nunito, sans-serif;
+    font-weight: 700; font-size: 32px; color: #e8ecf5; }
+  #black { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 99; opacity: 0; background: #070b16; }
 </style>
 <script src="gsap.min.js"></script>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1920" data-height="1080" data-fps="30">
+<div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080" data-fps="60">
+  <div id="world">
+    <div id="sky"></div>
+    <div id="sunGlow"></div>
+    <div id="sun"></div>
 
-  <div class="clip" id="bg" data-start="0" data-duration="18" data-track-index="0">
-    <div class="grid"></div>
-    <div class="blob" id="blob1"></div>
-    <div class="blob" id="blob2"></div>
-  </div>
-
-  <div class="clip" id="s1" data-start="0" data-duration="4" data-track-index="1">
-    <div class="inner" id="in1">
-      <p class="kicker" id="k1">VIDEO DARI HTML</p>
-      <h1 class="hero" id="h1a">Buat video</h1>
-      <h1 class="hero" id="h1b">tanpa browser.</h1>
-      <div id="rule1"></div>
-      <p id="sub1">bloodmotion · 1080p · 30fps</p>
+    <div class="layer" id="mountains">
+      <svg width="4800" height="1080" viewBox="0 0 4800 1080">
+        <defs>
+          <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c6ddff"/><stop offset="1" stop-color="#8fb6ee"/>
+          </linearGradient>
+        </defs>
+        <polygon points="420,700 760,380 1060,640 1180,700" fill="url(#mg)"/>
+        <polygon points="760,380 700,440 760,430 820,448 800,452 765,438" fill="#ffffff"/>
+        <polygon points="1250,700 1620,300 2020,700" fill="url(#mg)"/>
+        <polygon points="1620,300 1550,382 1612,362 1664,392 1700,372" fill="#ffffff"/>
+        <polygon points="2700,700 3050,410 3360,700" fill="url(#mg)"/>
+        <polygon points="3050,410 2990,470 3046,458 3092,482 3118,462" fill="#ffffff"/>
+        <polygon points="3850,700 4200,340 4560,700" fill="url(#mg)"/>
+        <polygon points="4200,340 4136,404 4196,388 4246,414 4282,390" fill="#ffffff"/>
+      </svg>
     </div>
-  </div>
 
-  <div class="clip" id="s2" data-start="4" data-duration="5" data-track-index="1">
-    <div class="inner" id="in2">
-      <p class="kicker" id="k2">APA YANG ANDA TULIS</p>
-      <div class="cards">
-        <div class="card" id="c1"><span class="num">01</span><h2>HTML + CSS</h2><p>Satu halaman, satu resipi.</p></div>
-        <div class="card" id="c2"><span class="num">02</span><h2>GSAP</h2><p>Animasi tepat ke frame.</p></div>
-        <div class="card" id="c3"><span class="num">03</span><h2>MP4</h2><p>Siap untuk semua platform.</p></div>
+    <div class="layer" id="clouds">
+      <div class="cloud" id="cl1" style="width:300px"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+      <div class="cloud" id="cl2" style="width:230px"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+      <div class="cloud" id="cl3" style="width:360px"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+      <div class="cloud" id="cl4" style="width:280px"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+      <div class="cloud" id="cl5" style="width:330px"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+      <div class="cloud" id="cl6" style="width:260px"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+      <div class="cloud" id="cl7" style="width:310px"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div>
+    </div>
+
+    <div class="layer" id="farHills">
+      <div class="hill" id="fh1"></div>
+      <div class="hill" id="fh2"></div>
+      <div class="hill" id="fh3"></div>
+    </div>
+
+    <div class="layer" id="midHills">
+      <div class="hill" id="mh1"></div>
+      <div class="hill" id="mh2"></div>
+      <div class="hill" id="mh3"></div>
+      <div class="hill" id="mh4"></div>
+    </div>
+
+    <div class="layer" id="nearGroup">
+      <div class="hill" id="nearGround"></div>
+      <div class="bush" style="left:260px; top:828px;"></div>
+      <div class="bush" style="left:1150px; top:846px; width:170px; height:96px;"></div>
+      <div class="bush" style="left:1960px; top:824px;"></div>
+      <div class="bush" style="left:2760px; top:846px; width:150px; height:88px;"></div>
+      <div class="bush" style="left:3420px; top:826px;"></div>
+      <div class="bush" style="left:4120px; top:848px; width:180px; height:100px;"></div>
+
+      <div class="tree" style="left:120px; top:600px;">
+        <div class="trunk"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+      <div class="tree" style="left:560px; top:640px; transform: scale(0.78);">
+        <div class="trunk"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+      <div class="tree" style="left:1660px; top:590px; transform: scale(1.05);">
+        <div class="trunk"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+      <div class="tree" style="left:2120px; top:630px; transform: scale(0.82);">
+        <div class="trunk"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+      <div class="tree" style="left:2640px; top:598px;">
+        <div class="trunk"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+      <div class="tree" style="left:3180px; top:636px; transform: scale(0.8);">
+        <div class="trunk"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+      <div class="tree" style="left:3660px; top:588px; transform: scale(1.06);">
+        <div class="trunk"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+      <div class="tree" style="left:4300px; top:604px;">
+        <div class="trunk"></div><div class="t1"></div><div class="t2"></div><div class="t3"></div></div>
+
+      <div class="flower pink" style="left:180px; top:880px;"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower white" style="left:470px; top:900px;"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower pink" style="left:700px; top:930px; transform: scale(0.85);"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower white" style="left:1210px; top:905px;"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower pink" style="left:1420px; top:935px; transform: scale(0.85);"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower white" style="left:1850px; top:895px;"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower pink" style="left:2360px; top:910px;"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower white" style="left:2900px; top:895px;"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower pink" style="left:3400px; top:925px; transform: scale(0.85);"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower white" style="left:3980px; top:900px;"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+      <div class="flower pink" style="left:4420px; top:915px;"><div class="stem"></div><div class="petal"></div><div class="center"></div></div>
+    </div>
+
+    <div id="shadow"></div>
+
+    <div id="bulat">
+      <div class="foot fL"></div>
+      <div class="foot fR"></div>
+      <div class="arm" id="armL"></div>
+      <div class="arm" id="armR"></div>
+      <div id="body">
+        <div id="gloss"></div>
+        <div class="eye" id="eyeL"><div class="pupil"><i></i></div></div>
+        <div class="eye" id="eyeR"><div class="pupil"><i></i></div></div>
+        <div class="cheek" id="cheekL"></div>
+        <div class="cheek" id="cheekR"></div>
+        <div id="mouth"></div>
+        <div id="mouthO"><div class="tongue"></div></div>
+      </div>
+      <div id="sprout">
+        <div class="stem"></div><div class="leaf lfL"></div><div class="leaf lfR"></div>
       </div>
     </div>
-  </div>
 
-  <div class="clip" id="s3" data-start="9" data-duration="4.5" data-track-index="1">
-    <div class="inner" id="in3">
-      <div id="term">
-        <div class="bar"><i></i><i></i><i></i><span>terminal</span></div>
-        <div class="code">
-          <div class="ln" id="ln1"><span class="ps">$</span> bloodmotion check film/ --json</div>
-          <div class="ln ok" id="ln2">✓ halaman bersih</div>
-          <div class="ln" id="ln3"><span class="ps">$</span> bloodmotion render film/ -o film.mp4</div>
-          <div class="ln dim" id="ln4">frame 1 … 540 · 1080p · 30fps</div>
-          <div class="ln lime" id="ln5">✓ film.mp4 siap</div>
-        </div>
-      </div>
+    <div id="star">
+      <div class="glow"></div>
+      <svg viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="sg" cx="0.38" cy="0.3" r="0.8">
+            <stop offset="0" stop-color="#fffce0"/><stop offset="0.45" stop-color="#ffe36b"/><stop offset="1" stop-color="#ffab1f"/>
+          </radialGradient>
+        </defs>
+        <polygon points="50,4 61,36 96,36 68,57 79,91 50,70 21,91 32,57 4,36 39,36"
+          fill="url(#sg)" stroke="#fff3b0" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div id="fx">
+      <div class="sp" id="sp1"></div><div class="sp" id="sp2"></div><div class="sp" id="sp3"></div>
+      <div class="sp" id="sp4"></div><div class="sp" id="sp5"></div><div class="sp" id="sp6"></div>
+      <div class="sp" id="sp7"></div><div class="sp" id="sp8"></div>
+      <div class="ff" id="ff1"></div><div class="ff" id="ff2"></div><div class="ff" id="ff3"></div>
+      <div class="ff" id="ff4"></div><div class="ff" id="ff5"></div><div class="ff" id="ff6"></div>
+      <div class="ff" id="ff7"></div><div class="ff" id="ff8"></div><div class="ff" id="ff9"></div>
+      <div class="ff" id="ff10"></div>
+      <div class="bx" id="bx0"></div><div class="bx" id="bx1"></div><div class="bx" id="bx2"></div>
+      <div class="bx" id="bx3"></div><div class="bx" id="bx4"></div><div class="bx" id="bx5"></div>
+      <div class="bx" id="bx6"></div><div class="bx" id="bx7"></div><div class="bx" id="bx8"></div>
+      <div class="bx" id="bx9"></div><div class="bx" id="bx10"></div><div class="bx" id="bx11"></div>
+    </div>
+
+    <div class="layer" id="fg">
+      <div class="fgBush" id="fg1"></div>
+      <div class="fgBush" id="fg2"></div>
     </div>
   </div>
 
-  <div class="clip" id="s4" data-start="13.5" data-duration="4.5" data-track-index="1">
-    <div class="inner" id="in4">
-      <p id="e1">Siap.</p>
-      <div id="e2"></div>
-      <p id="e3">Edit <code>film/index.html</code>, push, dapat video.</p>
-      <p id="e4">bloodmotion 0.5.0 · GitHub Actions · Apache-2.0</p>
-    </div>
+  <div id="sunset"></div>
+
+  <div id="bang">!</div>
+  <div id="capWrap">
+    <div class="cap" id="c1">Di sebuah bukit yang tenang…</div>
+    <div class="cap" id="c2">Hidup seekor Bulat yang ceria.</div>
+    <div class="cap" id="c3">Suatu hari, sebentuk bintang jatuh dari langit.</div>
+    <div class="cap" id="c4">Bulat terpegun melihatnya bersinar.</div>
+    <div class="cap" id="c5">Bulat berlari mengejar bintang itu.</div>
+    <div class="cap" id="c6">Tiada langkah yang terlalu jauh untuk dicuba.</div>
+    <div class="cap" id="c7">Dengan berani, Bulat melompat tinggi…</div>
+    <div class="cap" id="c8">…dan berjaya meraih bintang impian!</div>
+    <div class="cap" id="c9">Dan mimpi itu pun bersinar terang.</div>
   </div>
 
+  <div id="titleCard">
+    <div id="kicker"><span>FILEM PENDEK 3D · 60 SAAT</span></div>
+    <div id="titleTilt">
+      <div id="titleText"></div>
+    </div>
+    <div id="titleSub">Kisah kecil tentang keberanian</div>
+  </div>
+
+  <div id="endShade"></div>
+  <div id="endCard">
+    <div id="tamat">TAMAT</div>
+    <div id="endSub">SI BULAT · FILEM PENDEK 3D</div>
+    <div id="endCred">Dibuat dengan bloodmotion · HTML + CSS + GSAP</div>
+  </div>
+  <div id="black"></div>
 </div>
 
 <script>
 (function () {
-  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
 
-  /* background: slow drift for the whole film */
-  tl.fromTo('#blob1', { x: 0, y: 0, scale: 1 }, { x: 520, y: 260, scale: 1.1, duration: 18, ease: 'none' }, 0);
-  tl.fromTo('#blob2', { x: 0, y: 0, scale: 1 }, { x: -420, y: -220, scale: 1.15, duration: 18, ease: 'none' }, 0);
+  /* ---------- tajuk: bina huruf ---------- */
+  var word = 'SI BULAT';
+  var html = '';
+  for (var i = 0; i < word.length; i++) {
+    var ch = word.charAt(i);
+    if (ch === ' ') {
+      html += '<span class="ltr" style="width:44px">&nbsp;</span>';
+    } else {
+      html += '<span class="ltr' + (i >= 3 ? ' hot' : '') + '">' + ch + '</span>';
+    }
+  }
+  document.getElementById('titleText').innerHTML = html;
 
-  /* scene 1: 0 – 4s */
-  tl.from('#k1', { y: 30, opacity: 0, duration: 0.6 }, 0.15);
-  tl.from('#h1a', { y: 110, opacity: 0, duration: 0.9 }, 0.3);
-  tl.from('#h1b', { y: 110, opacity: 0, duration: 0.9 }, 0.45);
-  tl.from('#rule1', { scaleX: 0, duration: 0.8, ease: 'power2.inOut' }, 0.9);
-  tl.from('#sub1', { y: 20, opacity: 0, duration: 0.6 }, 1.1);
-  tl.to('#in1', { opacity: 0, duration: 0.35, ease: 'power2.in' }, 3.65);
+  /* ---------- pembantu ---------- */
+  function caption(sel, a, b) {
+    tl.fromTo(sel, { opacity: 0, y: 30, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'back.out(2.2)' }, a);
+    tl.to(sel, { opacity: 0, y: -16, scale: 0.94, duration: 0.3, ease: 'power2.in' }, b);
+  }
+  function blink(t) {
+    tl.to('.eye', { scaleY: 0.1, duration: 0.09, ease: 'power2.in' }, t);
+    tl.to('.eye', { scaleY: 1, duration: 0.12, ease: 'power2.out' }, t + 0.09);
+  }
+  function mouthOpen(t) {
+    tl.to('#mouthO', { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }, t);
+    tl.to('#mouth', { opacity: 0, duration: 0.15 }, t);
+  }
+  function mouthClose(t) {
+    tl.to('#mouthO', { opacity: 0, scale: 0.3, duration: 0.2, ease: 'power1.in' }, t);
+    tl.to('#mouth', { opacity: 1, duration: 0.2 }, t + 0.05);
+  }
+  function burst(t, cx, cy, radius) {
+    for (var i = 0; i < 12; i++) {
+      var ang = (i * 30 + 12) * Math.PI / 180;
+      var dx = Math.cos(ang) * radius;
+      var dy = Math.sin(ang) * radius;
+      tl.set('#bx' + i, { x: cx - 14, y: cy - 14, opacity: 1, scale: 1.3, rotation: i * 30 }, t);
+      tl.to('#bx' + i, { x: cx - 14 + dx, y: cy - 14 + dy, opacity: 0, scale: 0.2, rotation: i * 30 + 100, duration: 0.95, ease: 'power2.out' }, t);
+    }
+  }
+  function drift(sel, a, b, c) {
+    tl.fromTo(sel, { x: 0 }, { x: a, duration: 27, ease: 'sine.inOut' }, 0);
+    tl.to(sel, { x: b, duration: 12, ease: 'power1.inOut' }, 27);
+    tl.to(sel, { x: c, duration: 21, ease: 'sine.inOut' }, 39);
+  }
+  function twinkle(sel, t, d, n) {
+    tl.fromTo(sel, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.1, duration: d, ease: 'sine.inOut', yoyo: true, repeat: n }, t);
+  }
+  function hop(t, h) {
+    tl.to('#bulat', { scaleX: 1.14, scaleY: 0.84, duration: 0.1, ease: 'power2.out' }, t);
+    tl.to('#bulat', { scaleX: 0.92, scaleY: 1.12, y: -h, duration: 0.22, ease: 'power2.out' }, t + 0.1);
+    tl.to('#bulat', { y: 0, duration: 0.3, ease: 'power2.in' }, t + 0.32);
+    tl.to('#shadow', { scaleX: 0.8, scaleY: 0.8, duration: 0.22, ease: 'power2.out' }, t + 0.1);
+    tl.to('#shadow', { scaleX: 1, scaleY: 1, duration: 0.3, ease: 'power2.in' }, t + 0.32);
+    tl.to('#bulat', { scaleX: 1.1, scaleY: 0.88, duration: 0.08, ease: 'power2.out' }, t + 0.62);
+    tl.to('#bulat', { scaleX: 1, scaleY: 1, duration: 0.22, ease: 'back.out(2)' }, t + 0.7);
+  }
+  function starHop(t) {
+    tl.to('#bulat', { scaleX: 1.14, scaleY: 0.86, duration: 0.1, ease: 'power2.out' }, t);
+    tl.to('#bulat', { scaleX: 0.92, scaleY: 1.1, y: -80, duration: 0.26, ease: 'power2.out' }, t + 0.1);
+    tl.to('#star', { y: 350, duration: 0.26, ease: 'power2.out' }, t + 0.1);
+    tl.to('#bulat', { y: 0, duration: 0.32, ease: 'power2.in' }, t + 0.36);
+    tl.to('#star', { y: 430, duration: 0.32, ease: 'power2.in' }, t + 0.36);
+    tl.to('#shadow', { scaleX: 0.85, scaleY: 0.85, duration: 0.26, ease: 'power2.out' }, t + 0.1);
+    tl.to('#shadow', { scaleX: 1.06, scaleY: 1.06, duration: 0.12, ease: 'power2.in' }, t + 0.36);
+    tl.to('#shadow', { scaleX: 1, scaleY: 1, duration: 0.22, ease: 'back.out(2)' }, t + 0.5);
+    tl.to('#bulat', { scaleX: 1.1, scaleY: 0.88, duration: 0.09, ease: 'power2.out' }, t + 0.68);
+    tl.to('#bulat', { scaleX: 1, scaleY: 1, duration: 0.2, ease: 'back.out(2)' }, t + 0.77);
+  }
 
-  /* scene 2: 4 – 9s */
-  tl.from('#k2', { y: 30, opacity: 0, duration: 0.5 }, 4.1);
-  tl.from('#c1', { y: 140, opacity: 0, duration: 0.8 }, 4.3);
-  tl.from('#c2', { y: 140, opacity: 0, duration: 0.8 }, 4.5);
-  tl.from('#c3', { y: 140, opacity: 0, duration: 0.8 }, 4.7);
-  tl.to('#c1', { y: -18, borderColor: 'rgba(255,77,46,0.85)', duration: 0.45, ease: 'power2.out' }, 5.8);
-  tl.to('#c2', { y: -18, borderColor: 'rgba(255,77,46,0.85)', duration: 0.45, ease: 'power2.out' }, 6.25);
-  tl.to('#c3', { y: -18, borderColor: 'rgba(255,77,46,0.85)', duration: 0.45, ease: 'power2.out' }, 6.7);
-  tl.to('#in2', { opacity: 0, duration: 0.35, ease: 'power2.in' }, 8.65);
+  /* ---------- latar: parallax ---------- */
+  drift('#clouds', -80, -1050, -1130);
+  drift('#mountains', -30, -560, -600);
+  drift('#farHills', -24, -380, -400);
+  drift('#midHills', -16, -1150, -1200);
+  drift('#nearGroup', -10, -1960, -2040);
 
-  /* scene 3: 9 – 13.5s */
-  tl.from('#term', { y: 140, opacity: 0, scale: 0.96, duration: 0.8 }, 9.15);
-  tl.from('#ln1', { x: -40, opacity: 0, duration: 0.45 }, 9.75);
-  tl.from('#ln2', { x: -40, opacity: 0, duration: 0.4 }, 10.3);
-  tl.from('#ln3', { x: -40, opacity: 0, duration: 0.45 }, 10.9);
-  tl.from('#ln4', { opacity: 0, duration: 0.4 }, 11.6);
-  tl.from('#ln5', { y: 18, opacity: 0, duration: 0.45 }, 12.15);
-  tl.to('#in3', { opacity: 0, duration: 0.35, ease: 'power2.in' }, 13.15);
+  /* ---------- babak 1: tajuk (0 - 6.6) ---------- */
+  tl.from('#kicker', { y: -70, opacity: 0, duration: 0.7, ease: 'back.out(2)' }, 0.15);
+  var ltrs = document.querySelectorAll('#titleText .ltr');
+  for (var j = 0; j < ltrs.length; j++) {
+    tl.from(ltrs[j], { y: -340, opacity: 0, rotationX: -100, duration: 0.95, ease: 'bounce.out' }, 0.35 + j * 0.075);
+  }
+  tl.from('#titleSub', { y: 46, opacity: 0, duration: 0.7, ease: 'back.out(1.8)' }, 1.2);
+  tl.fromTo('#titleTilt', { rotationY: -14, rotationX: 7 }, { rotationY: 14, rotationX: -3, duration: 5.5, ease: 'sine.inOut' }, 0.3);
+  tl.to('#titleTilt', { y: -16, duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: 2 }, 0.9);
+  tl.to('#titleCard', { y: -90, opacity: 0, scale: 0.92, duration: 0.7, ease: 'power2.in' }, 5.95);
 
-  /* scene 4: 13.5 – 18s */
-  tl.from('#e1', { y: 130, opacity: 0, duration: 0.9 }, 13.8);
-  tl.from('#e2', { scaleX: 0, duration: 0.9, ease: 'power3.inOut' }, 14.2);
-  tl.from('#e3', { y: 40, opacity: 0, duration: 0.7 }, 14.6);
-  tl.from('#e4', { opacity: 0, duration: 0.7 }, 15.05);
+  /* ---------- babak 2: Bulat muncul (6.8 - 16.5) ---------- */
+  tl.set('#bulat', { opacity: 1, x: -40, y: -840, scaleX: 1, scaleY: 1, rotation: 0, rotationY: 0 }, 6.8);
+  tl.set('#shadow', { opacity: 0, scaleX: 0.4, scaleY: 0.45 }, 6.8);
+  tl.to('#armL', { rotation: -150, duration: 0.3, ease: 'back.out(2)' }, 6.8);
+  tl.to('#armR', { rotation: 150, duration: 0.3, ease: 'back.out(2)' }, 6.8);
+  tl.to('#bulat', { y: 0, x: 0, duration: 0.85, ease: 'power2.in' }, 6.8);
+  tl.to('#shadow', { opacity: 0.9, scaleX: 1, scaleY: 1, duration: 0.85, ease: 'power2.in' }, 6.8);
+  tl.to('#bulat', { scaleX: 1.3, scaleY: 0.72, duration: 0.12, ease: 'power2.out' }, 7.65);
+  tl.to('#shadow', { scaleX: 1.18, scaleY: 1.18, duration: 0.12 }, 7.65);
+  tl.to('#bulat', { y: -56, scaleX: 0.9, scaleY: 1.14, duration: 0.28, ease: 'power2.out' }, 7.77);
+  tl.to('#shadow', { scaleX: 0.8, scaleY: 0.8, duration: 0.28, ease: 'power2.out' }, 7.77);
+  tl.to('#bulat', { y: 0, scaleX: 1, scaleY: 1, duration: 0.42, ease: 'bounce.out' }, 8.05);
+  tl.to('#shadow', { scaleX: 1, scaleY: 1, duration: 0.42, ease: 'bounce.out' }, 8.05);
+  tl.to('#armL', { rotation: -22, duration: 0.5, ease: 'back.out(1.7)' }, 8.1);
+  tl.to('#armR', { rotation: 22, duration: 0.5, ease: 'back.out(1.7)' }, 8.1);
+
+  tl.fromTo('#sprout', { rotation: -8 }, { rotation: 8, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 5 }, 9.0);
+  tl.to('.pupil', { x: -10, y: 0, duration: 0.35 }, 9.2);
+  tl.to('.pupil', { x: 9, y: 0, duration: 0.35 }, 10.5);
+  /* regangan bangun */
+  tl.to('#bulat', { scaleX: 0.92, scaleY: 1.14, duration: 0.4, ease: 'sine.out' }, 9.35);
+  tl.to('#armL', { rotation: -155, duration: 0.4, ease: 'back.out(2)' }, 9.35);
+  tl.to('#armR', { rotation: 155, duration: 0.4, ease: 'back.out(2)' }, 9.35);
+  tl.to('#bulat', { scaleX: 1, scaleY: 1, duration: 0.45, ease: 'bounce.out' }, 9.85);
+  tl.to('#armL', { rotation: -22, duration: 0.45, ease: 'back.out(1.7)' }, 9.95);
+  tl.to('#armR', { rotation: 22, duration: 0.45, ease: 'back.out(1.7)' }, 9.95);
+  /* lambai tangan */
+  tl.to('#armR', { rotation: 142, duration: 0.3, ease: 'back.out(2)' }, 10.7);
+  tl.to('#armR', { rotation: 95, duration: 0.22, ease: 'sine.inOut' }, 11.05);
+  tl.to('#armR', { rotation: 142, duration: 0.22, ease: 'sine.inOut' }, 11.27);
+  tl.to('#armR', { rotation: 95, duration: 0.22, ease: 'sine.inOut' }, 11.49);
+  tl.to('#armR', { rotation: 142, duration: 0.22, ease: 'sine.inOut' }, 11.71);
+  tl.to('#armR', { rotation: 22, duration: 0.4, ease: 'back.out(1.7)' }, 12.0);
+  tl.to('.pupil', { x: 0, y: -6, duration: 0.35 }, 12.2);
+  tl.to('.pupil', { x: 0, y: 0, duration: 0.35 }, 13.2);
+  hop(13.35, 66);
+
+  /* ---------- babak 3: bintang jatuh (16.4 - 27) ---------- */
+  tl.set('#star', { opacity: 1, x: 2150, y: -260, scale: 0.4, rotation: 0, rotationY: 0 }, 16.4);
+  tl.to('#star', { x: 1340, y: 185, duration: 0.85, ease: 'power2.out' }, 16.5);
+  tl.to('#star', { scale: 1.28, duration: 0.22, ease: 'power2.out' }, 17.35);
+  tl.to('#star', { scale: 1, duration: 0.5, ease: 'back.out(2.4)' }, 17.57);
+  burst(17.4, 1425, 270, 150);
+  tl.to('#star', { y: 150, duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: 8 }, 17.9);
+  tl.to('#star', { rotation: 360, duration: 16, ease: 'none' }, 18.0);
+  tl.to('#star .glow', { scale: 1.22, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: 10 }, 17.5);
+  tl.to('#star .glow', { scale: 1.22, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: 9 }, 29.9);
+  tl.to('#star .glow', { scale: 1.22, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: 4 }, 43.0);
+  tl.fromTo('#star .glow', { scale: 1 }, { scale: 1.22, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: 8 }, 49.2);
+  for (var s = 0; s < 8; s++) {
+    twinkle('#sp' + (s + 1), 18.0 + s * 0.35, 0.8, 9);
+  }
+
+  tl.to('.pupil', { x: 12, y: -10, duration: 0.4 }, 18.6);
+  tl.to('#bulat', { rotation: 6, x: 14, duration: 0.5, ease: 'back.out(2)' }, 18.6);
+  tl.to('#armL', { rotation: -88, duration: 0.35, ease: 'back.out(2)' }, 18.65);
+  tl.to('#armR', { rotation: 88, duration: 0.35, ease: 'back.out(2)' }, 18.65);
+  mouthOpen(18.7);
+  tl.fromTo('#bang', { opacity: 0, scale: 0.2, y: 0 }, { opacity: 1, scale: 1, y: -18, duration: 0.45, ease: 'back.out(2.8)' }, 18.72);
+  tl.to('#bang', { opacity: 0, y: -46, duration: 0.3, ease: 'power1.in' }, 20.0);
+  tl.to('#bulat', { rotation: 0, x: 0, duration: 0.6, ease: 'sine.inOut' }, 20.2);
+  tl.to('#armL', { rotation: -22, duration: 0.4, ease: 'back.out(1.7)' }, 20.3);
+  tl.to('#armR', { rotation: 22, duration: 0.4, ease: 'back.out(1.7)' }, 20.3);
+  mouthClose(20.6);
+
+  tl.to('#armL', { rotation: -100, duration: 0.3, ease: 'back.out(2)' }, 21.3);
+  tl.to('#armR', { rotation: 100, duration: 0.3, ease: 'back.out(2)' }, 21.3);
+  hop(21.35, 64);
+  hop(22.45, 64);
+  tl.to('#armL', { rotation: -22, duration: 0.4, ease: 'back.out(1.7)' }, 23.15);
+  tl.to('#armR', { rotation: 22, duration: 0.4, ease: 'back.out(1.7)' }, 23.15);
+  tl.to('#bulat', { rotation: 4, x: 10, duration: 0.5, ease: 'sine.inOut' }, 23.5);
+  mouthOpen(23.4);
+  mouthClose(26.55);
+
+  /* ---------- babak 4: Bulat mengejar (26.7 - 39.4) ---------- */
+  tl.to('#bulat', { rotation: 0, x: 0, duration: 0.3, ease: 'sine.inOut' }, 26.65);
+  tl.to('#armL', { rotation: -80, duration: 0.3, ease: 'back.out(1.7)' }, 26.95);
+  tl.to('#armR', { rotation: 105, duration: 0.3, ease: 'back.out(1.7)' }, 26.95);
+  tl.set('#bulat', { x: -500, y: 0, scaleX: 1, scaleY: 1 }, 27.0);
+  tl.set('#shadow', { x: -500, scaleX: 1, scaleY: 1 }, 27.0);
+  mouthOpen(27.1);
+  tl.to('#star', { x: 1410, duration: 12, ease: 'sine.inOut' }, 27.5);
+  tl.fromTo('#sprout', { rotation: -14 }, { rotation: 14, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 8 }, 27.3);
+  tl.fromTo('#sprout', { rotation: -14 }, { rotation: 14, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 8 }, 31.8);
+  tl.fromTo('#sprout', { rotation: -14 }, { rotation: 14, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 6 }, 36.3);
+
+  for (var h = 0; h < 9; h++) {
+    var ht = 27.3 + h * 1.3;
+    tl.to('#bulat', { scaleX: 1.16, scaleY: 0.84, duration: 0.1, ease: 'power2.out' }, ht);
+    tl.to('#bulat', { scaleX: 0.86, scaleY: 1.18, duration: 0.14, ease: 'power2.out' }, ht + 0.08);
+    tl.to('#bulat', { y: -170, duration: 0.5, ease: 'power2.out' }, ht + 0.08);
+    tl.to('#bulat', { y: 0, duration: 0.5, ease: 'power2.in' }, ht + 0.58);
+    tl.to('#bulat', { scaleX: 1, scaleY: 1, duration: 0.22, ease: 'sine.inOut' }, ht + 0.62);
+    tl.to('#bulat', { scaleX: 1.2, scaleY: 0.78, duration: 0.1, ease: 'power2.out' }, ht + 1.08);
+    tl.to('#bulat', { scaleX: 1, scaleY: 1, duration: 0.12, ease: 'power1.out' }, ht + 1.18);
+    var nx = -500 + (h + 1) * 115;
+    tl.to('#bulat', { x: nx, duration: 1.0, ease: 'sine.inOut' }, ht + 0.08);
+    tl.to('#shadow', { x: nx, duration: 1.0, ease: 'sine.inOut' }, ht + 0.08);
+    tl.to('#shadow', { scaleX: 0.7, scaleY: 0.7, opacity: 0.55, duration: 0.5, ease: 'power2.out' }, ht + 0.08);
+    tl.to('#shadow', { scaleX: 1, scaleY: 1, opacity: 0.9, duration: 0.5, ease: 'power2.in' }, ht + 0.58);
+    tl.to('#shadow', { scaleX: 1.14, scaleY: 1.14, duration: 0.1, ease: 'power2.out' }, ht + 1.08);
+    tl.to('#shadow', { scaleX: 1, scaleY: 1, duration: 0.12, ease: 'power1.out' }, ht + 1.18);
+  }
+
+  tl.to('#armL', { rotation: -22, duration: 0.45, ease: 'back.out(1.7)' }, 39.15);
+  tl.to('#armR', { rotation: 22, duration: 0.45, ease: 'back.out(1.7)' }, 39.15);
+  tl.to('.pupil', { x: 4, y: -14, duration: 0.4 }, 39.2);
+
+  /* ---------- babak 5: lompatan berani (39.4 - 49.5) ---------- */
+  mouthClose(39.35);
+  tl.to('#bulat', { scaleX: 1.14, scaleY: 0.82, duration: 0.3, ease: 'sine.out' }, 39.45);
+  tl.to('#bulat', { scaleX: 1.2, scaleY: 0.74, duration: 0.3, ease: 'sine.inOut' }, 39.75);
+  tl.to('#shadow', { scaleX: 1.08, scaleY: 1.08, opacity: 0.95, duration: 0.5 }, 39.45);
+  tl.to('#bulat', { scaleX: 0.84, scaleY: 1.22, y: -360, duration: 1.0, ease: 'power2.out' }, 40.2);
+  tl.to('#bulat', { rotationY: 360, duration: 1.25, ease: 'power1.inOut' }, 40.3);
+  tl.to('#bulat', { scaleX: 1, scaleY: 1, duration: 0.3, ease: 'sine.inOut' }, 40.75);
+  tl.to('#shadow', { scaleX: 0.5, scaleY: 0.5, opacity: 0.5, duration: 0.9, ease: 'power2.out' }, 40.25);
+  tl.to('#armL', { rotation: -162, duration: 0.35, ease: 'back.out(2)' }, 40.25);
+  tl.to('#armR', { rotation: 162, duration: 0.35, ease: 'back.out(2)' }, 40.25);
+  tl.to('#bulat', { y: -372, duration: 0.35, ease: 'sine.out' }, 41.2);
+
+  /* tangkap bintang */
+  burst(41.25, 1495, 256, 250);
+  tl.to('#star', { y: 70, duration: 0.3, ease: 'power2.out' }, 41.25);
+  tl.to('#star', { rotation: 720, duration: 0.9, ease: 'power2.out' }, 41.25);
+  tl.to('#star', { scale: 1.35, duration: 0.18, ease: 'power2.out' }, 41.25);
+  tl.to('#star', { scale: 1, duration: 0.45, ease: 'back.out(2.2)' }, 41.43);
+
+  /* turun */
+  tl.to('#bulat', { y: 0, duration: 0.78, ease: 'power2.in' }, 41.55);
+  tl.to('#star', { y: 430, duration: 0.78, ease: 'power2.in' }, 41.55);
+  tl.to('#bulat', { scaleX: 0.86, scaleY: 1.2, duration: 0.2, ease: 'sine.in' }, 41.55);
+  tl.to('#shadow', { scaleX: 1, scaleY: 1, opacity: 0.9, duration: 0.78, ease: 'power2.in' }, 41.55);
+  tl.to('#bulat', { scaleX: 1.32, scaleY: 0.7, duration: 0.1, ease: 'power2.out' }, 42.33);
+  tl.to('#shadow', { scaleX: 1.22, scaleY: 1.22, duration: 0.1, ease: 'power2.out' }, 42.33);
+  tl.to('#bulat', { y: -70, scaleX: 0.94, scaleY: 1.08, duration: 0.3, ease: 'power2.out' }, 42.43);
+  tl.to('#star', { y: 360, duration: 0.3, ease: 'power2.out' }, 42.43);
+  tl.to('#shadow', { scaleX: 0.82, scaleY: 0.82, duration: 0.3, ease: 'power2.out' }, 42.43);
+  tl.to('#bulat', { y: 0, scaleX: 1, scaleY: 1, duration: 0.35, ease: 'bounce.out' }, 42.73);
+  tl.to('#star', { y: 430, duration: 0.35, ease: 'bounce.out' }, 42.73);
+  tl.to('#shadow', { scaleX: 1, scaleY: 1, duration: 0.35, ease: 'bounce.out' }, 42.73);
+  mouthOpen(42.5);
+  tl.to('.pupil', { x: 0, y: 0, duration: 0.3 }, 42.6);
+  tl.to('#armL', { rotation: -152, duration: 0.4, ease: 'back.out(2)' }, 42.95);
+  tl.to('#armR', { rotation: 152, duration: 0.4, ease: 'back.out(2)' }, 42.95);
+
+  /* goyang gembira */
+  tl.to('#bulat', { rotation: -6, duration: 0.2, ease: 'sine.inOut' }, 44.0);
+  tl.to('#bulat', { rotation: 6, duration: 0.2, ease: 'sine.inOut' }, 44.2);
+  tl.to('#bulat', { rotation: -6, duration: 0.2, ease: 'sine.inOut' }, 44.4);
+  tl.to('#bulat', { rotation: 0, duration: 0.2, ease: 'sine.inOut' }, 44.6);
+  tl.to('#star', { scale: 1.18, duration: 0.25, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 44.0);
+  tl.fromTo('#sprout', { rotation: -12 }, { rotation: 12, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 44.0);
+  starHop(45.0);
+  starHop(46.0);
+  tl.to('#armL', { rotation: -40, duration: 0.4, ease: 'back.out(1.7)' }, 47.35);
+  tl.to('#armR', { rotation: 40, duration: 0.4, ease: 'back.out(1.7)' }, 47.35);
+  tl.to('#armL', { rotation: -22, duration: 0.4, ease: 'back.out(1.7)' }, 48.2);
+  tl.to('#armR', { rotation: 22, duration: 0.4, ease: 'back.out(1.7)' }, 48.2);
+  mouthClose(48.4);
+
+  /* senja */
+  tl.to('#sunset', { opacity: 1, duration: 3.2, ease: 'sine.inOut' }, 46.5);
+  tl.to('#sun', { x: -150, y: 250, scale: 1.18, duration: 3.2, ease: 'sine.inOut' }, 46.5);
+  tl.to('#sunGlow', { x: -150, y: 250, scale: 1.25, duration: 3.2, ease: 'sine.inOut' }, 46.5);
+
+  /* ---------- babak 6: penutup (49.4 - 60) ---------- */
+  tl.to('#world', { scale: 1.05, duration: 10, ease: 'sine.inOut' }, 50.0);
+  tl.to('#star', { y: 410, duration: 1.3, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 49.5);
+  tl.to('#bulat', { scaleY: 1.025, scaleX: 1.015, duration: 1.15, ease: 'sine.inOut', yoyo: true, repeat: 8 }, 49.4);
+  tl.fromTo('#sprout', { rotation: -7 }, { rotation: 7, duration: 0.9, ease: 'sine.inOut', yoyo: true, repeat: 9 }, 49.5);
+  for (var f = 0; f < 10; f++) {
+    tl.fromTo('#ff' + (f + 1), { opacity: 0, y: 26 }, { opacity: 0.95, y: -34, duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: 2 }, 50.2 + f * 0.32);
+  }
+  for (var q = 0; q < 8; q++) {
+    twinkle('#sp' + (q + 1), 49.8 + q * 0.4, 0.9, 7);
+  }
+
+  /* pose akhir + kad penutup */
+  tl.to('#armL', { rotation: -150, duration: 0.5, ease: 'back.out(2)' }, 56.4);
+  tl.to('#armR', { rotation: 150, duration: 0.5, ease: 'back.out(2)' }, 56.4);
+  mouthOpen(56.45);
+  tl.to('#star', { scale: 1.32, duration: 0.28, ease: 'power2.out' }, 56.7);
+  tl.to('#star', { scale: 1.06, duration: 0.5, ease: 'back.out(2)' }, 56.98);
+  burst(56.75, 1495, 515, 280);
+  tl.to('#endShade', { opacity: 1, duration: 1.1, ease: 'sine.inOut' }, 56.6);
+  tl.fromTo('#tamat', { opacity: 0, scale: 0.4, y: 70, rotationX: -70 }, { opacity: 1, scale: 1, y: 0, rotationX: 0, duration: 0.75, ease: 'back.out(2.1)' }, 56.95);
+  tl.fromTo('#endSub', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: 'back.out(1.8)' }, 57.55);
+  tl.fromTo('#endCred', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }, 57.95);
+  tl.to('#black', { opacity: 1, duration: 0.55, ease: 'power1.in' }, 59.45);
+
+  /* ---------- sari kata ---------- */
+  caption('#c1', 8.7, 11.7);
+  caption('#c2', 12.2, 16.0);
+  caption('#c3', 17.3, 21.4);
+  caption('#c4', 22.0, 26.2);
+  caption('#c5', 28.4, 33.1);
+  caption('#c6', 33.8, 38.5);
+  caption('#c7', 40.6, 44.3);
+  caption('#c8', 44.8, 49.1);
+  caption('#c9', 50.8, 55.2);
+
+  /* ---------- kelip mata ---------- */
+  blink(8.9); blink(11.4); blink(14.7); blink(20.0); blink(25.2);
+  blink(33.0); blink(39.4); blink(44.6); blink(54.0);
 
   window.__timelines = window.__timelines || {};
   window.__timelines.main = tl;
 
-  /* Preview sahaja dalam pelayar: buka index.html?preview.
-     Enjin bloodmotion tidak melihat parameter ini, jadi render kekal deterministik. */
+  /* pratonton pelayar: index.html?preview */
   if (location.search.indexOf('preview') !== -1) {
     var t0 = null;
     var tick = function (ts) {
       if (t0 === null) { t0 = ts; }
-      tl.time(((ts - t0) / 1000) % 18);
+      tl.time(((ts - t0) / 1000) % 60);
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
