@@ -201,7 +201,7 @@
       headPitch: -0.05, headYaw: -0.2, talk: sa
     }, t);
     CH.poseKid(c.danial, {
-      zx: zx, x: 5.35, z: 2.35, ry: 0.05,
+      zx: zx, x: 6.05, z: 2.05, ry: -0.35,
       bob: Math.sin(t * 2.0 + 0.4) * 0.025 + Math.abs(Math.sin(t * 5.5)) * 0.09 * cheer,
       armR: reach > 0.05 ? { x: -1.35 * reach, z: 0.15 * reach } :
         (da ? { x: -1.15 + 0.2 * Math.sin(t * 4.6), z: 0.3 } :
@@ -218,7 +218,7 @@
       armR: (cheer > 0.1 && !aa) ? { x: -0.4, z: 1.85 * cheer + 0.2 * Math.sin(t * 6) } : undefined,
       headPitch: -0.04, headYaw: 0.2, talk: aa
     }, t);
-    CH.poseKiko(c.kiko, zx, 4.9, 1.0, 2.55, 0.2, t, {
+    CH.poseKiko(c.kiko, zx, 3.75, 1.0, 1.75, 0.15, t, {
       ph: 0.6, arms: 0.25 + 0.3 * cheer, ringSpeed: 2.8 + 5 * surge + 2 * cheer,
       bob: 0.1 * Math.sin(t * 2.2) + Math.abs(Math.sin(t * 5.5)) * 0.24 * cheer, sway: 0.1
     });
@@ -286,7 +286,7 @@
     var N = R.newObject;
     N.group.visible = true;
     N.group.scale.setScalar(0.55 + 1.35 * grow);
-    N.group.position.y = 6.0 + 0.4 * Math.sin(t * 1.3) + 0.3 * grow;
+    N.group.position.y = 9.2 + 0.4 * Math.sin(t * 1.3) + 0.3 * grow;
     N.group.rotation.y = Math.sin(t * 0.8) * 0.25;
     N.beamMat.opacity = 0.06 + 0.14 * (0.5 + 0.5 * Math.sin(t * 4.2));
     N.core.scale.set(1 + 0.2 * Math.sin(t * 6), 0.6 + 0.12 * Math.sin(t * 6), 1 + 0.2 * Math.sin(t * 6));

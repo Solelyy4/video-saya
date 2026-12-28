@@ -105,7 +105,7 @@
   F.mesh(tablet, new THREE.BoxGeometry(0.34, 0.05, 0.26), padMat, 0, 0, 0, false, false);
   F.mesh(tablet, new THREE.BoxGeometry(0.29, 0.016, 0.21), scrMat, 0, 0.034, 0, false, false);
   tablet.position.set(0, -0.5, 0.08);
-  tablet.rotation.x = -0.95;
+  tablet.rotation.x = 1.85;
   danial.userData.armL.add(tablet);
 
   // ---------- kamera (kunci per babak) ----------

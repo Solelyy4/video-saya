@@ -584,8 +584,8 @@
     var barrelMat = F.mat(0x8a5a34, { roughness: 0.85 });
     var barrelPos = [[-5.5, 0.4, -0.6], [-4.7, 0.4, -0.2], [6.0, 0.4, -1.2]];
     for (var bp = 0; bp < barrelPos.length; bp++) F.mesh(group, new THREE.CylinderGeometry(0.36, 0.36, 0.85, 12), barrelMat, barrelPos[bp][0], barrelPos[bp][1], barrelPos[bp][2]);
-    F.mesh(group, new THREE.BoxGeometry(0.9, 0.9, 0.9), woodMid, 5.4, 0.45, 2.6).rotation.y = 0.3;
-    F.mesh(group, new THREE.BoxGeometry(0.7, 0.7, 0.7), woodMid, 6.2, 0.35, 2.2).rotation.y = -0.2;
+    F.mesh(group, new THREE.BoxGeometry(0.9, 0.9, 0.9), woodMid, 7.6, 0.45, -1.6).rotation.y = 0.3;
+    F.mesh(group, new THREE.BoxGeometry(0.7, 0.7, 0.7), woodMid, 8.2, 0.35, -0.7).rotation.y = -0.2;
 
     // trees around edges
     var trunkMat = F.mat(0x5d3a20, { roughness: 0.95 });
