@@ -714,8 +714,8 @@
 
     // DOM overlays (panel stays solid; only its content fades/slides)
     var tIn = smooth(0.25, 0.85, t);
-    var tOut = smooth(4.35, 4.8, t);
-    titleEl.style.display = (t > 0.12 && t < 4.9) ? "block" : "none";
+    var tOut = smooth(4.3, 4.72, t);
+    titleEl.style.display = (t > 0.12 && t < 4.78) ? "block" : "none";
     titleContent.style.opacity = String(tIn * (1 - tOut));
     titleContent.style.transform = "translateY(" + ((1 - tIn) * 24 - tOut * 18) + "px)";
     var eIn = smooth(8.25, 8.9, t);
