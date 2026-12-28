@@ -1,0 +1,217 @@
+name: Filem 3D (bloodmotion)
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Kualiti render"
+        type: choice
+        options:
+          - draft
+          - high
+        default: draft
+      resolution:
+        description: "Resolusi"
+        type: choice
+        options:
+          - "720p"
+          - "1080p"
+        default: "720p"
+      at:
+        description: "Snapshot pada saat tertentu sahaja (cth: 2,26,72; kosong = render penuh 12 segmen)"
+        default: ""
+  push:
+    paths:
+      - "film3d/**"
+      - ".github/workflows/film3d.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install bloodmotion 0.5.0
+        env:
+          BLOODMOTION_VERSION: 0.5.0
+        run: |
+          curl -fsSL "https://github.com/bikinmotion/bloodmotion/releases/download/v${BLOODMOTION_VERSION}/install.sh" | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      - name: Bina runut bunyi + SRT
+        run: |
+          python3 -m pip install --quiet numpy
+          python3 tools/build_audio.py
+          ls -lh film/audio/score.mp3 film/subtitles.srt
+
+      - name: Doctor
+        run: |
+          bloodmotion --version
+          bloodmotion doctor
+
+      - name: Check film3d
+        id: check
+        run: |
+          set +e
+          bloodmotion check film3d/ --json > check3d.json
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "::error::bloodmotion check: usage error"
+            exit 1
+          fi
+          if ! jq -e '.ok == true' check3d.json > /dev/null; then
+            jq '{ok, errors, warnings: (.warnings[:8]), unsupported}' check3d.json || cat check3d.json
+            echo "::error::bloodmotion check melaporkan ralat pada film3d"
+            exit 1
+          fi
+          jq '{ok, errorCount: .errors|length, warnings: (.warnings[:6]), unsupported}' check3d.json
+
+      - name: Snapshot review 3D
+        if: always()
+        continue-on-error: true
+        run: |
+          AT="${{ inputs.at }}"
+          if [ -z "$AT" ]; then
+            AT="2,26,42,56,72,104,132,170,192,228,254,280,308,326,348,376,400,442,470,496,520,548,582,596"
+          fi
+          echo "Snapshot pada: $AT"
+          bloodmotion snapshot film3d/ --at "$AT" --json --out review3d | tee snapshot3d.json
+          ls -la review3d | head -40
+
+      - name: Upload prep artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prep3d
+          if-no-files-found: warn
+          path: |
+            check3d.json
+            snapshot3d.json
+            review3d/
+
+  segments:
+    needs: prep
+    if: github.event_name == 'workflow_dispatch' && inputs.at == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install bloodmotion 0.5.0
+        env:
+          BLOODMOTION_VERSION: 0.5.0
+        run: |
+          curl -fsSL "https://github.com/bikinmotion/bloodmotion/releases/download/v${BLOODMOTION_VERSION}/install.sh" | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Render segmen
+        run: |
+          SEG=${{ matrix.seg }}
+          S=$((SEG * 50))
+          E=$((S + 50))
+          QUALITY="${{ inputs.quality || 'draft' }}"
+          RES="${{ inputs.resolution || '720p' }}"
+          NAME=$(printf "seg_%02d" "$SEG")
+          echo "Render $NAME: $S..$E kualiti=$QUALITY res=$RES"
+          bloodmotion render film3d/ -o "$NAME.mp4" --quality "$QUALITY" --resolution "$RES" --start "$S" --end "$E" --progress
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$NAME.mp4"
+
+      - name: Upload segmen
+        uses: actions/upload-artifact@v4
+        with:
+          name: seg_${{ matrix.seg }}
+          if-no-files-found: error
+          path: seg_*.mp4
+
+  finalize:
+    needs: [prep, segments]
+    if: github.event_name == 'workflow_dispatch' && inputs.at == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      - name: Muat turun semua segmen
+        uses: actions/download-artifact@v4
+        with:
+          pattern: seg_*
+          path: segs
+          merge-multiple: true
+
+      - name: Bina runut bunyi + SRT
+        run: |
+          python3 -m pip install --quiet numpy
+          python3 tools/build_audio.py
+
+      - name: Gabung segmen + mux audio
+        run: |
+          ls -lh segs
+          : > list.txt
+          i=0
+          while [ "$i" -lt 12 ]; do
+            f=$(printf "segs/seg_%02d.mp4" "$i")
+            test -s "$f"
+            ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$f"
+            echo "file '$f'" >> list.txt
+            i=$((i + 1))
+          done
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy joined.mp4
+          ffmpeg -y -i joined.mp4 -i film/audio/score.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -t 600 -movflags +faststart film3d_final.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 film3d_final.mp4
+          cp film/subtitles.srt Subtitle_3D_Bahasa_Melayu.srt
+          ffmpeg -y -i film3d_final.mp4 -vf "fps=1/25,scale=320:-1,tile=6x4" -frames:v 1 -q:v 3 kontak_3d.jpg
+
+      - name: Salin log prep
+        if: always()
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: prep3d
+          path: prep3d
+
+      - name: Upload filem akhir
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: film3d_final
+          if-no-files-found: warn
+          path: |
+            film3d_final.mp4
+            Subtitle_3D_Bahasa_Melayu.srt
+            kontak_3d.jpg
+            prep3d/
