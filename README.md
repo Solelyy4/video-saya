@@ -3,36 +3,42 @@
 Projek filem [bloodmotion](https://github.com/bikinmotion/bloodmotion) 0.5.0: halaman HTML + CSS + GSAP
 dirender terus menjadi `film.mp4` tanpa pelayar.
 
-## Filem utama — *Pengembaraan Paling Pelik di Alam Semesta*
+## Filem utama — *Misi Rahsia Kampung Seri Embun*
 
-- **300 saat (5 minit)**, 16:9, sasaran **4K UHD (3840×2160) 60 fps**, kualiti tinggi.
-- **15 babak** (20 saat setiap satu): Pintu Misteri, Dunia Gula-gula, Donat Hidup, Lautan Terapung,
-  Bandar Kucing, Perlumbaan Angkasa, Planet Terbalik, Hutan Cendawan Bercahaya, Naga Mini,
-  Dunia Dalam Jam, Bandar Bawah Laut, Empat Zon Pelik, Portal Tidak Stabil, Pulang ke Rumah,
-  Tetamu daripada TV.
-- **Watak:** Bobo (anak panda berhod kuning, beg biru, kasut merah) dan Piko (robot terapung biru).
-- **Dubbing Bahasa Melayu** (30 dialog), **sari kata** putih beroutline hitam di bawah tengah
-  (maksimum 2 baris) + fail **SRT** berasingan (`film/subtitles.srt`).
+- **600 saat (10 minit)**, 16:9, **720p (1280×720) 60 fps**, H.264 + audio stereo.
+- **20 babak** (30 saat setiap satu) mengikut papan cerita: Pagi di Kampung, Objek Misteri, Robot KIKO,
+  Isyarat dari Bengkel, Bengkel Tok Rahim, Makmal Rahsia, Mesin Kristal, Sarung Tangan Ajaib, Kristal
+  Tenaga, Larian ke Dusun, Dusun Durian, Jambatan Kayu, Gua Tersembunyi, Robot Penjaga, Mod Hiburan,
+  Kawan Lama, Perlumbaan Pulang, Misi Terakhir, Kampung Kembali Normal, Roti Canai & Plot Twist.
+- **Watak:** Amir (baju hijau, seluar kelabu, kasut putih), Sara (tudung ungu muda, jaket biru),
+  Danial (baju oren, cermin mata bulat, beg serong), KIKO (robot heksagon putih terapung, mata biru),
+  Tok Rahim (misai putih, bekas jurutera), Robot Penjaga, Monyet dan Mak Cik Timah.
+- **Dubbing Bahasa Melayu** (63 dialog, tiada pertindihan), **sari kata** putih beroutline hitam di bawah
+  tengah (maksimum 2 baris) + fail **SRT** berasingan (`film/subtitles.srt`).
 - **Muzik latar + SFX** asli yang dijana secara prosedur oleh `tools/build_audio.py` (numpy/ffmpeg).
 - Skrip babak, garis masa, dan gaya ada dalam `film/`:
   - `index.html`, `style.css`, `core.js` (watak & pembantu), `assemble.js` (dialog, transisi, garis masa)
-  - `s01.js`–`s15.js` (satu fail setiap babak), `audio/voices/*.mp3` (klip suara)
-- `tools/lines.tsv` — senarai 30 dialog; `tools/build_audio.py` — bina runut bunyi, SRT dan `timing.json`.
+  - `s01.js`–`s20.js` (satu fail setiap babak), `audio/voices/*.mp3` (63 klip suara)
+- `tools/lines.tsv` — senarai 63 dialog; `tools/sfx.tsv` — senarai kesan bunyi;
+  `tools/build_audio.py` — bina runut bunyi, SRT dan `timing.json`.
 - `.github/workflows/render-video.yml` — bina audio, semak filem (`bloodmotion check`), rakam lembaran
   pratonton, render MP4 dan muat naik artifak `video` (`film.mp4`, `check.json`, `snapshot.json`,
   `review/`, `subtitles.srt`).
 
 ### Muat turun
 
-Hasil render 4K dimuat naik sebagai aset **GitHub Release**:
+Hasil render 720p dimuat naik sebagai aset **GitHub Release**:
 <https://github.com/Solelyy4/video-saya/releases/latest>
+
+- `Misi_Rahsia_Kampung_Seri_Embun_720p.mp4` — filem penuh 600 saat
+- `Subtitle_Bahasa_Melayu.srt` — sari kata Bahasa Melayu (63 dialog)
 
 ### Render semula di GitHub Actions
 
 Tab **Actions → Render video (bloodmotion) → Run workflow**:
 
 - `quality`: `high` (akhir) atau `draft` (cepat)
-- `resolution`: `4k`, `1080p`, atau `720p`
+- `resolution`: `720p` (lalai, disyorkan), `1080p`, atau `4k`
 - `start` / `end`: potong julat saat tertentu (pilihan)
 - `at`: rakam snapshot pada saat tertentu sahaja, cth. `3,10,16` (tidak render MP4)
 
@@ -45,12 +51,13 @@ sahaja (render MP4 penuh hanya melalui *workflow_dispatch* atau mesej commit `[r
   squash & stretch) — bukan 3D ray-traced atau motion blur sebenar.
 - Suara dubbing ialah **TTS sintetik**; penyegerakan bibir adalah anggaran mengikut tempoh klip.
 - Sari kata guna **font sans-serif sistem** kerana enjin render tiada font Montserrat/Nunito.
-- `bloodmotion check` melaporkan `ok: true` dengan amaran susun atur (bukan ralat).
+- Render 720p dipilih kerana lebih pantas; `bloodmotion check` melaporkan `ok: true` dengan 0 ralat.
 
-## Projek terdahulu — *SI BULAT*
+## Projek terdahulu
 
-Filem pendek 60 saat, 1920×1080, 60 fps, 9 sari kata Melayu (Release v1.0). Kod asalnya telah diganti
-oleh filem 300 saat di atas; versi lama kekal dalam sejarah Git.
+- *Pengembaraan Paling Pelik di Alam Semesta* — 300 saat (5 minit), 4K UHD 60 fps, 15 babak, 30 dialog
+  (Release v2.0). Kodnya kekal dalam sejarah Git.
+- *SI BULAT* — 60 saat, 1080p 60 fps, 9 sari kata Melayu (Release v1.0).
 
 ## Kenapa render di GitHub Actions, bukan di telefon?
 
@@ -76,7 +83,7 @@ python3 -m pip install numpy
 python3 tools/build_audio.py     # bina score.mp3, subtitles.srt, timing.json
 bloodmotion check film/ --json
 bloodmotion snapshot film/ --review --json --out review
-bloodmotion render film/ -o film.mp4 --resolution 4k --quality high --progress
+bloodmotion render film/ -o film.mp4 --resolution 720p --quality high --progress
 ```
 
 Windows (PowerShell): `irm https://github.com/bikinmotion/bloodmotion/releases/latest/download/install.ps1 | iex`
@@ -98,10 +105,10 @@ lebih perlahan; guna `--quality draft` atau `--resolution 720p` semasa mencuba.
 ## Menyunting filem
 
 - Setiap babak didaftarkan ke `window.__scenes` melalui `film/sXX.js`; `assemble.js` menyusun
-  15 babak (mula setiap 20 s), dialog, transisi portal dan pudar akhir.
+  20 babak (mula setiap 30 s), dialog, transisi dan pudar akhir.
 - Semua gerakan berada dalam garis masa GSAP dan mesti **deterministik** — tiada `setTimeout`,
   `Date.now()` atau `Math.random()` tanpa benih (`B.rng(seed)` disediakan dalam `core.js`).
-- Saiz/tempoh filem: atribut `data-duration="300"`, `data-width="1920"`, `data-height="1080"`,
+- Saiz/tempoh filem: atribut `data-duration="600"`, `data-width="1920"`, `data-height="1080"`,
   `data-fps="60"` pada `#root`.
 - Dialog dan masa mula ada dalam `tools/lines.tsv` serta jadual `LINES` dalam `assemble.js`
   (masa tamat mesti sepadan dengan log `python3 tools/build_audio.py`).
