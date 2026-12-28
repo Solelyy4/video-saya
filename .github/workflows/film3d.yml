@@ -18,7 +18,7 @@ on:
           - "1080p"
         default: "720p"
       at:
-        description: "Snapshot pada saat tertentu sahaja (cth: 2,26,72; kosong = render penuh 12 segmen)"
+        description: "Snapshot pada saat tertentu sahaja (cth: 2,26,72; kosong = render penuh 30 segmen)"
         default: ""
   push:
     paths:
@@ -111,7 +111,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seg: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        seg: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -133,13 +133,26 @@ jobs:
       - name: Render segmen
         run: |
           SEG=${{ matrix.seg }}
-          S=$((SEG * 50))
-          E=$((S + 50))
+          S=$((SEG * 20))
+          E=$((S + 20))
           QUALITY="${{ inputs.quality || 'draft' }}"
           RES="${{ inputs.resolution || '720p' }}"
           NAME=$(printf "seg_%02d" "$SEG")
           echo "Render $NAME: $S..$E kualiti=$QUALITY res=$RES"
-          bloodmotion render film3d/ -o "$NAME.mp4" --quality "$QUALITY" --resolution "$RES" --start "$S" --end "$E" --progress
+          # Segmen 20s (1200 bingkai @60fps) mengelak ranap SIGBUS pada segmen panjang.
+          OK=0
+          ATTEMPT=1
+          while [ "$ATTEMPT" -le 3 ]; do
+            echo "Percubaan $ATTEMPT untuk $NAME"
+            if bloodmotion render film3d/ -o "$NAME.mp4" --quality "$QUALITY" --resolution "$RES" --start "$S" --end "$E" --progress; then
+              OK=1
+              break
+            fi
+            rm -f "$NAME.mp4"
+            ATTEMPT=$((ATTEMPT + 1))
+            sleep 5
+          done
+          test "$OK" = "1"
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$NAME.mp4"
 
       - name: Upload segmen
@@ -183,7 +196,7 @@ jobs:
           ls -lh segs
           : > list.txt
           i=0
-          while [ "$i" -lt 12 ]; do
+          while [ "$i" -lt 30 ]; do
             f=$(printf "segs/seg_%02d.mp4" "$i")
             test -s "$f"
             ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$f"
