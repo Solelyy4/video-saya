@@ -10,9 +10,27 @@ on:
           - high
           - draft
         default: high
+      resolution:
+        description: "Resolusi"
+        type: choice
+        options:
+          - "4k"
+          - "1080p"
+          - "720p"
+        default: "4k"
+      start:
+        description: "Mula pada saat (kosong = 0)"
+        default: ""
+      end:
+        description: "Tamat pada saat (kosong = 300)"
+        default: ""
+      at:
+        description: "Snapshot pada saat tertentu sahaja (cth: 2,8,14)"
+        default: ""
   push:
     paths:
       - "film/**"
+      - "tools/**"
       - ".github/workflows/render-video.yml"
 
 permissions:
@@ -21,7 +39,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 150
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,6 +59,11 @@ jobs:
           fi
           ffmpeg -version | head -1
 
+      - name: Bina runut bunyi + SRT
+        run: |
+          python3 -m pip install --quiet numpy
+          python3 tools/build_audio.py
+
       - name: Doctor
         run: |
           bloodmotion --version
@@ -53,27 +76,38 @@ jobs:
           bloodmotion check film/ --json > check.json
           code=$?
           set -e
-          cat check.json
           if [ "$code" -eq 2 ]; then
             echo "::error::bloodmotion check: usage error"
             exit 1
           fi
           if ! jq -e '.ok == true' check.json > /dev/null; then
+            jq '{ok, errors, warnings: (.warnings[:8]), unsupported}' check.json || cat check.json
             echo "::error::bloodmotion check melaporkan ralat pada filem"
             exit 1
           fi
+          jq '{ok, errorCount: .errors|length, warnings: (.warnings[:5])}' check.json
 
       - name: Snapshot review sheets
         if: always()
         continue-on-error: true
-        run: bloodmotion snapshot film/ --review --json --out review | tee snapshot.json
+        run: |
+          AT="${{ inputs.at }}"
+          if [ -n "$AT" ]; then
+            bloodmotion snapshot film/ --at "$AT" --json --out review | tee snapshot.json
+          else
+            bloodmotion snapshot film/ --review --json --out review | tee snapshot.json
+          fi
 
       - name: Render MP4
-        if: steps.check.outcome == 'success'
+        if: steps.check.outcome == 'success' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]'))
         run: |
           QUALITY="${{ inputs.quality || 'high' }}"
-          echo "Render dengan kualiti: $QUALITY"
-          bloodmotion render film/ -o film.mp4 --quality "$QUALITY" --progress
+          RES="${{ inputs.resolution || '4k' }}"
+          ARGS=""
+          [ -n "${{ inputs.start }}" ] && ARGS="$ARGS --start ${{ inputs.start }}"
+          [ -n "${{ inputs.end }}" ] && ARGS="$ARGS --end ${{ inputs.end }}"
+          echo "Render: kualiti=$QUALITY res=$RES $ARGS"
+          bloodmotion render film/ -o film.mp4 --quality "$QUALITY" --resolution "$RES" $ARGS --progress
 
       - name: Upload artifacts
         if: always()
@@ -86,3 +120,4 @@ jobs:
             check.json
             snapshot.json
             review/
+            film/subtitles.srt

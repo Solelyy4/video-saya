@@ -8,3 +8,8 @@ snapshot.json
 # sistem
 .DS_Store
 Thumbs.db
+
+.audio_tmp/
+film/audio/score.mp3
+film/audio/timing.json
+film/subtitles.srt
