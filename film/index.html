@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Buat video tanpa browser</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0a0f1c; }
+  #root {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    background: #0a0f1c; color: #f4f1ea; font-family: Inter, sans-serif;
+  }
+  .clip { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .inner { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+  /* background */
+  #bg { background: radial-gradient(1200px 800px at 15% 10%, #16203a 0%, #0a0f1c 62%); }
+  .grid {
+    position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+  .blob { position: absolute; border-radius: 50%; }
+  #blob1 {
+    left: -300px; top: -300px; width: 1000px; height: 1000px;
+    background: radial-gradient(circle, rgba(255,77,46,0.42) 0%, rgba(255,77,46,0) 68%);
+  }
+  #blob2 {
+    left: 1220px; top: 300px; width: 1000px; height: 1000px;
+    background: radial-gradient(circle, rgba(78,124,255,0.38) 0%, rgba(78,124,255,0) 68%);
+  }
+
+  .kicker {
+    position: absolute; left: 140px; margin: 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 30px;
+    letter-spacing: 8px; color: #ff8b6e;
+  }
+
+  /* scene 1 */
+  #k1 { top: 250px; }
+  .hero {
+    position: absolute; left: 132px; margin: 0; font-weight: 800;
+    font-size: 190px; line-height: 1.02; letter-spacing: -0.035em; color: #f4f1ea;
+  }
+  #h1a { top: 310px; }
+  #h1b { top: 500px; color: #ff4d2e; }
+  #rule1 {
+    position: absolute; left: 140px; top: 772px; width: 560px; height: 8px;
+    border-radius: 4px; background: #c8ff3d; transform-origin: 0 50%;
+  }
+  #sub1 {
+    position: absolute; left: 140px; top: 812px; margin: 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 34px;
+    color: #9aa3b8; letter-spacing: 1px;
+  }
+
+  /* scene 2 */
+  #k2 { top: 132px; }
+  .cards { position: absolute; left: 140px; top: 300px; width: 1640px; height: 520px; }
+  .card {
+    position: absolute; top: 0; width: 500px; height: 500px; border-radius: 28px;
+    padding: 44px 42px; background: rgba(255,255,255,0.045);
+    border: 2px solid rgba(255,255,255,0.10);
+  }
+  #c1 { left: 0; }
+  #c2 { left: 570px; }
+  #c3 { left: 1140px; }
+  .card .num {
+    font-family: 'JetBrains Mono', monospace; font-size: 26px;
+    color: #ff8b6e; letter-spacing: 4px;
+  }
+  .card h2 { margin: 140px 0 18px 0; font-size: 72px; letter-spacing: -0.02em; color: #f4f1ea; }
+  .card p { margin: 0; font-size: 32px; color: #9aa3b8; line-height: 1.35; }
+
+  /* scene 3 */
+  #term {
+    position: absolute; left: 240px; top: 200px; width: 1440px; height: 680px;
+    border-radius: 26px; background: #0d1424; border: 2px solid rgba(255,255,255,0.12);
+    overflow: hidden; box-shadow: 0 50px 120px rgba(0,0,0,0.5);
+  }
+  .bar { position: relative; height: 74px; background: rgba(255,255,255,0.05); border-bottom: 2px solid rgba(255,255,255,0.08); }
+  .bar i { position: absolute; top: 28px; width: 18px; height: 18px; border-radius: 50%; }
+  .bar i:nth-child(1) { left: 34px; background: #ff5f57; }
+  .bar i:nth-child(2) { left: 66px; background: #febc2e; }
+  .bar i:nth-child(3) { left: 98px; background: #28c840; }
+  .bar span {
+    position: absolute; left: 150px; right: 150px; top: 21px; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 28px; color: #9aa3b8;
+  }
+  .code { padding: 52px 70px; font-family: 'JetBrains Mono', monospace; font-size: 40px; line-height: 1.9; }
+  .ln { color: #e8ecf5; white-space: nowrap; }
+  .ps { color: #c8ff3d; }
+  .ok { color: #c8ff3d; }
+  .dim { color: #7c8599; }
+  .lime { color: #c8ff3d; }
+
+  /* scene 4 */
+  #e1 {
+    position: absolute; left: 140px; top: 290px; margin: 0; font-weight: 900;
+    font-size: 300px; line-height: 1; letter-spacing: -0.04em; color: #f4f1ea;
+  }
+  #e2 {
+    position: absolute; left: 148px; top: 652px; width: 900px; height: 12px;
+    border-radius: 6px; background: #ff4d2e; transform-origin: 0 50%;
+  }
+  #e3 {
+    position: absolute; left: 148px; top: 712px; margin: 0;
+    font-size: 44px; color: #c9cfdd;
+  }
+  #e3 code { font-family: 'JetBrains Mono', monospace; color: #ff8b6e; font-size: 42px; }
+  #e4 {
+    position: absolute; left: 148px; top: 804px; margin: 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 28px; color: #7c8599; letter-spacing: 1px;
+  }
+</style>
+<script src="gsap.min.js"></script>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1920" data-height="1080" data-fps="30">
+
+  <div class="clip" id="bg" data-start="0" data-duration="18" data-track-index="0">
+    <div class="grid"></div>
+    <div class="blob" id="blob1"></div>
+    <div class="blob" id="blob2"></div>
+  </div>
+
+  <div class="clip" id="s1" data-start="0" data-duration="4" data-track-index="1">
+    <div class="inner" id="in1">
+      <p class="kicker" id="k1">VIDEO DARI HTML</p>
+      <h1 class="hero" id="h1a">Buat video</h1>
+      <h1 class="hero" id="h1b">tanpa browser.</h1>
+      <div id="rule1"></div>
+      <p id="sub1">bloodmotion · 1080p · 30fps</p>
+    </div>
+  </div>
+
+  <div class="clip" id="s2" data-start="4" data-duration="5" data-track-index="1">
+    <div class="inner" id="in2">
+      <p class="kicker" id="k2">APA YANG ANDA TULIS</p>
+      <div class="cards">
+        <div class="card" id="c1"><span class="num">01</span><h2>HTML + CSS</h2><p>Satu halaman, satu resipi.</p></div>
+        <div class="card" id="c2"><span class="num">02</span><h2>GSAP</h2><p>Animasi tepat ke frame.</p></div>
+        <div class="card" id="c3"><span class="num">03</span><h2>MP4</h2><p>Siap untuk semua platform.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip" id="s3" data-start="9" data-duration="4.5" data-track-index="1">
+    <div class="inner" id="in3">
+      <div id="term">
+        <div class="bar"><i></i><i></i><i></i><span>terminal</span></div>
+        <div class="code">
+          <div class="ln" id="ln1"><span class="ps">$</span> bloodmotion check film/ --json</div>
+          <div class="ln ok" id="ln2">✓ halaman bersih</div>
+          <div class="ln" id="ln3"><span class="ps">$</span> bloodmotion render film/ -o film.mp4</div>
+          <div class="ln dim" id="ln4">frame 1 … 540 · 1080p · 30fps</div>
+          <div class="ln lime" id="ln5">✓ film.mp4 siap</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip" id="s4" data-start="13.5" data-duration="4.5" data-track-index="1">
+    <div class="inner" id="in4">
+      <p id="e1">Siap.</p>
+      <div id="e2"></div>
+      <p id="e3">Edit <code>film/index.html</code>, push, dapat video.</p>
+      <p id="e4">bloodmotion 0.5.0 · GitHub Actions · Apache-2.0</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+
+  /* background: slow drift for the whole film */
+  tl.fromTo('#blob1', { x: 0, y: 0, scale: 1 }, { x: 520, y: 260, scale: 1.1, duration: 18, ease: 'none' }, 0);
+  tl.fromTo('#blob2', { x: 0, y: 0, scale: 1 }, { x: -420, y: -220, scale: 1.15, duration: 18, ease: 'none' }, 0);
+
+  /* scene 1: 0 – 4s */
+  tl.from('#k1', { y: 30, opacity: 0, duration: 0.6 }, 0.15);
+  tl.from('#h1a', { y: 110, opacity: 0, duration: 0.9 }, 0.3);
+  tl.from('#h1b', { y: 110, opacity: 0, duration: 0.9 }, 0.45);
+  tl.from('#rule1', { scaleX: 0, duration: 0.8, ease: 'power2.inOut' }, 0.9);
+  tl.from('#sub1', { y: 20, opacity: 0, duration: 0.6 }, 1.1);
+  tl.to('#in1', { opacity: 0, duration: 0.35, ease: 'power2.in' }, 3.65);
+
+  /* scene 2: 4 – 9s */
+  tl.from('#k2', { y: 30, opacity: 0, duration: 0.5 }, 4.1);
+  tl.from('#c1', { y: 140, opacity: 0, duration: 0.8 }, 4.3);
+  tl.from('#c2', { y: 140, opacity: 0, duration: 0.8 }, 4.5);
+  tl.from('#c3', { y: 140, opacity: 0, duration: 0.8 }, 4.7);
+  tl.to('#c1', { y: -18, borderColor: 'rgba(255,77,46,0.85)', duration: 0.45, ease: 'power2.out' }, 5.8);
+  tl.to('#c2', { y: -18, borderColor: 'rgba(255,77,46,0.85)', duration: 0.45, ease: 'power2.out' }, 6.25);
+  tl.to('#c3', { y: -18, borderColor: 'rgba(255,77,46,0.85)', duration: 0.45, ease: 'power2.out' }, 6.7);
+  tl.to('#in2', { opacity: 0, duration: 0.35, ease: 'power2.in' }, 8.65);
+
+  /* scene 3: 9 – 13.5s */
+  tl.from('#term', { y: 140, opacity: 0, scale: 0.96, duration: 0.8 }, 9.15);
+  tl.from('#ln1', { x: -40, opacity: 0, duration: 0.45 }, 9.75);
+  tl.from('#ln2', { x: -40, opacity: 0, duration: 0.4 }, 10.3);
+  tl.from('#ln3', { x: -40, opacity: 0, duration: 0.45 }, 10.9);
+  tl.from('#ln4', { opacity: 0, duration: 0.4 }, 11.6);
+  tl.from('#ln5', { y: 18, opacity: 0, duration: 0.45 }, 12.15);
+  tl.to('#in3', { opacity: 0, duration: 0.35, ease: 'power2.in' }, 13.15);
+
+  /* scene 4: 13.5 – 18s */
+  tl.from('#e1', { y: 130, opacity: 0, duration: 0.9 }, 13.8);
+  tl.from('#e2', { scaleX: 0, duration: 0.9, ease: 'power3.inOut' }, 14.2);
+  tl.from('#e3', { y: 40, opacity: 0, duration: 0.7 }, 14.6);
+  tl.from('#e4', { opacity: 0, duration: 0.7 }, 15.05);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+
+  /* Preview sahaja dalam pelayar: buka index.html?preview.
+     Enjin bloodmotion tidak melihat parameter ini, jadi render kekal deterministik. */
+  if (location.search.indexOf('preview') !== -1) {
+    var t0 = null;
+    var tick = function (ts) {
+      if (t0 === null) { t0 = ts; }
+      tl.time(((ts - t0) / 1000) % 18);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>

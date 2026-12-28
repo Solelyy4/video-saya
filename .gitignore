@@ -1,0 +1,10 @@
+# output render / snapshot tempatan
+film.mp4
+review/
+check.json
+snapshot.json
+.hyperframes/
+
+# sistem
+.DS_Store
+Thumbs.db

@@ -1,0 +1,81 @@
+name: Render video (bloodmotion)
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Kualiti render"
+        type: choice
+        options:
+          - high
+          - draft
+        default: high
+  push:
+    paths:
+      - "film/**"
+      - ".github/workflows/render-video.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install bloodmotion 0.5.0
+        env:
+          BLOODMOTION_VERSION: 0.5.0
+        run: |
+          curl -fsSL "https://github.com/bikinmotion/bloodmotion/releases/download/v${BLOODMOTION_VERSION}/install.sh" | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Doctor
+        run: |
+          bloodmotion --version
+          ffmpeg -version | head -1
+          bloodmotion doctor || true
+
+      - name: Check film
+        id: check
+        run: |
+          set +e
+          bloodmotion check film/ --json > check.json
+          code=$?
+          set -e
+          cat check.json
+          if [ "$code" -eq 2 ]; then
+            echo "::error::bloodmotion check: usage error"
+            exit 1
+          fi
+          if ! jq -e '.ok == true' check.json > /dev/null; then
+            echo "::error::bloodmotion check melaporkan ralat pada filem"
+            exit 1
+          fi
+
+      - name: Snapshot review sheets
+        if: always()
+        continue-on-error: true
+        run: bloodmotion snapshot film/ --review --json --out review | tee snapshot.json
+
+      - name: Render MP4
+        if: steps.check.outcome == 'success'
+        run: |
+          QUALITY="${{ inputs.quality || 'high' }}"
+          echo "Render dengan kualiti: $QUALITY"
+          bloodmotion render film/ -o film.mp4 --quality "$QUALITY" --progress
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          if-no-files-found: warn
+          path: |
+            film.mp4
+            check.json
+            snapshot.json
+            review/
