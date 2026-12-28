@@ -4,34 +4,44 @@
   html, body { margin: 0; padding: 0; background: #08111f; }
   #root { position: relative; width: 1280px; height: 720px; overflow: hidden; background: #08111f; font-family: sans-serif; }
   #gl { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; display: block; }
-  .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 250px; pointer-events: none;
-           background: linear-gradient(to top, rgba(5,10,22,0.86) 0%, rgba(5,10,22,0.45) 45%, rgba(5,10,22,0) 100%); }
+  .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 230px; pointer-events: none;
+           background: linear-gradient(to top, rgba(5,10,22,0.78) 0%, rgba(5,10,22,0.34) 48%, rgba(5,10,22,0) 100%); }
   .badge { position: absolute; right: 34px; top: 30px; padding: 9px 18px 10px; border-radius: 999px;
-           background: rgba(8,16,32,0.62); border: 1px solid rgba(255,214,138,0.55);
+           background: rgba(8,16,32,0.88); border: 1px solid rgba(255,214,138,0.6);
            color: #ffe2ac; font-size: 15px; font-weight: 700; letter-spacing: 2.2px; white-space: nowrap; }
   .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #7ff0ff; margin-right: 9px; vertical-align: 1px; }
-  .title { position: absolute; left: 64px; bottom: 58px; color: #ffffff; pointer-events: none; text-shadow: 0 4px 20px rgba(0,0,0,0.72); }
-  .kicker { font-size: 18px; font-weight: 700; letter-spacing: 5px; color: #ffce7c; margin-bottom: 9px; }
-  .title h1 { margin: 0; font-size: 66px; line-height: 1.06; font-weight: 800; letter-spacing: 0.5px; }
+  .title { position: absolute; left: 44px; bottom: 42px; padding: 18px 28px 20px; border-radius: 20px;
+           background: rgba(8,14,26,0.90); border: 1px solid rgba(255,214,138,0.42);
+           color: #ffffff; pointer-events: none; }
+  .tcontent { will-change: transform, opacity; }
+  .kicker { font-size: 17px; font-weight: 700; letter-spacing: 5px; color: #ffd98f; margin-bottom: 8px; }
+  .title h1 { margin: 0; font-size: 62px; line-height: 1.06; font-weight: 800; letter-spacing: 0.5px; }
   .title h1 em { font-style: normal; color: #ffe1a6; }
-  .endcard { position: absolute; right: 60px; bottom: 62px; text-align: right; color: #ffffff; pointer-events: none; text-shadow: 0 4px 20px rgba(0,0,0,0.72); }
-  .endcard .kicker { color: #8ff2ff; letter-spacing: 4px; font-size: 16px; }
-  .endcard h2 { margin: 0; font-size: 46px; line-height: 1.1; font-weight: 800; }
-  .endcard p { margin: 10px 0 0; font-size: 21px; font-weight: 600; color: #ffe1b0; letter-spacing: 0.5px; }
+  .endcard { position: absolute; right: 44px; bottom: 44px; text-align: right; padding: 16px 26px 18px; border-radius: 20px;
+             background: rgba(8,14,26,0.90); border: 1px solid rgba(143,242,255,0.38);
+             color: #ffffff; pointer-events: none; }
+  .econtent { will-change: transform, opacity; }
+  .endcard .kicker { color: #9ff4ff; letter-spacing: 4px; font-size: 16px; }
+  .endcard h2 { margin: 0; font-size: 42px; line-height: 1.1; font-weight: 800; }
+  .endcard p { margin: 9px 0 0; font-size: 20px; font-weight: 600; color: #ffe1b0; letter-spacing: 0.5px; }
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-width="1280" data-height="720" data-duration="10" data-fps="60">
-  <canvas id="gl" width="1280" height="720"></canvas>
+  <canvas id="gl" width="1280" height="720" data-layout-allow-overflow></canvas>
   <div class="shade"></div>
   <div class="badge"><span class="dot"></span>UJIAN WEBGL 3D &middot; 10 SAAT</div>
   <div class="title" id="title">
-    <div class="kicker">MISI RAHSIA</div>
-    <h1>Kampung <em>Seri Embun</em></h1>
+    <div class="tcontent" id="titleContent">
+      <div class="kicker">MISI RAHSIA</div>
+      <h1>Kampung <em>Seri Embun</em></h1>
+    </div>
   </div>
   <div class="endcard" id="endcard">
-    <div class="kicker">SETERUSNYA</div>
-    <h2>Filem 3D penuh?</h2>
-    <p>Three.js &middot; WebGL &middot; 720p 60fps</p>
+    <div class="econtent" id="endContent">
+      <div class="kicker">SETERUSNYA</div>
+      <h2>Filem 3D penuh?</h2>
+      <p>Three.js &middot; WebGL &middot; 720p 60fps</p>
+    </div>
   </div>
 </div>
 <script src="three.min.js"></script>
@@ -104,7 +114,7 @@
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.02;
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 140);
@@ -115,23 +125,24 @@
     c.width = 16; c.height = 512;
     var g = c.getContext("2d");
     var gr = g.createLinearGradient(0, 0, 0, 512);
-    gr.addColorStop(0.00, "#0c1a3a");
-    gr.addColorStop(0.36, "#37457f");
-    gr.addColorStop(0.58, "#a8587a");
-    gr.addColorStop(0.74, "#f08a5d");
-    gr.addColorStop(0.86, "#ffb46e");
-    gr.addColorStop(1.00, "#ffe0a6");
+    gr.addColorStop(0.00, "#0a1734");
+    gr.addColorStop(0.34, "#2e3a78");
+    gr.addColorStop(0.54, "#7c427f");
+    gr.addColorStop(0.68, "#c85a66");
+    gr.addColorStop(0.80, "#f28b58");
+    gr.addColorStop(0.92, "#ffbc78");
+    gr.addColorStop(1.00, "#ffd79b");
     g.fillStyle = gr;
     g.fillRect(0, 0, 16, 512);
     var tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     scene.background = tex;
   })();
-  scene.fog = new THREE.Fog(0xffb27a, 24, 74);
+  scene.fog = new THREE.Fog(0xf09a6a, 28, 88);
 
   // ---------- lights ----------
-  scene.add(new THREE.HemisphereLight(0xffe2bf, 0x2f4438, 0.72));
-  var sun = new THREE.DirectionalLight(0xffc78f, 1.65);
+  scene.add(new THREE.HemisphereLight(0xffd8b8, 0x2c3a2c, 0.46));
+  var sun = new THREE.DirectionalLight(0xffc287, 1.32);
   sun.position.set(7.5, 10.5, 6.5);
   sun.castShadow = true;
   sun.shadow.mapSize.width = 1024;
@@ -146,27 +157,27 @@
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
   scene.add(sun.target);
-  var fill = new THREE.DirectionalLight(0x7fb2ff, 0.55);
+  var fill = new THREE.DirectionalLight(0x7fb2ff, 0.34);
   fill.position.set(-8, 6, -5);
   scene.add(fill);
 
   // ---------- ground ----------
-  var groundMat = mat(0x4f7d3f, { roughness: 1 });
+  var groundMat = mat(0x3f6a34, { roughness: 1 });
   var ground = mesh(scene, new THREE.PlaneGeometry(90, 90, 1, 1), groundMat, 0, 0, 0, false, true);
   ground.rotation.x = -Math.PI / 2;
 
   // dirt path running from foreground to the warung door
-  var pathMat = mat(0xc9a26b, { roughness: 1 });
+  var pathMat = mat(0xb18752, { roughness: 1 });
   var path = mesh(scene, new THREE.PlaneGeometry(2.7, 34, 1, 1), pathMat, 0.95, 0.012, 0, false, true);
   path.rotation.x = -Math.PI / 2;
-  var pathMat2 = mat(0xbf9760, { roughness: 1 });
+  var pathMat2 = mat(0xa67c4a, { roughness: 1 });
   var path2 = mesh(scene, new THREE.PlaneGeometry(4.2, 1.5, 1, 1), pathMat2, -0.9, 0.014, 2.0, false, true);
   path2.rotation.x = -Math.PI / 2;
   path2.rotation.z = 0.2;
 
   // ---------- distant scenery ----------
-  var hillMatA = mat(0x2f5160, { roughness: 1, flatShading: true });
-  var hillMatB = mat(0x3a5f61, { roughness: 1, flatShading: true });
+  var hillMatA = mat(0x27465a, { roughness: 1, flatShading: true });
+  var hillMatB = mat(0x2f5158, { roughness: 1, flatShading: true });
   var hillGeo = new THREE.SphereGeometry(1, 18, 12);
   var hills = [
     [-22, -1.5, -34, 15, 7.5, 8, hillMatA],
@@ -182,12 +193,12 @@
     hm.castShadow = false; hm.receiveShadow = false;
     scene.add(hm);
   }
-  var sunDisc = new THREE.Mesh(new THREE.SphereGeometry(2.5, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffe6b8, fog: false }));
-  sunDisc.position.set(-17, 9.5, -38);
+  var sunDisc = new THREE.Mesh(new THREE.SphereGeometry(2.8, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffe0a8, fog: false }));
+  sunDisc.position.set(-19, 7.4, -44);
   scene.add(sunDisc);
 
   // clouds
-  var cloudMat = mat(0xffd3bd, { roughness: 1, emissive: 0x7a3d36, emissiveIntensity: 0.35 });
+  var cloudMat = mat(0xffc9b0, { roughness: 1, emissive: 0x7a3d36, emissiveIntensity: 0.16 });
   var cloudDefs = [
     [-11, 10.4, -27, 1.0, 0.3],
     [5.5, 11.6, -32, 1.25, 0.5],
@@ -215,11 +226,11 @@
   }
 
   // ---------- trees ----------
-  var trunkMat = mat(0x6b4527, { roughness: 0.95 });
+  var trunkMat = mat(0x5d3a20, { roughness: 0.95 });
   var leafMats = [
-    mat(0x2f6b3a, { roughness: 0.95, flatShading: true }),
-    mat(0x3c7c42, { roughness: 0.95, flatShading: true }),
-    mat(0x285c38, { roughness: 0.95, flatShading: true })
+    mat(0x245a30, { roughness: 0.95, flatShading: true }),
+    mat(0x2e6b39, { roughness: 0.95, flatShading: true }),
+    mat(0x1d4d2c, { roughness: 0.95, flatShading: true })
   ];
   var swayTrees = [];
   function makeTree(x, z, s, lm, phase) {
@@ -245,7 +256,7 @@
   makeTree(-10.5, -1.5, 1.3, leafMats[2], 5.2);
 
   // bushes & rocks
-  var bushMat = mat(0x2c5f36, { roughness: 1, flatShading: true });
+  var bushMat = mat(0x22512d, { roughness: 1, flatShading: true });
   var bushGeo = new THREE.IcosahedronGeometry(1, 1);
   var bushDefs = [
     [-5.0, 0.35, 0.2, 0.75], [-4.6, 0.3, 0.9, 0.55], [2.9, 0.35, -1.6, 0.7],
@@ -269,7 +280,7 @@
   // grass tufts + flowers (deterministic scatter)
   var rnd = mulberry32(20261229);
   var tuftGeo = new THREE.ConeGeometry(0.075, 0.24, 5);
-  var tuftMat = mat(0x6aa84f, { roughness: 1 });
+  var tuftMat = mat(0x548c3f, { roughness: 1 });
   for (var ti = 0; ti < 70; ti++) {
     var tx = rnd() * 20 - 10;
     var tz = rnd() * 13 - 7;
@@ -300,11 +311,11 @@
   warung.rotation.y = 0.15;
   scene.add(warung);
 
-  var wallMat = mat(0xe9d6aa, { roughness: 0.92 });
-  var woodDark = mat(0x6b4527, { roughness: 0.9 });
-  var woodMid = mat(0x8c5a33, { roughness: 0.88 });
-  var roofMat = mat(0x9c3f2b, { roughness: 0.85 });
-  var roofTrim = mat(0x6e2a1d, { roughness: 0.9 });
+  var wallMat = mat(0xe6cf9e, { roughness: 0.92 });
+  var woodDark = mat(0x5e3a1e, { roughness: 0.9 });
+  var woodMid = mat(0x7f4f2b, { roughness: 0.88 });
+  var roofMat = mat(0x8e3322, { roughness: 0.85 });
+  var roofTrim = mat(0x632417, { roughness: 0.9 });
 
   // stilts + floor slab
   var postGeo = new THREE.CylinderGeometry(0.11, 0.13, 0.52, 10);
@@ -378,7 +389,7 @@
     var tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = 4;
-    var signMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, emissive: 0x3a2410, emissiveIntensity: 0.35 });
+    var signMat = new THREE.MeshBasicMaterial({ map: tex });
     var sign = mesh(warung, new THREE.PlaneGeometry(1.85, 0.45), signMat, 0, 3.62, 1.77, false, false);
     sign.rotation.x = -0.02;
   })();
@@ -532,7 +543,7 @@
   var kikoWhite = new THREE.MeshStandardMaterial({ color: 0xe9eff6, metalness: 0.5, roughness: 0.28 });
   var kikoDark = new THREE.MeshStandardMaterial({ color: 0x1f2b3a, metalness: 0.55, roughness: 0.32 });
   var kikoOrange = mat(0xff9f43, { roughness: 0.45, metalness: 0.1 });
-  var kikoGlow = new THREE.MeshStandardMaterial({ color: 0x9ff6ff, emissive: 0x35d6ff, emissiveIntensity: 2.0, roughness: 0.3 });
+  var kikoGlow = new THREE.MeshStandardMaterial({ color: 0x7fe9ff, emissive: 0x22c4f5, emissiveIntensity: 1.5, roughness: 0.3 });
 
   var kb = mesh(kikoBody, new THREE.SphereGeometry(0.44, 28, 20), kikoWhite, 0, 0.95, 0);
   kb.scale.set(1.0, 1.12, 0.86);
@@ -618,7 +629,9 @@
 
   // ---------- DOM overlays ----------
   var titleEl = document.getElementById("title");
+  var titleContent = document.getElementById("titleContent");
   var endEl = document.getElementById("endcard");
+  var endContent = document.getElementById("endContent");
 
   // ---------- animation ----------
   function apply(t) {
@@ -676,7 +689,7 @@
     ringGroup.rotation.y = t * 2.8;
     antennaBall.scale.setScalar(1 + 0.22 * Math.sin(t * 7));
     thrust.scale.set(1 + 0.18 * Math.sin(t * 11), 0.55 + 0.14 * Math.sin(t * 11), 1 + 0.18 * Math.sin(t * 11));
-    kikoGlow.emissiveIntensity = 1.9 + 0.35 * Math.sin(t * 6);
+    kikoGlow.emissiveIntensity = 1.45 + 0.3 * Math.sin(t * 6);
     kikoLight.intensity = 0.85 + 0.22 * Math.sin(t * 3);
     kArmL.rotation.z = -0.55 + Math.sin(t * 2.2) * 0.12;
     kArmR.rotation.z = 0.55 - Math.sin(t * 2.2) * 0.12;
@@ -696,14 +709,16 @@
     fireflies.position.y = Math.sin(t * 0.9) * 0.12;
     ffMat.opacity = 0.62 + 0.3 * Math.sin(t * 2.3);
 
-    // DOM overlays
-    var tIn = clamp01((t - 0.25) / 0.55);
-    var tOut = clamp01((t - 4.5) / 0.7);
-    titleEl.style.opacity = String(tIn * (1 - tOut));
-    titleEl.style.transform = "translateY(" + (1 - tIn) * 26 + "px)";
-    var eIn = smooth(8.25, 9.0, t);
-    endEl.style.opacity = String(eIn);
-    endEl.style.transform = "translateY(" + (1 - eIn) * 22 + "px)";
+    // DOM overlays (panel stays solid; only its content fades/slides)
+    var tIn = smooth(0.25, 0.85, t);
+    var tOut = smooth(4.45, 5.05, t);
+    titleEl.style.display = (t > 0.12 && t < 5.15) ? "block" : "none";
+    titleContent.style.opacity = String(tIn * (1 - tOut));
+    titleContent.style.transform = "translateY(" + ((1 - tIn) * 24 - tOut * 18) + "px)";
+    var eIn = smooth(8.25, 8.9, t);
+    endEl.style.display = t > 8.12 ? "block" : "none";
+    endContent.style.opacity = String(eIn);
+    endContent.style.transform = "translateY(" + ((1 - eIn) * 22) + "px)";
 
     renderer.render(scene, camera);
   }
