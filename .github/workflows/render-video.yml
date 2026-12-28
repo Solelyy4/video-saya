@@ -99,7 +99,7 @@ jobs:
           fi
 
       - name: Render MP4
-        if: steps.check.outcome == 'success' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]'))
+        if: steps.check.outcome == 'success' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]')) && inputs.at == ''
         run: |
           QUALITY="${{ inputs.quality || 'high' }}"
           RES="${{ inputs.resolution || '4k' }}"

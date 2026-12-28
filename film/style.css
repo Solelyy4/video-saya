@@ -2,7 +2,7 @@
 html, body { margin: 0; background: #05070f; }
 #root {
   position: relative; width: 1920px; height: 1080px; overflow: hidden;
-  background: #0a1330; font-family: Nunito, sans-serif;
+  background: #0a1330; font-family: sans-serif;
 }
 #film { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
 .sc { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden;
@@ -143,7 +143,7 @@ html, body { margin: 0; background: #05070f; }
 #caps { position: absolute; left: 0; bottom: 44px; width: 1920px; z-index: 80; text-align: center; }
 .cap { position: absolute; left: 0; bottom: 0; width: 1920px; text-align: center; opacity: 0; }
 .cap span { display: inline-block; max-width: 1620px; padding: 12px 36px 15px; border-radius: 22px;
-  background: rgba(6,10,24,0.64); font-family: Montserrat, sans-serif; font-weight: 600; font-size: 46px;
+  background: rgba(6,10,24,0.64); font-family: sans-serif; font-weight: 600; font-size: 46px;
   line-height: 1.26; color: #ffffff;
   text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000, 0 3px 0 #000, 0 -3px 0 #000, 3px 0 0 #000, -3px 0 0 #000, 0 6px 12px rgba(0,0,0,.55); }
 #vignette { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 70;
