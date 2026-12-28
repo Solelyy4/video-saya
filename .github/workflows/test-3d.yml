@@ -1,0 +1,106 @@
+name: Ujian 3D WebGL (bloodmotion)
+
+on:
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Kualiti render"
+        type: choice
+        options:
+          - draft
+          - high
+        default: draft
+      resolution:
+        description: "Resolusi"
+        type: choice
+        options:
+          - "720p"
+          - "1080p"
+        default: "720p"
+      at:
+        description: "Snapshot pada saat tertentu sahaja (cth: 1.5,4.8,8.8; kosong = render penuh)"
+        default: ""
+  push:
+    paths:
+      - "test3d/**"
+      - ".github/workflows/test-3d.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test3d:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install bloodmotion 0.5.0
+        env:
+          BLOODMOTION_VERSION: 0.5.0
+        run: |
+          curl -fsSL "https://github.com/bikinmotion/bloodmotion/releases/download/v${BLOODMOTION_VERSION}/install.sh" | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      - name: Doctor
+        run: |
+          bloodmotion --version
+          bloodmotion doctor
+
+      - name: Check ujian 3D
+        id: check
+        run: |
+          set +e
+          bloodmotion check test3d/ --json > check3d.json
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "::error::bloodmotion check: usage error"
+            exit 1
+          fi
+          if ! jq -e '.ok == true' check3d.json > /dev/null; then
+            jq '{ok, errors, warnings: (.warnings[:8]), unsupported}' check3d.json || cat check3d.json
+            echo "::error::bloodmotion check melaporkan ralat pada ujian 3D"
+            exit 1
+          fi
+          jq '{ok, errorCount: .errors|length, warnings: (.warnings[:5]), unsupported}' check3d.json
+
+      - name: Snapshot
+        if: always()
+        continue-on-error: true
+        run: |
+          AT="${{ inputs.at }}"
+          if [ -n "$AT" ]; then
+            bloodmotion snapshot test3d/ --at "$AT" --json --out review3d | tee snapshot3d.json
+          else
+            bloodmotion snapshot test3d/ --at "0.6,2.2,4.8,7.4,9.2" --json --out review3d | tee snapshot3d.json
+          fi
+
+      - name: Render MP4 ujian 3D
+        if: steps.check.outcome == 'success' && inputs.at == ''
+        run: |
+          QUALITY="${{ inputs.quality || 'draft' }}"
+          RES="${{ inputs.resolution || '720p' }}"
+          echo "Render 3D: kualiti=$QUALITY res=$RES"
+          time bloodmotion render test3d/ -o test3d.mp4 --quality "$QUALITY" --resolution "$RES" --progress
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test3d
+          if-no-files-found: warn
+          path: |
+            test3d.mp4
+            check3d.json
+            snapshot3d.json
+            review3d/
