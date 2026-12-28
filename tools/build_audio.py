@@ -439,7 +439,7 @@ def sfx_bubble(f0=380.0, f1=820.0, dur=0.14, amp=0.38):
 
 
 def sfx_chime(base=880.0, amp=0.34):
-    return (note(base, 1.1, "bell", amp) + note(base * 1.5, 1.0, "bell", amp * 0.5)).astype(np.float32)
+    return (note(base, 1.1, "bell", amp) + note(base * 1.5, 1.1, "bell", amp * 0.5)).astype(np.float32)
 
 
 def sfx_tick(freq=1400.0, amp=0.34):
