@@ -3,7 +3,7 @@
 Projek ini ialah templat filem [bloodmotion](https://github.com/bikinmotion/bloodmotion) 0.5.0:
 satu halaman HTML (dengan GSAP) dirender menjadi `film.mp4` tanpa browser.
 
-- `film/index.html` — filem demo 18 saat, 1920×1080, 30fps, 4 babak (dalam Bahasa Melayu).
+- `film/index.html` — filem pendek animasi 3D kartun *SI BULAT* (60 saat, 1920×1080, 60fps, 9 sari kata dalam Bahasa Melayu).
 - `film/gsap.min.js` — GSAP 3.15.1, disimpan setempat (enjin tidak membaca rangkaian).
 - `.github/workflows/render-video.yml` — render automatik di GitHub Actions (Ubuntu 24.04).
 - Skill `bloodmotion` sudah dipasang di OpenCode (`config/opencode/skills/bloodmotion/SKILL.md`).
@@ -29,7 +29,7 @@ satu halaman HTML (dengan GSAP) dirender menjadi `film.mp4` tanpa browser.
    Di dalamnya: `film.mp4`, `check.json`, `snapshot.json`, dan `review/` (lembaran gambar pratonton).
 
 Kos: percuma untuk repositori awam; repo peribadi menggunakan kuota minit Actions.
-Masa render: beberapa minit untuk filem 18 saat (runner 4 teras CPU).
+Masa render: beberapa minit untuk filem 60 saat (runner 4 teras CPU).
 
 ## 2. Komputer sendiri
 
@@ -93,5 +93,5 @@ Semua kandungan dan animasi ada dalam `film/index.html`:
   deterministik — tiada `setTimeout`, `Date.now()` atau `Math.random()` tanpa seed.
 - Saiz/tempoh filem: atribut `data-duration`, `data-width`, `data-height`, `data-fps` pada `#root`.
 - Untuk muzik: letak fail audio dalam `film/` dan tambah
-  `<audio src="muzik.mp3" data-start="0" data-duration="18" data-track-index="5" data-volume="0.6"></audio>`
+  `<audio src="muzik.mp3" data-start="0" data-duration="60" data-track-index="5" data-volume="0.6"></audio>`
   dalam `#root`.
