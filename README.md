@@ -53,6 +53,19 @@ sahaja (render MP4 penuh hanya melalui *workflow_dispatch* atau mesej commit `[r
 - Sari kata guna **font sans-serif sistem** kerana enjin render tiada font Montserrat/Nunito.
 - Render 720p dipilih kerana lebih pantas; `bloodmotion check` melaporkan `ok: true` dengan 0 ralat.
 
+## Ujian 3D WebGL sebenar (10 saat) — Release v3.1
+
+- Folder `test3d/` (`index.html` + `three.min.js` r128) — babak 3D **Three.js/WebGL** sebenar:
+  warung kampung, pokok low-poly, bukit, matahari terbenam, lampu, zarah api; watak Amir, Sara,
+  Danial dan robot KIKO dibina daripada primitif 3D dengan bayang sebenar, kamera mengorbit 3D.
+- Render melalui `.github/workflows/test-3d.yml` (`bloodmotion check test3d/` → snapshot →
+  `bloodmotion render test3d/ -o test3d.mp4 --resolution 720p --fps 60`).
+- Keputusan: 1280×720, 60 fps, 600 bingkai, 10 saat, H.264 (tanpa audio); `check` = `ok: true`,
+  0 ralat, 0 amaran, `unsupported: []`; render kualiti `high` 720p ambil **~75 saat** di runner CPU
+  GitHub Actions (SwiftShader).
+- Muat turun: <https://github.com/Solelyy4/video-saya/releases/tag/v3.1>
+  (`Ujian_3D_WebGL_10s_720p.mp4` + `Lembaran_Sentuh_Ujian_3D.jpg`).
+
 ## Projek terdahulu
 
 - *Pengembaraan Paling Pelik di Alam Semesta* — 300 saat (5 minit), 4K UHD 60 fps, 15 babak, 30 dialog
