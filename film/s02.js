@@ -43,10 +43,10 @@
     var T = t0;
 
     /* kamera dekat dengan meja, kemudian tarik keluar */
-    tl.fromTo(q('.cam'), { scale: 1.25, x: -462, y: -200 }, { scale: 1.25, x: -462, y: -200, duration: 0.01 }, T);
+    tl.fromTo(q('.cam'), { scale: 1.25, x: -225, y: -120 }, { scale: 1.25, x: -225, y: -120, duration: 0.01 }, T);
     tl.to(q('.cam'), { scale: 1.0, x: 0, y: 0, duration: 1.8, ease: 'power2.inOut' }, T + 6.4);
-    tl.to(q('.cam'), { x: -150, duration: 6.0, ease: 'sine.inOut' }, 52.0);
-    tl.to(q('.cam'), { x: 0, duration: 2.6, ease: 'sine.inOut' }, 57.6);
+    tl.to(q('.cam'), { scale: 1.06, x: -34, y: -14, duration: 6.0, ease: 'sine.inOut' }, 52.0);
+    tl.to(q('.cam'), { scale: 1.0, x: 0, y: 0, duration: 2.6, ease: 'sine.inOut' }, 57.6);
 
     /* ----- makan pagi (0–2.6) ----- */
     tl.to(q('.kDan .danial .k-mouth'), { scaleY: 1.5, duration: 0.22, ease: 'sine.inOut', yoyo: true, repeat: 5, immediateRender: false }, T + 0.2);

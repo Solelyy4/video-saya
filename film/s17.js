@@ -72,9 +72,9 @@
       '<div class="abs zapS" style="left:820px;top:380px;width:560px;height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(140,240,255,0),#ffffff,#8ff3ff,rgba(140,240,255,0));box-shadow:0 0 22px rgba(120,235,255,.9);transform:rotate(-8deg);opacity:0;z-index:13;"></div>' +
       '<div class="abs rFlick" style="left:0;top:0;width:1920px;height:1080px;background:#8fdcff;opacity:0;z-index:15;mix-blend-mode:normal;"></div>' +
       /* HUD */
-      '<div class="abs rHud" style="left:40px;top:32px;width:440px;height:74px;border-radius:16px;background:linear-gradient(180deg,rgba(30,10,14,.85),rgba(14,6,10,.9));box-shadow:0 0 0 3px rgba(255,90,80,.75),0 0 22px rgba(255,70,60,.4);z-index:18;">' +
+      '<div class="abs rHud" style="left:40px;top:32px;width:466px;height:74px;border-radius:16px;background:linear-gradient(180deg,rgba(30,10,14,.85),rgba(14,6,10,.9));box-shadow:0 0 0 3px rgba(255,90,80,.75),0 0 22px rgba(255,70,60,.4);z-index:18;">' +
         '<div class="abs hudDot" style="left:22px;top:28px;width:20px;height:20px;border-radius:50%;background:#ff4a3a;box-shadow:0 0 12px #ff4a3a;"></div>' +
-        '<div class="abs hlabel" style="left:56px;top:14px;width:370px;height:46px;justify-content:flex-start;font-size:28px;color:#ffd06a;letter-spacing:1px;text-shadow:0 2px 0 rgba(0,0,0,.4);">SISTEM TENAGA • KRITIKAL</div>' +
+        '<div class="abs hlabel" style="left:56px;top:14px;width:394px;height:46px;justify-content:flex-start;font-size:28px;color:#ffd06a;letter-spacing:1px;text-shadow:0 2px 0 rgba(0,0,0,.4);">SISTEM TENAGA • KRITIKAL</div>' +
       '</div>' +
       /* panggilan holo Tok Rahim */
       B.holoPanel('rahimHolo', 'left:1230px;top:52px;width:470px;height:316px;transform-origin:50% 50%;z-index:19;', rahimInner) +

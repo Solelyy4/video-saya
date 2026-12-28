@@ -18,7 +18,7 @@
 
   /* ---------- panel amaran KIKO ---------- */
   var holoAlert =
-    '<div class="abs holoAlert" style="left:560px;top:128px;width:520px;height:330px;border-radius:20px;background:linear-gradient(180deg,rgba(52,10,22,.94),rgba(20,6,20,.96));box-shadow:0 0 0 4px rgba(255,120,90,.9),0 0 36px rgba(255,90,70,.6),inset 0 0 0 2px rgba(255,255,255,.12);opacity:0;transform-origin:50% 100%;z-index:14;">' +
+    '<div class="abs holoAlert" style="left:748px;top:170px;width:520px;height:330px;border-radius:20px;background:linear-gradient(180deg,rgba(52,10,22,.94),rgba(20,6,20,.96));box-shadow:0 0 0 4px rgba(255,120,90,.9),0 0 36px rgba(255,90,70,.6),inset 0 0 0 2px rgba(255,255,255,.12);opacity:0;transform-origin:50% 100%;z-index:14;">' +
       '<div class="abs hlabel" style="left:0;top:12px;width:100%;height:44px;font-size:30px;color:#ffd06a;letter-spacing:4px;text-shadow:0 2px 0 rgba(0,0,0,.45);">! AMARAN !</div>' +
       '<div class="abs" style="left:26px;top:74px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(40,90,120,.5) 0%,rgba(10,26,48,.85) 70%);box-shadow:inset 0 0 0 4px rgba(120,220,255,.55),0 0 20px rgba(90,200,255,.3);"></div>' +
       '<div class="abs" style="left:56px;top:104px;width:140px;height:140px;border-radius:50%;border:3px solid rgba(120,220,255,.3);"></div>' +

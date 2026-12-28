@@ -25,7 +25,7 @@
 
   /* ---------- bengkel Tok Rahim (luaran) ---------- */
   var shed =
-    '<div class="s19Shed" style="position:absolute;left:1380px;top:350px;width:600px;height:640px;z-index:4;">' +
+    '<div class="s19Shed" style="position:absolute;left:1300px;top:350px;width:600px;height:640px;z-index:4;">' +
       '<div class="abs" style="left:20px;top:200px;width:560px;height:400px;border-radius:8px;background:linear-gradient(180deg,#f0d9b4,#d2b48a);box-shadow:inset -14px -14px 0 rgba(80,50,20,.16);"></div>' +
       '<div class="abs" style="left:0;top:96px;width:600px;height:150px;border-radius:30px 30px 10px 10px;background:repeating-linear-gradient(90deg,#b0472e 0 34px,#983a24 34px 40px);box-shadow:inset 0 12px 0 rgba(255,255,255,.16),0 12px 0 rgba(0,0,0,.22);"></div>' +
       '<div class="abs" style="left:250px;top:248px;width:180px;height:352px;border-radius:8px;background:linear-gradient(180deg,#7a5836,#5a3e24);box-shadow:inset 0 0 0 8px #8f6a42,inset 0 30px 0 rgba(0,0,0,.12);"></div>' +
@@ -101,13 +101,13 @@
     tl.set(q('.kikoWrap'), { x: 0, y: 0, rotation: 0 }, T);
 
     /* ---------- kamera ---------- */
-    tl.fromTo(q('.cam'), { scale: 1.06, x: 30, y: 0 }, { scale: 1.03, x: 0, y: 0, duration: 5.2, ease: 'sine.out' }, T);
-    tl.to(q('.cam'), { scale: 1.07, x: 34, y: 4, duration: 5.2, ease: 'sine.inOut' }, T + 5.0);
-    tl.to(q('.cam'), { scale: 1.11, x: 96, y: 14, duration: 3.4, ease: 'sine.inOut' }, T + 10.4);
-    tl.to(q('.cam'), { scale: 1.06, x: 60, y: 0, duration: 2.6, ease: 'sine.inOut' }, T + 14.0);
-    tl.to(q('.cam'), { scale: 1.13, x: 130, y: 18, duration: 3.4, ease: 'sine.inOut' }, T + 17.0);
-    tl.to(q('.cam'), { scale: 1.06, x: 40, y: 4, duration: 4.0, ease: 'sine.inOut' }, T + 21.0);
-    tl.to(q('.cam'), { scale: 1.08, x: 70, y: 8, duration: 4.0, ease: 'sine.inOut' }, T + 25.2);
+    tl.fromTo(q('.cam'), { scale: 1.06, x: -24, y: 0 }, { scale: 1.03, x: 0, y: 0, duration: 5.2, ease: 'sine.out' }, T);
+    tl.to(q('.cam'), { scale: 1.05, x: -34, y: 4, duration: 5.2, ease: 'sine.inOut' }, T + 5.0);
+    tl.to(q('.cam'), { scale: 1.07, x: -62, y: 10, duration: 3.4, ease: 'sine.inOut' }, T + 10.4);
+    tl.to(q('.cam'), { scale: 1.03, x: -8, y: 0, duration: 2.6, ease: 'sine.inOut' }, T + 14.0);
+    tl.to(q('.cam'), { scale: 1.08, x: -66, y: 12, duration: 3.4, ease: 'sine.inOut' }, T + 17.0);
+    tl.to(q('.cam'), { scale: 1.04, x: -20, y: 4, duration: 4.0, ease: 'sine.inOut' }, T + 21.0);
+    tl.to(q('.cam'), { scale: 1.06, x: -44, y: 8, duration: 4.0, ease: 'sine.inOut' }, T + 25.2);
 
     /* ---------- awan ---------- */
     tl.to(q('.cam .sky .c1'), { x: 70, duration: 30, ease: 'none' }, T);

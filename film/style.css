@@ -736,3 +736,10 @@ html, body { margin: 0; background: #05070f; }
 .machine .m-arm { top: 420px; width: 110px; height: 60px; border-radius: 26px; background: linear-gradient(180deg, #5a72b0, #2c3c74); box-shadow: inset 0 8px 0 rgba(255,255,255,.18); transform-origin: 50% 50%; transform: none; }
 .machine .m-arm.l { left: 20px; }
 .machine .m-arm.r { left: 390px; }
+
+/* ----------------  pembetulan cermin mata Danial (bekas perlu selebar muka)  ---------------- */
+.danial .k-glasses { left: 12px; top: 24px; width: 142px; height: 130px; }
+.k-glass { top: 44px; }
+.k-glass.l { left: 16px; }
+.k-glass.r { right: 16px; }
+.k-bridge { left: 60px; top: 64px; width: 22px; }
