@@ -524,7 +524,8 @@
     var z = zones[ch.zone];
     var lay = layouts[si];
     var ltArr = lineTimes[si];
-    var endOn = (si === NCH - 1 && lt >= 56.45);
+    var endingPhase = (si === NCH - 1 && lt >= 56.45);
+    var endOn = endingPhase && lt < 59.45;
 
     // langit, lampu, zon
     setSky(ch.sky || "morning");
@@ -581,10 +582,8 @@
       a.z = e.z;
       a.obj.visible = true;
       var speaking = (ei === spkEntryIdx) && envFade > 0.01;
-      var isSpk = speaking;
       poseActor(e, a, lt, speaking, env, spkX, (ei === spkEntryIdx && envFade > 0.01) ? ringOut : null);
       if (ei === spkEntryIdx && envFade > 0.01) ringHas = true;
-      if (isSpk) a.dz = a.dz;
     }
     if (ringHas) {
       ring.visible = true;
@@ -622,7 +621,7 @@
     }
 
     // ---------- cip babak (intro) ----------
-    var chipOn = (si >= 1 && lt > 0.5 && lt < 4.6 && !endOn);
+    var chipOn = (si >= 1 && lt > 0.5 && lt < 4.6 && !endingPhase);
     chipEl.style.display = chipOn ? "block" : "none";
     if (chipOn) {
       setText(chipKicker, "chipKicker", "BAB " + (si + 1) + "/" + NCH + "  \u00b7  " + ch.topic);
@@ -633,7 +632,8 @@
     }
 
     // ---------- mini cip berterusan ----------
-    var miniOn = (si > 0 || lt > 5.0) && !endOn;
+    // (disembunyikan sewaktu cip intro / dedahan veil supaya tiada teks bertindih atau terhalang)
+    var miniOn = ((si > 0 && lt > 4.7) || (si === 0 && lt > 5.0)) && !endingPhase;
     miniChip.style.display = miniOn ? "block" : "none";
     if (miniOn) {
       setText(miniText, "miniText", ch.topic + "  \u00b7  " + ch.title);
@@ -645,7 +645,7 @@
     for (var c2 = 0; c2 < cArr.length; c2++) {
       var cc = cArr[c2];
       if (lt >= cc.t - 0.25 && lt <= cc.t + cc.dur + 0.15) {
-        if (!endOn) actCard = c2;
+        if (!endingPhase) actCard = c2;
         break;
       }
     }
@@ -670,7 +670,7 @@
     }
 
     // ---------- sari kata ----------
-    var subOn = (lineIdx >= 0 && !endOn);
+    var subOn = (lineIdx >= 0 && !endingPhase);
     subWrap.style.display = subOn ? "flex" : "none";
     if (subOn) {
       var L2 = lines[lineIdx], t2 = ltArr[lineIdx];
