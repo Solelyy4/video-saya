@@ -169,9 +169,11 @@
     for (var ai = 0; ai < actors.length; ai++) {
       var it = actors[ai];
       if ((it.who === "judge" || it.who === "judge_syariah") && judgeSlot && !judgeUsed) {
-        entries.push({ who: it.who, x: judgeSlot.x, y: judgeSlot.y, z: judgeSlot.z, rot: 0, anim: it.anim || "", judge: true });
+        entries.push({ who: it.who, x: judgeSlot.x, y: judgeSlot.y, z: judgeSlot.z, rot: 0, anim: it.anim || "", judge: true, pending: false });
         judgeUsed = true;
       } else {
+        // simpan tempat mengikut tertib asal actors supaya indeks penutur (presenter) kekal sepadan
+        entries.push({ who: it.who, x: 0, y: 0, z: 0, rot: 0, anim: it.anim || "", judge: false, pending: true });
         others.push({ who: it.who, anim: it.anim || "" });
       }
     }
@@ -201,10 +203,13 @@
       else if (m === 4) slots = [-4.15, -2.95, -1.75, -0.55];
       else for (var gi = 0; gi < m; gi++) slots.push(-4.2 + gi * 1.15);
     }
+    var pend = 0;
     for (var oi2 = 0; oi2 < m; oi2++) {
+      while (pend < entries.length && !entries[pend].pending) pend++;
+      if (pend >= entries.length) break;
       var ox = slots[oi2];
       var rot = clamp((centerX - ox) * 0.05, -0.16, 0.16);
-      entries.push({ who: others[oi2].who, x: ox, y: 0, z: zFront, rot: rot, anim: others[oi2].anim, judge: false });
+      entries[pend] = { who: others[oi2].who, x: ox, y: 0, z: zFront, rot: rot, anim: others[oi2].anim, judge: false, pending: false };
     }
 
     // indeks penutur bagi setiap baris
@@ -677,7 +682,7 @@
       var whoTxt = ROLE[lay.entries[lay.spk[lineIdx]].who] || "";
       var isEn = L2.v === "en";
       setText(subWho, "subWho", whoTxt);
-      setText(subLang, "subLang", isEn ? "EN \u2192 BM" : "BM");
+      setText(subLang, "subLang", "DBG spk" + lay.spk[lineIdx] + " ringx" + ringOut.x.toFixed(1) + " [" + lay.entries.map(function (q) { return q.who.slice(0, 3) + "=" + q.x.toFixed(1); }).join(" ") + "]");
       setText(subText, "subText", L2.sub || L2.text || "");
       var subStr = L2.sub || L2.text || "";
       var cls = (subStr.length > 215 ? "xlong" : (subStr.length > 150 ? "long" : ""));
