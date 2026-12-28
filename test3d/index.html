@@ -90,9 +90,12 @@
     return out;
   }
 
+  function C(hex) { return new THREE.Color(hex).convertSRGBToLinear(); }
   function mat(color, opt) {
-    var o = { color: color, roughness: 0.82, metalness: 0.0 };
-    if (opt) for (var k in opt) o[k] = opt[k];
+    var o = { color: C(color), roughness: 0.82, metalness: 0.0 };
+    if (opt) for (var k in opt) {
+      o[k] = (k === "emissive" && typeof opt[k] === "number") ? C(opt[k]) : opt[k];
+    }
     return new THREE.MeshStandardMaterial(o);
   }
   function mesh(parent, geo, material, x, y, z, cast, receive) {
@@ -114,7 +117,7 @@
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMappingExposure = 1.08;
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 140);
@@ -138,11 +141,11 @@
     tex.encoding = THREE.sRGBEncoding;
     scene.background = tex;
   })();
-  scene.fog = new THREE.Fog(0xf09a6a, 28, 88);
+  scene.fog = new THREE.Fog(C(0xf3a173), 30, 92);
 
   // ---------- lights ----------
-  scene.add(new THREE.HemisphereLight(0xffd8b8, 0x2c3a2c, 0.46));
-  var sun = new THREE.DirectionalLight(0xffc287, 1.32);
+  scene.add(new THREE.HemisphereLight(C(0xffe0c4), C(0x33402f), 0.62));
+  var sun = new THREE.DirectionalLight(C(0xffc287), 1.85);
   sun.position.set(7.5, 10.5, 6.5);
   sun.castShadow = true;
   sun.shadow.mapSize.width = 1024;
@@ -157,7 +160,7 @@
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
   scene.add(sun.target);
-  var fill = new THREE.DirectionalLight(0x7fb2ff, 0.34);
+  var fill = new THREE.DirectionalLight(C(0x7fb2ff), 0.42);
   fill.position.set(-8, 6, -5);
   scene.add(fill);
 
@@ -193,7 +196,7 @@
     hm.castShadow = false; hm.receiveShadow = false;
     scene.add(hm);
   }
-  var sunDisc = new THREE.Mesh(new THREE.SphereGeometry(2.8, 24, 16), new THREE.MeshBasicMaterial({ color: 0xffe0a8, fog: false }));
+  var sunDisc = new THREE.Mesh(new THREE.SphereGeometry(2.8, 24, 16), new THREE.MeshBasicMaterial({ color: C(0xffe0a8), fog: false }));
   sunDisc.position.set(-19, 7.4, -44);
   scene.add(sunDisc);
 
@@ -341,7 +344,7 @@
   mesh(warung, new THREE.BoxGeometry(1.3, 0.16, 0.5), woodMid, 0, 0.22, 2.08);
 
   // windows with warm glow
-  var windowGlowMat = new THREE.MeshStandardMaterial({ color: 0xffd27a, emissive: 0xffa63d, emissiveIntensity: 1.15, roughness: 0.5 });
+  var windowGlowMat = new THREE.MeshStandardMaterial({ color: C(0xffd27a), emissive: C(0xffa63d), emissiveIntensity: 1.15, roughness: 0.5 });
   var winXs = [-1.3, 1.3];
   for (var wx = 0; wx < winXs.length; wx++) {
     mesh(warung, new THREE.BoxGeometry(0.86, 0.76, 0.08), woodDark, winXs[wx], 1.95, 1.40);
@@ -401,14 +404,14 @@
   mesh(warung, porchPostGeo, woodMid, -2.02, 1.15, 2.32);
   mesh(warung, porchPostGeo, woodMid, 2.02, 1.15, 2.32);
 
-  var bulbMat = new THREE.MeshStandardMaterial({ color: 0xffc46b, emissive: 0xffa63a, emissiveIntensity: 1.5, roughness: 0.4 });
+  var bulbMat = new THREE.MeshStandardMaterial({ color: C(0xffc46b), emissive: C(0xffa63a), emissiveIntensity: 1.5, roughness: 0.4 });
   var stringMat = mat(0x2a1c12, { roughness: 1 });
   var bulbXs = [-1.55, -0.35, 0.85, 1.75];
   for (var lb = 0; lb < bulbXs.length; lb++) {
     mesh(warung, new THREE.CylinderGeometry(0.014, 0.014, 0.3, 5), stringMat, bulbXs[lb], 2.38, 2.22, false, false);
     mesh(warung, new THREE.SphereGeometry(0.095, 14, 10), bulbMat, bulbXs[lb], 2.2, 2.22, false, false);
   }
-  var porchLight = new THREE.PointLight(0xffb45e, 1.25, 10, 2);
+  var porchLight = new THREE.PointLight(C(0xffb45e), 1.25, 10, 2);
   porchLight.position.set(0.1, 2.05, 2.25);
   warung.add(porchLight);
 
@@ -530,7 +533,7 @@
   scene.add(danial);
   var tablet = new THREE.Group();
   mesh(tablet, new THREE.BoxGeometry(0.36, 0.03, 0.26), mat(0x26303c, { metalness: 0.4, roughness: 0.4 }), 0, 0, 0, false, false);
-  var screenMat = new THREE.MeshStandardMaterial({ color: 0x8ff4ff, emissive: 0x2fd4ff, emissiveIntensity: 1.5, roughness: 0.3 });
+  var screenMat = new THREE.MeshStandardMaterial({ color: C(0x8ff4ff), emissive: C(0x2fd4ff), emissiveIntensity: 1.5, roughness: 0.3 });
   mesh(tablet, new THREE.PlaneGeometry(0.31, 0.21), screenMat, 0, 0.017, 0, false, false).rotation.x = -Math.PI / 2;
   tablet.position.set(0.27, 1.03, 0.31);
   tablet.rotation.set(-0.85, 0.1, 0.05);
@@ -540,10 +543,10 @@
   var kiko = new THREE.Group();
   var kikoBody = new THREE.Group();
   kiko.add(kikoBody);
-  var kikoWhite = new THREE.MeshStandardMaterial({ color: 0xe9eff6, metalness: 0.5, roughness: 0.28 });
-  var kikoDark = new THREE.MeshStandardMaterial({ color: 0x1f2b3a, metalness: 0.55, roughness: 0.32 });
+  var kikoWhite = new THREE.MeshStandardMaterial({ color: C(0xe9eff6), metalness: 0.5, roughness: 0.28 });
+  var kikoDark = new THREE.MeshStandardMaterial({ color: C(0x1f2b3a), metalness: 0.55, roughness: 0.32 });
   var kikoOrange = mat(0xff9f43, { roughness: 0.45, metalness: 0.1 });
-  var kikoGlow = new THREE.MeshStandardMaterial({ color: 0x7fe9ff, emissive: 0x22c4f5, emissiveIntensity: 1.5, roughness: 0.3 });
+  var kikoGlow = new THREE.MeshStandardMaterial({ color: C(0x7fe9ff), emissive: C(0x22c4f5), emissiveIntensity: 1.5, roughness: 0.3 });
 
   var kb = mesh(kikoBody, new THREE.SphereGeometry(0.44, 28, 20), kikoWhite, 0, 0.95, 0);
   kb.scale.set(1.0, 1.12, 0.86);
@@ -598,7 +601,7 @@
     var ra = rk * Math.PI * 2 / 3;
     mesh(ringGroup, new THREE.SphereGeometry(0.07, 12, 10), kikoOrange, Math.cos(ra) * 0.4, 0, Math.sin(ra) * 0.4, false, false);
   }
-  var kikoLight = new THREE.PointLight(0x6fe8ff, 0.9, 5.5, 2);
+  var kikoLight = new THREE.PointLight(C(0x6fe8ff), 0.9, 5.5, 2);
   kikoLight.position.set(0, 1.0, 0.35);
   kikoBody.add(kikoLight);
 
@@ -618,7 +621,7 @@
   }
   var ffGeo = new THREE.BufferGeometry();
   ffGeo.setAttribute("position", new THREE.BufferAttribute(ffPos, 3));
-  var ffMat = new THREE.PointsMaterial({ color: 0xffe08a, size: 0.11, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+  var ffMat = new THREE.PointsMaterial({ color: C(0xffe08a), size: 0.11, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
   var fireflies = new THREE.Points(ffGeo, ffMat);
   scene.add(fireflies);
 
@@ -711,8 +714,8 @@
 
     // DOM overlays (panel stays solid; only its content fades/slides)
     var tIn = smooth(0.25, 0.85, t);
-    var tOut = smooth(4.45, 5.05, t);
-    titleEl.style.display = (t > 0.12 && t < 5.15) ? "block" : "none";
+    var tOut = smooth(4.35, 4.8, t);
+    titleEl.style.display = (t > 0.12 && t < 4.9) ? "block" : "none";
     titleContent.style.opacity = String(tIn * (1 - tOut));
     titleContent.style.transform = "translateY(" + ((1 - tIn) * 24 - tOut * 18) + "px)";
     var eIn = smooth(8.25, 8.9, t);
