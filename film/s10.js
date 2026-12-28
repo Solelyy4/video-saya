@@ -1,207 +1,224 @@
-/* Scene 10 — Dunia Dalam Jam (180–200s) */
+/* Babak 10 — Hujan Durian (04:30–05:00) */
 (function () {
   var B = window.__bm;
   window.__scenes = window.__scenes || [];
 
-  function gearX(left, top, size, teeth, c1, c2, hole) {
-    var out = '', tw = Math.round(size * 0.15), th = Math.round(size * 0.16);
-    for (var i = 0; i < teeth; i++) {
-      out += '<div style="left:' + Math.round(size / 2 - tw / 2) + 'px;top:' + (-Math.round(th * 0.35)) + 'px;width:' + tw + 'px;height:' + th + 'px;border-radius:' + Math.round(tw * 0.28) + 'px;' +
-        'transform-origin:50% ' + Math.round(size / 2 + th * 0.35) + 'px;transform:rotate(' + (i * 360 / teeth).toFixed(2) + 'deg);' +
-        'background:linear-gradient(180deg,' + c1 + ' 0%,' + c2 + ' 100%);box-shadow:inset 3px 3px 0 rgba(255,255,255,.28)"></div>';
-    }
-    out += '<div style="left:0;top:0;width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:radial-gradient(circle at 36% 28%,' + c1 + ' 0%,' + c2 + ' 68%,rgba(40,18,4,.95) 100%);' +
-      'box-shadow:inset 0 0 0 ' + Math.round(size * 0.07) + 'px rgba(255,235,170,.22),inset 0 12px 0 rgba(255,255,255,.2),inset -14px -16px 0 rgba(40,15,0,.25),0 12px 0 rgba(0,0,0,.3)"></div>' +
-      '<div style="left:' + Math.round(size * 0.24) + 'px;top:' + Math.round(size * 0.24) + 'px;width:' + Math.round(size * 0.52) + 'px;height:' + Math.round(size * 0.52) + 'px;border-radius:50%;' +
-        'background:radial-gradient(circle at 40% 34%,' + hole + ' 0%,rgba(26,12,4,.9) 72%);box-shadow:inset 0 0 0 5px rgba(255,230,160,.28)"></div>' +
-      '<div style="left:' + Math.round(size * 0.455) + 'px;top:' + Math.round(size * 0.455) + 'px;width:' + Math.round(size * 0.09) + 'px;height:' + Math.round(size * 0.09) + 'px;border-radius:50%;background:' + c1 + ';box-shadow:0 0 10px rgba(255,230,160,.6)"></div>';
-    return '<div class="gearwrap g' + left + '" style="position:absolute;left:' + left + 'px;top:' + top + 'px;width:' + size + 'px;height:' + size + 'px">' + out + '</div>';
+  /* durian terapung di sekeliling kristal */
+  var floatD = [
+    [-330, 120, 0.9], [-210, 250, 0.7], [-390, 300, 0.8], [230, 110, 0.95], [360, 240, 0.72], [250, 320, 0.8],
+    [-110, 60, 0.62], [140, 40, 0.7], [-300, 420, 0.6], [420, 380, 0.66]
+  ];
+  var floatHtml = '';
+  for (var i = 0; i < floatD.length; i++) {
+    floatHtml += '<div class="fdur fd' + i + '" style="position:absolute;left:' + floatD[i][0] + 'px;top:' + floatD[i][1] + 'px;">' + B.durian(0, 0, floatD[i][2]) + '</div>';
   }
 
-  /* tanda jam */
-  var ticks = '';
-  for (var i = 0; i < 12; i++) {
-    var R = 492, L = 64;
-    ticks += '<div style="position:absolute;left:-10px;top:' + (-(R + L)) + 'px;width:20px;height:' + L + 'px;border-radius:8px;background:linear-gradient(180deg,#5a3414,#2a1406);transform-origin:50% ' + (R + L) + 'px;transform:rotate(' + (i * 30) + 'deg)"></div>';
-  }
-  for (var j = 0; j < 60; j++) {
-    if (j % 5 === 0) { continue; }
-    var R2 = 512, L2 = 28;
-    ticks += '<div style="position:absolute;left:-4px;top:' + (-(R2 + L2)) + 'px;width:8px;height:' + L2 + 'px;border-radius:4px;background:rgba(90,52,20,.6);transform-origin:50% ' + (R2 + L2) + 'px;transform:rotate(' + (j * 6) + 'deg)"></div>';
-  }
-
-  /* jalur pasir (corak berulang setiap 150px, 26 jalur sepanjang 3900px) */
-  var sand = '', rs = B.rng(1010);
-  for (var k = 0; k < 26; k++) {
-    sand += '<div class="sandline" style="position:absolute;left:' + (k * 150) + 'px;top:' + (30 + Math.floor(rs() * 120)) + 'px;width:' + (120 + Math.floor(rs() * 150)) + 'px;height:' + (6 + Math.floor(rs() * 8)) + 'px;border-radius:8px;background:linear-gradient(90deg,rgba(255,250,210,0),rgba(255,250,210,.8),rgba(255,250,210,0))"></div>';
+  /* durian yang terbang menyerang dalam Shot C */
+  var attack = [
+    [-120, 180, 0.9, 760, 60, 500], [1560, 120, 0.85, 540, 120, 740], [1700, 420, 0.95, 480, 620, 300],
+    [1900, 240, 0.8, 900, 460, 380], [-160, 520, 0.85, 620, 200, 660], [1650, 600, 0.9, 420, 40, 560]
+  ];
+  var atkHtml = '';
+  for (var a = 0; a < attack.length; a++) {
+    atkHtml += '<div class="atk a' + a + '" style="position:absolute;left:' + attack[a][0] + 'px;top:' + attack[a][1] + 'px;opacity:0;">' + B.durian(0, 0, attack[a][2]) + '</div>';
   }
 
   var html =
   '<div class="cam">' +
-    '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:radial-gradient(circle at 50% 42%,#7a4a1a 0%,#3e220c 48%,#1c0e06 100%)"></div>' +
-    '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:radial-gradient(ellipse at 50% 46%,rgba(255,210,120,.35) 0%,rgba(255,190,90,.1) 45%,rgba(255,180,80,0) 70%)"></div>' +
-
-    /* muka jam gergasi */
-    '<div class="clockface" style="position:absolute;left:360px;top:-140px;width:1200px;height:1200px;border-radius:50%;' +
-      'background:radial-gradient(circle at 50% 44%,#fff3d4 0%,#ffe2a8 38%,#f0c074 62%,#c08a3e 82%,#7a4a1c 100%);' +
-      'box-shadow:inset 0 0 0 30px #b87a30,inset 0 0 0 44px #6a3e16,inset 0 0 0 54px #d9a04a,inset 0 24px 0 44px rgba(255,255,255,.25),0 0 90px rgba(255,200,110,.40),0 30px 0 rgba(0,0,0,.35)">' +
-      '<div class="abs" style="left:50%;top:50%;width:0;height:0">' + ticks + '</div>' +
-      '<div class="handwrap" style="position:absolute;left:50%;top:50%;width:0;height:0">' +
-        '<div class="hhour" style="position:absolute;left:-13px;top:-290px;width:26px;height:310px;border-radius:14px 14px 10px 10px;transform-origin:50% 94%;transform:rotate(-52deg);background:linear-gradient(180deg,#2a1608 0%,#5a3616 60%,#8a5a26 100%);box-shadow:4px 4px 0 rgba(60,30,0,.25)">' +
-          '<div style="position:absolute;left:-10px;top:-18px;width:46px;height:70px;border-radius:50% 50% 30% 30%;background:linear-gradient(180deg,#ffe27a,#c98a2a)"></div></div>' +
-        '<div class="hmin" style="position:absolute;left:-10px;top:-410px;width:20px;height:430px;border-radius:12px 12px 10px 10px;transform-origin:50% 95.5%;transform:rotate(24deg);background:linear-gradient(180deg,#1a0e08 0%,#3e2612 60%,#6a4420 100%);box-shadow:4px 4px 0 rgba(60,30,0,.25)">' +
-          '<div style="position:absolute;left:-9px;top:-16px;width:38px;height:64px;border-radius:50% 50% 30% 30%;background:linear-gradient(180deg,#ffd27a,#b8782a)"></div></div>' +
-        '<div class="hsec" style="position:absolute;left:-5px;top:-470px;width:10px;height:492px;border-radius:6px;transform-origin:50% 95.5%;transform:rotate(160deg);background:linear-gradient(180deg,#e23a3a 0%,#a01818 100%);box-shadow:0 0 14px rgba(255,90,90,.6)"></div>' +
-        '<div style="position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff3c0 0%,#ffc95a 45%,#a8681e 100%);box-shadow:0 0 22px rgba(255,220,130,.8),0 6px 0 rgba(60,30,0,.4)"></div>' +
-      '</div>' +
-      '<div class="abs" style="left:52%;top:76%;width:140px;height:190px;border-radius:70px 70px 10px 10px;background:linear-gradient(180deg,#7fe6ff 0%,#4a8af0 46%,#5a2ad0 100%);box-shadow:inset 0 0 0 10px #d9a04a,0 0 34px rgba(130,210,255,.7)">' +
-        '<div style="position:absolute;left:24px;top:26px;width:92px;height:152px;border-radius:46px 46px 4px 4px;background:radial-gradient(circle at 50% 40%,#ffffff 0%,#a6f0ff 26%,#4f7fe6 58%,#2a1a8a 100%)"></div>' +
-      '</div>' +
+    B.orchardSet(
+      '<div class="bush" style="left:260px;top:820px;transform:scale(0.8);"></div>' +
+      '<div class="abs" style="left:960px;top:800px;width:620px;height:120px;border-radius:50%;background:radial-gradient(ellipse,rgba(80,220,255,.4) 0%,rgba(80,220,255,0) 68%);"></div>'
+    ) +
+    /* altar & kristal */
+    '<div class="abs" style="left:860px;top:560px;width:360px;height:260px;">' +
+      '<div class="abs" style="left:20px;top:200px;width:320px;height:56px;border-radius:50% 50% 18px 18px / 44% 44% 18px 18px;background:linear-gradient(180deg,#9aa2c0,#4a5480);box-shadow:inset 0 10px 0 rgba(255,255,255,.25),0 10px 0 rgba(0,0,0,.3);"></div>' +
+      '<div class="abs" style="left:86px;top:80px;width:188px;height:140px;border-radius:30px;background:linear-gradient(90deg,#5a6698,#8a96c8 45%,#48527e);box-shadow:inset 0 10px 0 rgba(255,255,255,.2);"></div>' +
+      '<div class="abs" style="left:50px;top:44px;width:260px;height:56px;border-radius:50%;background:linear-gradient(180deg,#a8b4e0,#5a6698);box-shadow:inset 0 10px 0 rgba(255,255,255,.3),0 8px 0 rgba(0,0,0,.25);"></div>' +
     '</div>' +
-
-    /* gear mekanikal */
-    gearX(10, 30, 390, 14, '#ffd27a', '#b8782a', '#3a1e08') +
-    gearX(1520, 60, 430, 16, '#ffc98a', '#a86a2e', '#3a1e08') +
-    gearX(90, 760, 280, 12, '#f0b46a', '#8a5a26', '#2a1406') +
-    gearX(1590, 730, 320, 12, '#ffd9a0', '#b0783a', '#2a1406') +
-    gearX(770, 20, 220, 10, '#ffe0a0', '#c08a3e', '#3a1e08') +
-    gearX(1140, 880, 230, 10, '#f0b46a', '#96602a', '#2a1406') +
-
-    /* pentas gear untuk watak */
-    '<div class="abs" style="left:540px;top:772px;width:760px;height:74px;border-radius:37px;background:linear-gradient(180deg,#ffe2a0 0%,#d9a04a 40%,#96602a 80%,#5a3616 100%);box-shadow:inset 0 10px 0 rgba(255,255,255,.4),0 16px 0 rgba(10,4,0,.4)"></div>' +
-    '<div class="abs" style="left:600px;top:786px;width:640px;height:24px;border-radius:12px;background:repeating-linear-gradient(90deg,rgba(90,50,15,.35) 0 26px,rgba(255,230,170,.25) 26px 52px)"></div>' +
-
-    /* sungai pasir bercahaya */
-    '<div class="abs" style="left:0;top:892px;width:1920px;height:200px;background:linear-gradient(180deg,#ffe6a0 0%,#f0b040 34%,#c0741e 70%,#7a4210 100%)"></div>' +
-    '<div class="abs" style="left:0;top:880px;width:1920px;height:26px;border-radius:13px;background:linear-gradient(90deg,rgba(255,250,210,.2),rgba(255,250,210,.9) 30%,rgba(255,250,210,.5) 60%,rgba(255,250,210,.95) 85%,rgba(255,250,210,.2));box-shadow:0 0 30px rgba(255,230,150,.6)"></div>' +
-    '<div class="abs sandwrap" style="left:0;top:900px;width:3900px;height:170px">' + sand + '</div>' +
-    '<div class="sandfall" style="position:absolute;left:880px;top:730px;width:50px;height:200px;border-radius:25px;background:linear-gradient(180deg,rgba(255,230,150,0),rgba(255,230,150,.75) 40%,rgba(255,240,170,.9));box-shadow:0 0 26px rgba(255,220,130,.5)"></div>' +
-    '<div class="sandfall" style="position:absolute;left:1010px;top:730px;width:34px;height:200px;border-radius:17px;background:linear-gradient(180deg,rgba(255,230,150,0),rgba(255,230,150,.6) 40%,rgba(255,240,170,.85));box-shadow:0 0 22px rgba(255,220,130,.45)"></div>' +
-
-    /* pintu masa di tepi */
-    '<div class="abs" style="left:40px;top:400px;width:170px;height:390px;border-radius:85px 85px 10px 10px;background:linear-gradient(180deg,#7fe6ff 0%,#4a8af0 45%,#5a2ad0 100%);box-shadow:inset 0 0 0 12px #c9964a,0 0 44px rgba(130,210,255,.75)">' +
-      '<div style="position:absolute;left:28px;top:30px;width:114px;height:330px;border-radius:57px 57px 4px 4px;background:radial-gradient(circle at 50% 36%,#ffffff 0%,#a6f0ff 24%,#4f7fe6 58%,#2a1a8a 100%)"></div>' +
+    '<div class="abs fbeam" style="left:930px;top:-80px;width:220px;height:760px;background:linear-gradient(180deg,rgba(140,240,255,0),rgba(140,240,255,.34) 40%,rgba(140,240,255,.2));transform:rotate(-12deg);"></div>' +
+    '<div class="abs fbeam2" style="left:1010px;top:-80px;width:260px;height:760px;background:linear-gradient(180deg,rgba(140,240,255,0),rgba(180,240,255,.26) 44%,rgba(140,240,255,.14));transform:rotate(14deg);"></div>' +
+    '<div class="fCrystal" style="position:absolute;left:1000px;top:360px;width:74px;height:96px;">' + B.crystal('', 'transform:scale(1.5);') + '</div>' +
+    '<div class="fDur" style="position:absolute;left:1020px;top:460px;width:0;height:0;">' + floatHtml + '</div>' +
+    /* buggy terletak */
+    '<div class="abs" style="left:100px;top:600px;width:560px;height:320px;transform:scale(0.72);">' +
+      B.buggy('left:0;top:0;') +
     '</div>' +
-    '<div class="abs" style="left:1720px;top:430px;width:160px;height:370px;border-radius:80px 80px 10px 10px;background:linear-gradient(180deg,#ffe27a 0%,#f09a3a 48%,#c03a8a 100%);box-shadow:inset 0 0 0 12px #c9964a,0 0 44px rgba(255,200,130,.75)">' +
-      '<div style="position:absolute;left:26px;top:28px;width:108px;height:312px;border-radius:54px 54px 4px 4px;background:radial-gradient(circle at 50% 36%,#ffffff 0%,#fff3a0 24%,#f08a3a 58%,#8a2a6a 100%)"></div>' +
-    '</div>' +
-
-    /* zarah habuk emas */
-    B.sparkles(24, 120, 180, 1700, 680, 1009, 18) +
-
-    /* watak */
-    '<div class="gsh" style="left:600px;top:770px;width:260px;height:36px;opacity:.4"></div>' +
-    B.bobo('left:620px;top:462px;transform:scale(1.1);z-index:10') +
-    '<div class="pikowrap" style="position:absolute;left:1000px;top:548px;width:170px;height:198px;z-index:10;transform-origin:50% 50%">' +
-      B.piko('left:0;top:0;transform:scale(1.06)') +
-    '</div>' +
+    /* kanak-kanak & KIKO */
+    '<div class="kSaraW" style="position:absolute;left:0;top:0;width:1920px;height:1080px;">' + B.kid('sara', 'left:430px;top:630px;transform:scale(.9);') + '</div>' +
+    '<div class="kAmirW" style="position:absolute;left:0;top:0;width:1920px;height:1080px;">' + B.kid('amir', 'left:660px;top:652px;transform:scale(.9);') + '</div>' +
+    '<div class="kDanW" style="position:absolute;left:0;top:0;width:1920px;height:1080px;">' + B.kid('danial', 'left:1320px;top:640px;transform:scale(.92);') + '</div>' +
+    '<div class="kikoWrap" style="position:absolute;left:1220px;top:330px;width:156px;height:150px;transform:scale(0.85);">' + B.kiko('left:0;top:0;') + '</div>' +
+    /* lapisan serangan (Shot C) */
+    '<div class="atkW" style="position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0;">' + atkHtml + '</div>' +
+    '<div class="abs fdust" style="left:700px;top:930px;width:700px;height:80px;border-radius:50%;background:radial-gradient(ellipse,rgba(220,200,150,.7),rgba(220,200,150,0) 70%);opacity:0;"></div>' +
+    '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(6,30,40,.22),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 72%,rgba(10,20,10,.3));"></div>' +
   '</div>';
 
-  function anim(tl, q, t0) {
+  function anim(tl, q, t0, L) {
     var T = t0;
 
-    /* kamera: perlahan dahulu, kemudian mengikut masa pantas */
-    tl.fromTo(q('.cam'), { scale: 1.07, x: 18, y: 0 }, { scale: 1.0, x: 0, y: 0, duration: 9.0, ease: 'sine.inOut' }, T);
-    tl.to(q('.cam'), { scale: 1.05, x: -16, y: -6, duration: 6.6, ease: 'sine.inOut' }, T + 9.0);
-    tl.to(q('.cam'), { scale: 1.0, x: 0, y: 0, duration: 4.4, ease: 'sine.inOut' }, T + 15.6);
+    tl.to(q('.cam'), { scale: 1.04, x: 0, y: 8, duration: 6.0, ease: 'sine.inOut' }, T);
+    tl.to(q('.cam'), { scale: 1.0, x: 0, y: 0, duration: 5.0, ease: 'sine.inOut' }, T + 6.0);
 
-    /* jarum & gear: perlahan → pantas → reda */
-    tl.fromTo(q('.hhour'), { rotation: -52 }, { rotation: -20, duration: 9.0, ease: 'none' }, T);
-    tl.to(q('.hhour'), { rotation: 540, duration: 6.6, ease: 'power1.in' }, T + 9.0);
-    tl.to(q('.hhour'), { rotation: 560, duration: 4.4, ease: 'power2.out' }, T + 15.6);
-    tl.fromTo(q('.hmin'), { rotation: 24 }, { rotation: 110, duration: 9.0, ease: 'none' }, T);
-    tl.to(q('.hmin'), { rotation: 3700, duration: 6.6, ease: 'power1.in' }, T + 9.0);
-    tl.to(q('.hmin'), { rotation: 3740, duration: 4.4, ease: 'power2.out' }, T + 15.6);
-    tl.fromTo(q('.hsec'), { rotation: 160 }, { rotation: 420, duration: 9.0, ease: 'none' }, T);
-    tl.to(q('.hsec'), { rotation: 7500, duration: 6.6, ease: 'power1.in' }, T + 9.0);
-    tl.to(q('.hsec'), { rotation: 7540, duration: 4.4, ease: 'power2.out' }, T + 15.6);
+    /* kristal berputar & berdenyut */
+    tl.to(q('.fCrystal'), { rotation: 20, duration: 6, ease: 'sine.inOut' }, T);
+    tl.to(q('.fCrystal'), { rotation: -18, duration: 6, ease: 'sine.inOut' }, T + 6);
+    tl.to(q('.fCrystal'), { rotation: 0, y: -30, duration: 5, ease: 'sine.inOut' }, T + 12);
+    tl.fromTo(q('.fCrystal'), { scale: 0.95 }, { scale: 1.08, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 24 }, T);
+    tl.to(q('.fbeam'), { opacity: 0.65, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: 36 }, T);
+    tl.to(q('.fbeam2'), { opacity: 0.55, duration: 1.0, ease: 'sine.inOut', yoyo: true, repeat: 29, immediateRender: false }, T);
 
-    var gs = ['.g10', '.g1520', '.g90', '.g1590', '.g770', '.g1140'];
-    var gdir = [1, -1, -1, 1, 1, -1], gslow = [22, -20, -18, 20, 18, -16], gfast = [900, -1100, -820, 980, 860, -760];
-    for (var i = 0; i < gs.length; i++) {
-      tl.fromTo(q(gs[i]), { rotation: 0 }, { rotation: gslow[i], duration: 9.0, ease: 'none' }, T);
-      tl.to(q(gs[i]), { rotation: gslow[i] + gfast[i], duration: 6.6, ease: 'power1.in' }, T + 9.0);
-      tl.to(q(gs[i]), { rotation: gslow[i] + gfast[i] + gdir[i] * 24, duration: 4.4, ease: 'power2.out' }, T + 15.6);
+    /* durian terapung */
+    for (var i = 0; i < floatD.length; i++) {
+      var fd = '.fd' + i;
+      tl.to(q(fd), { y: -26 - (i % 3) * 12, duration: 1.1 + (i % 4) * 0.25, ease: 'sine.inOut', yoyo: true, repeat: 36, immediateRender: false }, T + i * 0.13);
+      tl.to(q(fd), { rotation: 14 - (i % 5) * 8, duration: 1.4 + (i % 3) * 0.3, ease: 'sine.inOut', yoyo: true, repeat: 30, immediateRender: false }, T + i * 0.1);
     }
+    tl.to(q('.fDur'), { rotation: 6, duration: 8, ease: 'sine.inOut', yoyo: true, repeat: 8 }, T);
 
-    /* fasa perlahan: Bobo berjalan sangat perlahan */
-    tl.to(q('.bobo'), { x: 84, duration: 8.6, ease: 'sine.inOut' }, T + 0.3);
-    tl.to(q('.bobo'), { y: -9, duration: 1.0, ease: 'sine.inOut', yoyo: true, repeat: 7, immediateRender: false }, T + 0.4);
-    tl.to(q('.b-arm.l'), { rotation: 24, duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: 2, immediateRender: false }, T + 0.5);
-    tl.to(q('.b-arm.r'), { rotation: -24, duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: 2, immediateRender: false }, T + 0.9);
-    tl.to(q('.b-leg.l'), { rotation: 12, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }, T + 0.5);
-    tl.to(q('.b-leg.r'), { rotation: -12, duration: 1.4, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }, T + 0.9);
-    tl.to(q('.pikowrap'), { x: -60, duration: 8.6, ease: 'sine.inOut' }, T + 0.4);
-    tl.to(q('.pikowrap .piko'), { y: -14, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 5, immediateRender: false }, T + 0.4);
+    /* kanak-kanak tiba & kagum 270–276 */
+    tl.fromTo(q('.kSaraW'), { x: -160 }, { x: 0, duration: 1.4, ease: 'power2.out' }, T + 0.2);
+    tl.fromTo(q('.kAmirW'), { x: -220 }, { x: 0, duration: 1.4, ease: 'power2.out' }, T);
+    tl.fromTo(q('.kDanW'), { x: 220 }, { x: 0, duration: 1.5, ease: 'power2.out' }, T + 0.25);
+    tl.to(q('.kSaraW .k-leg, .kSaraW .k-arm, .kAmirW .k-leg, .kAmirW .k-arm, .kDanW .k-leg, .kDanW .k-arm'), { rotation: 0, duration: 0.3 }, T + 1.5);
+    B.look(tl, q, '.kSaraW .sara', 6, -4, T + 1.4);
+    B.look(tl, q, '.kAmirW .amir', 6, -4, T + 1.4);
+    B.look(tl, q, '.kDanW .danial', -6, -4, T + 1.5);
+    tl.to(q('.kSaraW .sara .k-head'), { rotation: 8, duration: 0.5 }, T + 1.6);
+    tl.to(q('.kAmirW .amir .k-head'), { rotation: 8, duration: 0.5 }, T + 1.6);
+    tl.to(q('.kDanW .danial .k-head'), { rotation: -8, duration: 0.5 }, T + 1.7);
+    tl.to(q('.kSaraW .sara .k-mouth, .kAmirW .amir .k-mouth, .kDanW .danial .k-mouth'), { scaleY: 1.55, scaleX: 0.85, duration: 0.25, ease: 'back.out(2)' }, T + 1.8);
+    B.brows(tl, q, '.kSaraW .sara', true, T + 1.6, 10);
+    B.brows(tl, q, '.kAmirW .amir', true, T + 1.6, 10);
+    B.brows(tl, q, '.kDanW .danial', true, T + 1.7, 10);
+    tl.to(q('.kSaraW .sara .k-arm.l, .kSaraW .sara .k-arm.r'), { rotation: -110, duration: 0.4, ease: 'back.out(2)' }, T + 1.9);
+    tl.to(q('.kAmirW .amir .k-arm.r'), { rotation: -120, duration: 0.4, ease: 'back.out(2)' }, T + 2.0);
+    tl.to(q('.kDanW .danial .k-arm.l, .kDanW .danial .k-arm.r'), { rotation: -60, duration: 0.4, ease: 'back.out(2)' }, T + 2.2);
+    tl.to(q('.kDanW .danial .k-torso'), { y: -12, duration: 0.25, ease: 'sine.inOut', yoyo: true, repeat: 5 }, T + 2.6);
+    B.float(tl, q, '.kikoWrap', T + 1.2, -12, 0.9, 30);
+    B.kikoMood(tl, q, 'scan', T + 1.2);
+    tl.to(q('.kikoWrap'), { x: 120, duration: 1.6, ease: 'sine.inOut' }, T + 2.4);
+    tl.to(q('.kikoWrap'), { x: 40, duration: 1.6, ease: 'sine.inOut' }, T + 4.2);
+    tl.to(q('.kSaraW .sara .k-mouth, .kAmirW .amir .k-mouth, .kDanW .danial .k-mouth'), { scaleY: 1, scaleX: 1, duration: 0.25 }, T + 4.4);
 
-    /* Piko perlahan-lahan mengangkat tangannya (slow-mo) */
-    tl.to(q('.p-arm.l'), { rotation: -34, duration: 2.2, ease: 'sine.inOut' }, T + 2.0);
-    tl.to(q('.p-arm.r'), { rotation: 34, duration: 2.2, ease: 'sine.inOut' }, T + 2.0);
+    /* k10a Danial 276.0–280.7 */
+    var t10a = T + 6.0;
+    tl.to(q('.kDanW .danial .k-head'), { rotation: -6, duration: 0.3, ease: 'back.out(2)' }, t10a - 0.15);
+    B.look(tl, q, '.kDanW .danial', -5, -5, t10a - 0.15);
+    B.say(tl, q, '.kDanW .danial .k-mouth', t10a, 4.5);
+    tl.to(q('.kDanW .danial .k-arm.l, .kDanW .danial .k-arm.r'), { rotation: -136, duration: 0.35, ease: 'back.out(2)' }, t10a + 0.4);
+    tl.to(q('.kDanW .danial .k-arm.l'), { rotation: -160, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 8 }, t10a + 1.1);
+    tl.to(q('.kDanW .danial .k-arm.r'), { rotation: -150, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 8 }, t10a + 1.1);
+    tl.to(q('.kDanW .danial .k-torso'), { rotation: -5, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 10 }, t10a + 0.7);
+    B.sad(tl, q, '.kDanW .danial', true, t10a + 1.2);
+    /* durian menghampiri Danial 277.5 */
+    tl.to(q('.fd3'), { x: -150, y: 200, scale: 1.3, duration: 1.6, ease: 'sine.inOut' }, t10a + 1.3);
+    tl.to(q('.fd3'), { x: -60, y: 60, scale: 1.1, duration: 1.4, ease: 'sine.inOut' }, t10a + 2.9);
+    tl.to(q('.kDanW .danial .k-head'), { rotation: -14, y: 14, duration: 0.3, ease: 'back.out(2)' }, t10a + 2.0);
+    tl.to(q('.kSaraW .sara .k-head'), { rotation: 4, duration: 0.4 }, t10a + 0.5);
+    tl.to(q('.kAmirW .amir .k-head'), { rotation: 4, duration: 0.4 }, t10a + 0.5);
+    B.blink(tl, q, '.kAmirW .amir', t10a + 2.4);
 
-    /* dialog Bobo (5.4 s) — mulut biasa, badan slow-mo */
-    B.brows(tl, q, true, 18, T + 4.9);
-    B.look(tl, q, 'bobo', 4, 3, T + 4.9, 0.6);
-    B.say(tl, q, 'bobo', T + 5.4, 3.69);
-    tl.to(q('.b-arm.l'), { rotation: 76, duration: 1.0, ease: 'sine.inOut' }, T + 5.2);
-    tl.to(q('.b-arm.r'), { rotation: -76, duration: 1.0, ease: 'sine.inOut' }, T + 5.2);
-    tl.to(q('.b-arm.l'), { rotation: 10, duration: 1.0, ease: 'sine.inOut' }, T + 6.6);
-    tl.to(q('.b-arm.r'), { rotation: -10, duration: 1.0, ease: 'sine.inOut' }, T + 6.6);
-    B.look(tl, q, 'piko', 4, 2, T + 6.0, 0.7);
-    B.pikoMood(tl, q, 'wow', T + 6.4, 0.5);
+    /* k10b KIKO 281.4–285.2 */
+    var t10b = T + 11.4;
+    tl.to(q('.kDanW .danial .k-arm.l, .kDanW .danial .k-arm.r'), { rotation: 0, duration: 0.35 }, t10b - 0.3);
+    tl.to(q('.kDanW .danial .k-head'), { rotation: -4, y: 0, duration: 0.3 }, t10b - 0.3);
+    B.sad(tl, q, '.kDanW .danial', false, t10b - 0.3);
+    B.kikoMood(tl, q, 'alert', t10b - 0.2);
+    tl.to(q('.kikoWrap'), { y: -56, x: 30, rotation: -8, duration: 0.4, ease: 'back.out(2)' }, t10b - 0.2);
+    B.say(tl, q, '.kikoWrap .kiko .kk-mouth', t10b, 3.7);
+    tl.to(q('.kikoWrap .kiko .kk-mouth'), { scaleY: 2.2, duration: 0.1 }, t10b);
+    tl.to(q('.kikoWrap'), { x: 100, duration: 0.6, ease: 'sine.inOut' }, t10b + 0.6);
+    tl.to(q('.kikoWrap'), { x: -20, duration: 0.7, ease: 'sine.inOut' }, t10b + 1.8);
+    tl.to(q('.kikoWrap'), { x: 40, duration: 0.7, ease: 'sine.inOut' }, t10b + 3.0);
+    tl.to(q('.kikoWrap .kiko .kk-mouth'), { scaleY: 1, duration: 0.2 }, t10b + 3.8);
+    /* tiga arah: durian dari kiri, kanan, atas mula bergerak */
+    tl.to(q('.fd0'), { x: 220, y: 80, rotation: -40, duration: 2.2, ease: 'sine.inOut' }, t10b + 0.6);
+    tl.to(q('.fd4'), { x: -220, y: 70, rotation: 40, duration: 2.2, ease: 'sine.inOut' }, t10b + 0.8);
+    tl.to(q('.fd1'), { x: 180, y: -80, rotation: 50, duration: 2.2, ease: 'sine.inOut' }, t10b + 1.0);
+    tl.to(q('.fd5'), { x: -190, y: -60, rotation: -36, duration: 2.2, ease: 'sine.inOut' }, t10b + 1.1);
+    tl.to(q('.fd2'), { x: 240, y: 40, rotation: 30, duration: 2.2, ease: 'sine.inOut' }, t10b + 1.2);
+    tl.to(q('.fd6'), { x: -130, y: 90, rotation: -24, duration: 2.2, ease: 'sine.inOut' }, t10b + 1.1);
+    tl.to(q('.fd7'), { x: 80, y: 120, rotation: 22, duration: 2.2, ease: 'sine.inOut' }, t10b + 1.2);
+    B.look(tl, q, '.kAmirW .amir', 6, -5, t10b + 0.4);
+    B.look(tl, q, '.kSaraW .sara', 5, -5, t10b + 0.4);
+    B.look(tl, q, '.kDanW .danial', -5, -5, t10b + 0.4);
+    tl.to(q('.kSaraW .sara .k-head'), { rotation: 4, duration: 0.4 }, t10b + 0.4);
+    tl.to(q('.kAmirW .amir .k-head'), { rotation: 6, duration: 0.4 }, t10b + 0.4);
+    tl.to(q('.kAmirW .amir .k-brow.l, .kAmirW .amir .k-brow.r'), { y: -4, duration: 0.25 }, t10b + 0.6);
+    /* bunyi denyut amaran 284.6 */
+    tl.to(q('.fbeam'), { opacity: 0.9, duration: 0.25, ease: 'sine.inOut', yoyo: true, repeat: 3 }, t10b + 3.2);
 
-    /* 9.0 s: masa memecut! */
-    tl.to(q('.cam'), { rotation: 0.6, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 21 }, T + 9.1);
-    tl.fromTo(q('.sandwrap'), { x: 0 }, { x: -150, duration: 9.0, ease: 'none' }, T);
-    tl.fromTo(q('.sandwrap'), { x: 0 }, { x: -1500, duration: 2.5, ease: 'none', repeat: 2 }, T + 9.0);
-    tl.fromTo(q('.sandwrap'), { x: 0 }, { x: -66, duration: 3.5, ease: 'none' }, T + 16.5);
-    tl.to(q('.sandfall'), { scaleY: 1.25, opacity: 0.55, duration: 0.22, ease: 'sine.inOut', yoyo: true, repeat: 27, immediateRender: false }, T + 9.1);
+    /* ===== Serangan durian: Shot C 285.2–300 ===== */
+    var tc = T + 15.2;
+    tl.to(q('.atkW'), { opacity: 1, duration: 0.2 }, tc);
+    tl.to(q('.kDanW .danial .k-mouth, .kSaraW .sara .k-mouth, .kAmirW .amir .k-mouth'), { scaleY: 1, scaleX: 1, duration: 0.1 }, tc);
+    tl.to(q('.kAmirW .amir .k-mouth, .kSaraW .sara .k-mouth, .kDanW .danial .k-mouth'), { scaleY: 1.5, scaleX: 0.85, duration: 0.2, ease: 'back.out(2)' }, tc + 0.1);
+    tl.to(q('.kAmirW .amir .k-arm.l, .kAmirW .amir .k-arm.r'), { rotation: -140, duration: 0.3, ease: 'back.out(2)' }, tc + 0.2);
+    tl.to(q('.kSaraW .sara .k-arm.l, .kSaraW .sara .k-arm.r'), { rotation: -140, duration: 0.3, ease: 'back.out(2)' }, tc + 0.25);
+    tl.to(q('.kDanW .danial .k-arm.l, .kDanW .danial .k-arm.r'), { rotation: -150, duration: 0.3, ease: 'back.out(2)' }, tc + 0.25);
 
-    /* Bobo melompat-lompat laju */
-    tl.to(q('.bobo'), { y: -30, duration: 0.15, ease: 'sine.out' }, T + 9.15);
-    tl.to(q('.bobo'), { y: 0, duration: 0.15, ease: 'sine.in' }, T + 9.3);
-    tl.to(q('.bobo'), { y: -24, duration: 0.15, ease: 'sine.inOut', yoyo: true, repeat: 40, immediateRender: false }, T + 9.45);
-    tl.to(q('.bobo'), { rotation: 4, duration: 0.2, ease: 'sine.inOut', yoyo: true, repeat: 30, immediateRender: false }, T + 9.15);
-    tl.to(q('.bobo'), { rotation: 0, duration: 0.25, ease: 'power2.out' }, T + 15.4);
-    tl.to(q('.b-leg.l'), { rotation: 26, duration: 0.15, ease: 'sine.inOut', yoyo: true, repeat: 39, immediateRender: false }, T + 9.15);
-    tl.to(q('.b-leg.r'), { rotation: -26, duration: 0.15, ease: 'sine.inOut', yoyo: true, repeat: 39, immediateRender: false }, T + 9.3);
-    tl.to(q('.b-arm.l'), { rotation: 84, duration: 0.2, ease: 'sine.inOut', yoyo: true, repeat: 29, immediateRender: false }, T + 9.15);
-    tl.to(q('.b-arm.r'), { rotation: -84, duration: 0.2, ease: 'sine.inOut', yoyo: true, repeat: 29, immediateRender: false }, T + 9.3);
-    B.look(tl, q, 'bobo', 6, -2, T + 9.3, 0.2);
-    B.brows(tl, q, true, 22, T + 9.5);
-    tl.to(q('.b-mouth'), { scaleY: 1, duration: 0.18, ease: 'back.out(2)' }, T + 9.8);
-    tl.to(q('.b-mouth'), { scaleY: 0.35, duration: 0.25, ease: 'power2.out' }, T + 11.2);
+    /* Amir lompat 285.5–286.5 */
+    tl.to(q('.kAmirW'), { y: -150, duration: 0.42, ease: 'power2.out' }, T + 15.5);
+    tl.to(q('.kAmirW'), { y: 0, duration: 0.42, ease: 'power2.in' }, T + 15.92);
+    tl.to(q('.kAmirW'), { y: 22, scaleY: 0.94, duration: 0.12, ease: 'power2.out' }, T + 16.34);
+    tl.to(q('.kAmirW'), { y: 0, scaleY: 1, duration: 0.25, ease: 'back.out(2)' }, T + 16.46);
+    tl.to(q('.kAmirW .amir .k-leg.l'), { rotation: -36, duration: 0.35, ease: 'sine.inOut' }, T + 15.5);
+    tl.to(q('.kAmirW .amir .k-leg.r'), { rotation: 28, duration: 0.35, ease: 'sine.inOut' }, T + 15.5);
+    tl.to(q('.kAmirW .amir .k-leg.l, .kAmirW .amir .k-leg.r'), { rotation: 0, duration: 0.25 }, T + 16.36);
+    /* k10c Amir 286.2 */
+    var t10c = T + 16.2;
+    B.say(tl, q, '.kAmirW .amir .k-mouth', t10c, 2.0);
+    B.sad(tl, q, '.kAmirW .amir', true, T + 16.5);
+    tl.to(q('.kAmirW .amir .k-head'), { rotation: 8, y: 12, duration: 0.3, ease: 'back.out(2)' }, T + 16.56);
+    B.sad(tl, q, '.kSaraW .sara', true, T + 16.2);
+    B.sad(tl, q, '.kDanW .danial', true, T + 16.2);
+    tl.to(q('.kSaraW'), { scaleY: 0.9, y: 34, duration: 0.3, ease: 'power2.out' }, T + 16.1);
+    tl.to(q('.kSaraW .sara .k-head'), { rotation: 10, y: 14, duration: 0.3 }, T + 16.1);
+    tl.to(q('.kDanW'), { scaleY: 0.88, y: 40, duration: 0.3, ease: 'power2.out' }, T + 16.0);
+    tl.to(q('.kDanW .danial .k-head'), { rotation: -8, y: 16, duration: 0.3 }, T + 16.0);
+    tl.to(q('.kAmirW .amir .k-mouth, .kSaraW .sara .k-mouth, .kDanW .danial .k-mouth'), { scaleY: 1, scaleX: 1, duration: 0.2 }, T + 18.6);
+    tl.to(q('.kAmirW .amir .k-arm.l, .kAmirW .amir .k-arm.r, .kSaraW .sara .k-arm.l, .kSaraW .sara .k-arm.r, .kDanW .danial .k-arm.l, .kDanW .danial .k-arm.r'), { rotation: 0, duration: 0.35 }, T + 18.4);
 
-    /* Piko berputar laju */
-    tl.to(q('.pikowrap'), { x: 0, duration: 1.0, ease: 'power2.out' }, T + 9.1);
-    B.pikoMood(tl, q, 'panic', T + 9.2, 0.3);
-    tl.to(q('.p-arm.l'), { rotation: -64, duration: 0.5, ease: 'back.out(2)' }, T + 9.2);
-    tl.to(q('.p-arm.r'), { rotation: 64, duration: 0.5, ease: 'back.out(2)' }, T + 9.2);
-    tl.to(q('.p-bulb'), { scale: 1.3, duration: 0.16, ease: 'sine.inOut', yoyo: true, repeat: 39, immediateRender: false }, T + 9.2);
-    tl.fromTo(q('.pikowrap'), { rotation: 0 }, { rotation: 660, duration: 4.2, ease: 'none' }, T + 10.0);
-    tl.to(q('.pikowrap'), { rotation: 720, duration: 1.0, ease: 'power2.out' }, T + 14.2);
-
-    /* 12.6 s: Piko bersuara ketika masa masih pantas */
-    B.pikoMood(tl, q, 'normal', T + 12.4, 0.3);
-    B.say(tl, q, 'piko', T + 12.6, 4.5);
-    B.look(tl, q, 'bobo', 5, 0, T + 12.4, 0.25);
-
-    /* 15.8 s: masa reda */
-    tl.to(q('.p-arm.l'), { rotation: 0, duration: 0.6, ease: 'power2.out' }, T + 15.8);
-    tl.to(q('.p-arm.r'), { rotation: 0, duration: 0.6, ease: 'power2.out' }, T + 15.8);
-    tl.to(q('.b-leg.l'), { rotation: 0, duration: 0.4, ease: 'power2.out' }, T + 15.8);
-    tl.to(q('.b-leg.r'), { rotation: 0, duration: 0.4, ease: 'power2.out' }, T + 15.8);
-    tl.to(q('.b-arm.l'), { rotation: 10, duration: 0.5, ease: 'power2.out' }, T + 16.2);
-    tl.to(q('.b-arm.r'), { rotation: -10, duration: 0.5, ease: 'power2.out' }, T + 16.2);
-    tl.to(q('.bobo'), { x: -6, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }, T + 16.6);
-    B.brows(tl, q, false, 0, T + 16.6);
-    B.pikoMood(tl, q, 'happy', T + 16.9, 0.4);
-    B.look(tl, q, 'piko', -5, 0, T + 16.9, 0.35);
-    B.look(tl, q, 'bobo', 5, -2, T + 17.2, 0.4);
-    B.blink(tl, q, 'bobo', T + 18.2);
-    tl.to(q('.pikowrap .piko'), { y: -12, duration: 1.0, ease: 'sine.inOut', yoyo: true, repeat: 1, immediateRender: false }, T + 16.8);
-
-    /* kilau */
-    tl.to(q('.spk'), { scale: 1.5, opacity: 0.3, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: 11, stagger: 0.04, immediateRender: false }, T + 0.4);
+    /* durian menyerang 288–298 */
+    for (var k = 0; k < attack.length; k++) {
+      var A = attack[k];
+      var t0a = T + 18.0 + k * 1.55;
+      tl.fromTo(q('.a' + k), { left: A[0], top: A[1], rotation: 0, opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.15 }, t0a);
+      tl.to(q('.a' + k), { left: A[3], top: A[4], rotation: 300, duration: 1.05, ease: 'power1.in' }, t0a + 0.1);
+      tl.to(q('.a' + k), { top: A[5], duration: 0.45, ease: 'power2.in' }, t0a + 1.15);
+      tl.to(q('.a' + k), { opacity: 0, duration: 0.25 }, t0a + 1.4);
+    }
+    /* elak: Amir tunduk 288.3, Sara ke kiri 290, Danial terjatuh duduk 291.5, Amir lompat 294, Sara & Amir tunduk 296.2 */
+    tl.to(q('.kAmirW'), { y: 60, scaleY: 0.86, duration: 0.25, ease: 'power2.out' }, T + 18.3);
+    tl.to(q('.kAmirW'), { y: 0, scaleY: 1, duration: 0.35, ease: 'back.out(2)' }, T + 18.95);
+    tl.to(q('.kAmirW .amir .k-mouth'), { scaleY: 1.6, scaleX: 0.8, duration: 0.2, ease: 'back.out(2)' }, T + 18.3);
+    tl.to(q('.kAmirW .amir .k-mouth'), { scaleY: 1, scaleX: 1, duration: 0.2 }, T + 19.3);
+    tl.to(q('.kSaraW'), { x: -70, rotation: -8, duration: 0.3, ease: 'back.out(2)' }, T + 19.9);
+    tl.to(q('.kSaraW'), { x: 0, rotation: 0, duration: 0.4, ease: 'sine.inOut' }, T + 20.5);
+    tl.to(q('.kDanW'), { y: 110, rotation: 18, duration: 0.4, ease: 'power2.in' }, T + 21.4);
+    tl.to(q('.kDanW'), { y: 100, rotation: 10, duration: 0.3, ease: 'back.out(2)' }, T + 21.8);
+    tl.to(q('.kDanW .danial .k-arm.l, .kDanW .danial .k-arm.r'), { rotation: -150, duration: 0.25, ease: 'back.out(2)' }, T + 21.5);
+    tl.to(q('.kDanW .danial .k-arm.l, .kDanW .danial .k-arm.r'), { rotation: -150, duration: 0.22, ease: 'sine.inOut', yoyo: true, repeat: 9 }, T + 22.6);
+    tl.to(q('.kDanW .danial .k-mouth'), { scaleY: 1.5, scaleX: 0.85, duration: 0.2 }, T + 21.5);
+    tl.to(q('.kDanW .danial .k-mouth'), { scaleY: 1, scaleX: 1, duration: 0.2 }, T + 22.5);
+    tl.to(q('.kAmirW'), { y: -110, duration: 0.36, ease: 'power2.out' }, T + 24.0);
+    tl.to(q('.kAmirW'), { y: 0, duration: 0.36, ease: 'power2.in' }, T + 24.36);
+    tl.to(q('.kSaraW'), { y: 50, scaleY: 0.88, duration: 0.25, ease: 'power2.out' }, T + 26.2);
+    tl.to(q('.kSaraW'), { y: 0, scaleY: 1, duration: 0.35, ease: 'back.out(2)' }, T + 26.75);
+    tl.to(q('.kAmirW'), { x: 120, y: 40, duration: 0.3, ease: 'power2.out' }, T + 26.3);
+    tl.to(q('.kAmirW'), { x: 0, y: 0, duration: 0.4, ease: 'sine.inOut' }, T + 26.9);
+    tl.to(q('.fdust'), { opacity: 1, scaleX: 1.3, duration: 0.35 }, T + 21.5);
+    tl.to(q('.fdust'), { opacity: 0, duration: 0.6 }, T + 22.2);
+    /* kamera gegar */
+    tl.to(q('.cam'), { x: 10, duration: 0.07, yoyo: true, repeat: 7, ease: 'sine.inOut' }, T + 21.4);
+    tl.to(q('.cam'), { x: 0, duration: 0.1 }, T + 22.0);
+    /* durian bergema kembali tenang di penghujung 298–300 */
+    tl.to(q('.fDur'), { rotation: 0, duration: 1.6, ease: 'sine.inOut' }, T + 27.6);
+    tl.to(q('.fbeam'), { opacity: 0.5, duration: 1.6, ease: 'sine.inOut' }, T + 27.8);
+    tl.to(q('.cam'), { scale: 1.06, duration: 2.2, ease: 'sine.in' }, T + 27.8);
+    tl.to(q('.kikoWrap'), { y: -90, x: -60, duration: 1.5, ease: 'sine.inOut' }, T + 28.0);
+    B.kikoMood(tl, q, 'happy', T + 28.2);
   }
 
   window.__scenes.push({ html: html, anim: anim });

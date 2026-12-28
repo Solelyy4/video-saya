@@ -1,172 +1,200 @@
-/* Scene 07 — Planet Terbalik (120–140s) */
+/* Babak 07 — Kiraan Masa (03:00–03:30) */
 (function () {
   var B = window.__bm;
   window.__scenes = window.__scenes || [];
 
-  function house(x, w, h, c1, c2, roofC, seed, cols) {
-    var r = B.rng(seed), out = '';
-    out += '<div class="abs" style="left:' + x + 'px;top:296px;width:' + w + 'px;height:' + (h + 52) + 'px">' +
-      '<div class="abs" style="left:0;top:0;width:' + w + 'px;height:' + h + 'px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,' + c1 + ' 0%,' + c2 + ' 100%);box-shadow:inset 8px 0 0 rgba(255,255,255,.16),inset -8px 0 0 rgba(0,0,40,.22)"></div>' +
-      '<div class="abs" style="left:-10px;top:' + (h - 10) + 'px;width:' + (w + 20) + 'px;height:62px;border-radius:0 0 50% 50% / 0 0 100% 100%;background:linear-gradient(180deg,' + roofC + ' 0%,rgba(0,0,0,.25));' +
-        'background-color:' + roofC + ';box-shadow:0 8px 0 rgba(0,0,20,.25)"></div>' +
-      '<div class="abs" style="left:' + (w - 26) + 'px;top:' + (h + 30) + 'px;width:22px;height:44px;border-radius:0 0 8px 8px;background:#4a3a6a"></div>';
-    var rows = Math.max(2, Math.floor((h - 30) / 62));
-    for (var j = 0; j < rows; j++) {
-      for (var i = 0; i < cols; i++) {
-        var lit = r() > 0.35;
-        var ww = (w - 40 - (cols - 1) * 14) / cols;
-        out += '<div class="abs" style="left:' + (20 + i * (ww + 14)) + 'px;top:' + (22 + j * 60) + 'px;width:' + ww + 'px;height:40px;border-radius:6px;' +
-          'background:' + (lit ? 'linear-gradient(180deg,#ffe9a0,#ffbf4a)' : '#1c2452') + ';box-shadow:inset 0 0 0 4px rgba(20,20,60,.45)' + (lit ? ',0 0 16px rgba(255,210,110,.5)' : '') + '"></div>';
-      }
+  function sparkSet(prefix, cx, cy, pts) {
+    var s = '';
+    for (var i = 0; i < pts.length; i++) {
+      s += '<div class="spark cyan ' + prefix + i + '" style="left:' + (cx + pts[i][0]) + 'px;top:' + (cy + pts[i][1]) + 'px;width:18px;height:18px;opacity:0;"></div>';
     }
-    out += '</div>';
-    return out;
+    return s;
   }
+  var spA = [[-60, -50], [30, -76], [78, -10], [-84, 26], [10, 60]];
+  var spD = [[-40, -30], [50, -56], [-70, 20]];
 
-  function tree(x, h, c1, c2) {
-    return '<div class="abs" style="left:' + x + 'px;top:296px;width:140px;height:' + (h + 120) + 'px">' +
-      '<div class="abs" style="left:62px;top:0;width:18px;height:' + h + 'px;border-radius:8px;background:linear-gradient(90deg,#a8784a,#6a4526)"></div>' +
-      '<div class="abs" style="left:6px;top:' + (h - 20) + 'px;width:130px;height:112px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#e6ffb8 0%,' + c1 + ' 42%,' + c2 + ' 100%);box-shadow:0 10px 0 rgba(10,50,30,.25)"></div>' +
-      '<div class="abs" style="left:54px;top:' + (h + 48) + 'px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#ffd0e0,#ff5a8a 70%);box-shadow:0 5px 0 rgba(80,10,30,.25)"></div>' +
+  function cdScreen(pos) {
+    return '<div class="cdWrap" style="position:absolute;left:0;top:0;width:1920px;height:1080px;' + pos + '">' +
+      '<div class="holo cdBox" style="left:660px;top:96px;width:600px;height:250px;transform:scale(1);border-radius:26px;">' +
+        '<div class="holo-in" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">' +
+          '<div class="abs hlabel" style="left:0;top:14px;width:100%;height:34px;font-size:22px;color:#ffb0a0;letter-spacing:4px;text-shadow:0 0 14px rgba(255,110,90,.8);">MASA BERBAKI</div>' +
+          '<div class="abs" style="left:0;top:56px;width:100%;height:140px;display:flex;align-items:center;justify-content:center;">' +
+            '<span class="cdA" style="font-size:124px;font-weight:800;letter-spacing:8px;color:#ffe9a8;text-shadow:0 0 28px rgba(255,160,90,.85),0 5px 0 rgba(0,0,0,.4);">06:30</span>' +
+            '<span class="cdB" style="position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:124px;font-weight:800;letter-spacing:8px;color:#ffe9a8;text-shadow:0 0 28px rgba(255,160,90,.85),0 5px 0 rgba(0,0,0,.4);opacity:0;">06:29</span>' +
+          '</div>' +
+          '<div class="abs" style="left:70px;top:208px;width:460px;height:10px;border-radius:5px;background:linear-gradient(90deg,#ffd86a 0%,#ff8a4a 62%,rgba(255,255,255,.15) 62%);box-shadow:0 0 14px rgba(255,150,80,.6);"></div>' +
+        '</div>' +
+      '</div>' +
     '</div>';
   }
 
-  var drops = '', rd = B.rng(707);
-  for (var i = 0; i < 22; i++) {
-    var sz = 14 + Math.floor(rd() * 26);
-    drops += '<div class="drop" style="position:absolute;left:' + Math.floor(60 + rd() * 1760) + 'px;top:' + Math.floor(340 + rd() * 620) + 'px;width:' + sz + 'px;height:' + Math.round(sz * 1.35) + 'px;' +
-      'border-radius:50% 50% 50% 50% / 68% 68% 32% 32%;transform:rotate(180deg);background:radial-gradient(circle at 38% 30%,#ffffff 0%,#a6e8ff 34%,#4aa8f0 100%);' +
-      'box-shadow:inset -3px -3px 0 rgba(20,80,160,.22),0 0 10px rgba(140,220,255,.55);opacity:' + (0.55 + rd() * 0.4).toFixed(2) + '"></div>';
-  }
-
-  var windowsBG = '';
-  (function () {
-    var r = B.rng(708);
-    for (var k = 0; k < 12; k++) {
-      var x = 60 + k * 160 + Math.floor(r() * 60);
-      var top = 300 + Math.floor(r() * 50);
-      windowsBG += '<div class="abs" style="left:' + x + 'px;top:' + top + 'px;width:110px;height:14px;border-radius:7px;background:linear-gradient(90deg,rgba(255,240,180,.65),rgba(255,220,140,0))"></div>';
-    }
-  })();
-
   var html =
   '<div class="cam">' +
-    '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,#a6d8ff 0%,#c8ecff 26%,#eaf6ff 52%,#ffe9c8 78%,#ffc9a8 100%)"></div>' +
-    '<div class="abs" style="left:120px;top:760px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,250,210,.85) 0%,rgba(255,230,160,.35) 42%,rgba(255,220,150,0) 70%)"></div>' +
-    '<div class="abs" style="left:200px;top:820px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 40% 36%,#fffbe0 0%,#ffe27a 45%,#ffb347 85%)"></div>' +
-    /* awan di bawah (langit terbalik) */
-    '<div class="cloud" style="left:760px;top:880px;width:420px;height:84px;transform:scaleY(-1);background:linear-gradient(180deg,#ffffff 0%,#ffe6d6 100%)"></div>' +
-    '<div class="cloud" style="left:1380px;top:820px;width:320px;height:70px;transform:scaleY(-1);background:linear-gradient(180deg,#ffffff 0%,#ffe6d6 100%)"></div>' +
-    '<div class="cloud" style="left:20px;top:930px;width:360px;height:76px;transform:scaleY(-1);background:linear-gradient(180deg,#ffffff 0%,#ffe6d6 100%)"></div>' +
-    /* sungai air terapung di bawah */
-    '<div class="abs" style="left:0;top:1010px;width:1920px;height:90px;background:linear-gradient(180deg,rgba(120,200,255,0),rgba(90,170,255,.55) 40%,rgba(60,130,240,.8) 100%)"></div>' +
-    '<div class="abs" style="left:0;top:1000px;width:1920px;height:16px;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.75) 30%,rgba(255,255,255,.35) 60%,rgba(255,255,255,.8) 85%,rgba(255,255,255,.2))"></div>' +
-    drops +
-    B.bubbles(10, 200, 520, 1500, 420, 709, 12, 30) +
-    /* tanah & rumput di siling */
-    '<div class="abs" style="left:0;top:0;width:1920px;height:262px;background:linear-gradient(180deg,#3a2a5e 0%,#4a3572 46%,#5c3f6a 100%)"></div>' +
-    '<div class="abs grass" style="left:0;top:248px;width:1920px;height:50px;border-radius:0 0 26px 26px;background:linear-gradient(180deg,#2f9a5a 0%,#6fe08a 45%,#b6ffb0 100%);box-shadow:0 12px 0 rgba(10,60,40,.25)"></div>' +
-    '<div class="abs" style="left:0;top:40px;width:1920px;height:150px">' + windowsBG + '</div>' +
-    /* rumah & pokok tergantung */
-    tree(60, 150, '#5fd67a', '#1f8a5a') +
-    house(210, 220, 190, '#ffb0c8', '#d85a8a', '#c83a6a', 71, 2) +
-    house(470, 250, 230, '#a6d8ff', '#4a7ad8', '#2a4aa8', 72, 3) +
-    tree(760, 190, '#ffd27a', '#e08a2a') +
-    house(890, 210, 170, '#d6c2ff', '#7a58d8', '#4a2aa8', 73, 2) +
-    house(1150, 260, 250, '#ffe9a0', '#f0a83a', '#c86a1a', 74, 3) +
-    tree(1440, 160, '#8ff0d8', '#1f9a8a') +
-    house(1550, 240, 210, '#ffc2a0', '#e86a4a', '#b83a2a', 75, 2) +
-    /* tiang lampu tergantung */
-    '<div class="abs" style="left:1690px;top:296px;width:14px;height:150px;border-radius:7px;background:linear-gradient(90deg,#5a5f8a,#2a2e58)"></div>' +
-    '<div class="abs" style="left:1664px;top:436px;width:66px;height:36px;border-radius:18px;background:linear-gradient(180deg,#ffe27a,#ffb02e);box-shadow:0 0 36px rgba(255,220,120,.85)"></div>' +
-    /* Bobo berjalan di siling (terbalik) */
-    '<div class="walkb" style="position:absolute;left:700px;top:304px;width:246px;height:336px;transform-origin:50% 50%">' +
-      '<div class="bobo ch" style="left:0;top:0;transform:scale(1.12)">' +
-        '<div class="b-pack"></div><div class="b-body"></div><div class="b-pocket"></div>' +
-        '<div class="b-strap l"></div><div class="b-strap r"></div><div class="b-hood"></div>' +
-        '<div class="b-arm l"><div class="sleeve"></div><div class="paw"></div></div>' +
-        '<div class="b-arm r"><div class="sleeve"></div><div class="paw"></div></div>' +
-        '<div class="b-head"><div class="b-ear l"></div><div class="b-ear r"></div>' +
-          '<div class="b-face"><div class="b-patch l"></div><div class="b-patch r"></div>' +
-            '<div class="b-brow l"></div><div class="b-brow r"></div>' +
-            '<div class="b-eye l"><div class="b-pupil"></div></div><div class="b-eye r"><div class="b-pupil"></div></div>' +
-            '<div class="b-cheek l"></div><div class="b-cheek r"></div><div class="b-nose"></div>' +
-            '<div class="b-mouth"><i></i></div></div></div>' +
-        '<div class="b-leg l"></div><div class="b-leg r"></div><div class="b-shoe l"></div><div class="b-shoe r"></div>' +
+    /* ---------- Shot A: mesin & Tok 180–190.6 ---------- */
+    '<div class="shot sA">' +
+      '<div class="world wA" style="left:0;top:0;width:1920px;height:1080px;">' +
+        B.labSet() +
+        '<div class="abs" style="left:500px;top:120px;width:700px;height:860px;">' + B.machine('left:40px;top:60px;transform:scale(1.02);') + '</div>' +
+        '<div class="abs" style="left:660px;top:900px;width:420px;height:60px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),rgba(0,0,0,0) 70%);"></div>' +
+        '<div class="redGlow" style="position:absolute;left:500px;top:180px;width:700px;height:760px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(255,80,70,.22) 0%,rgba(255,80,70,0) 66%);opacity:0.4;"></div>' +
+        B.kid('rahim', 'left:1180px;top:444px;transform:scale(1.02);') +
+        '<div class="abs" style="left:1200px;top:800px;width:220px;height:32px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.35),rgba(0,0,0,0) 70%);"></div>' +
+        sparkSet('spk', 900, 520, spA) +
+        '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,rgba(4,6,14,.45),rgba(4,6,14,0) 30%,rgba(4,6,14,0) 70%,rgba(4,6,14,.5));"></div>' +
       '</div>' +
     '</div>' +
-    /* Piko terapung (terbalik) */
-    '<div class="walkp" style="position:absolute;left:1090px;top:452px;width:168px;height:196px;transform-origin:50% 50%">' +
-      '<div class="piko ch" style="left:0;top:0;transform:scale(1.05)">' +
-        '<div class="p-glow"></div><div class="p-jet"></div><div class="p-antenna"></div><div class="p-bulb"></div>' +
-        '<div class="p-arm l"></div><div class="p-arm r"></div>' +
-        '<div class="p-body"><div class="p-spec"></div>' +
-          '<div class="p-visor"><div class="p-eye l"></div><div class="p-eye r"></div><div class="p-mouth"></div></div>' +
-          '<div class="p-lamp l"></div><div class="p-lamp r"></div></div>' +
-      '</div>' +
+    /* ---------- Shot B: Sara 190.6–195.3 ---------- */
+    '<div class="shot sB">' +
+      B.labSet() +
+      '<div class="abs" style="left:1180px;top:150px;width:560px;height:700px;">' + B.machine('left:20px;top:40px;transform:scale(0.86);') + '</div>' +
+      B.kid('rahim', 'left:60px;top:470px;transform:scale(1.0);') +
+      B.kid('sara', 'left:640px;top:500px;transform:scale(1.28);') +
+      '<div class="abs" style="left:600px;top:900px;width:300px;height:44px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.4),rgba(0,0,0,0) 70%);"></div>' +
+      '<div class="kikoWrap" style="position:absolute;left:300px;top:250px;width:156px;height:150px;transform:scale(0.86);">' + B.kiko('left:0;top:0;') + '</div>' +
+    '</div>' +
+    /* ---------- Shot C: KIKO & kiraan masa 195.3–200.6 ---------- */
+    '<div class="shot sC">' +
+      B.labSet() +
+      '<div class="abs" style="left:1080px;top:230px;width:600px;height:700px;">' + B.machine('left:40px;top:80px;transform:scale(0.9);') + '</div>' +
+      cdScreen('') +
+      '<div class="kikoWrap" style="position:absolute;left:340px;top:470px;width:156px;height:150px;transform:scale(1.3);">' + B.kiko('left:0;top:0;') + '</div>' +
+      '<div class="abs" style="left:250px;top:430px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(90,225,255,.28) 0%,rgba(90,225,255,0) 68%);"></div>' +
+    '</div>' +
+    /* ---------- Shot D: seluruh pasukan & kiraan masa 200.6–210 ---------- */
+    '<div class="shot sD">' +
+      B.labSet() +
+      '<div class="abs" style="left:1150px;top:190px;width:620px;height:760px;">' + B.machine('left:40px;top:50px;transform:scale(0.95);') + '</div>' +
+      cdScreen('') +
+      B.kid('rahim', 'left:70px;top:470px;transform:scale(1.0);') +
+      B.kid('sara', 'left:340px;top:630px;transform:scale(.88);') +
+      B.kid('amir', 'left:540px;top:650px;transform:scale(.9);') +
+      B.kid('danial', 'left:740px;top:632px;transform:scale(.9);') +
+      '<div class="kikoWrap" style="position:absolute;left:560px;top:280px;width:156px;height:150px;transform:scale(0.82);">' + B.kiko('left:0;top:0;') + '</div>' +
+      sparkSet('spd', 1400, 520, spD) +
     '</div>' +
   '</div>';
 
-  function anim(tl, q, t0) {
+  function anim(tl, q, t0, L) {
     var T = t0;
-    /* kamera miring perlahan seperti dunia terbalik */
-    tl.fromTo(q('.cam'), { rotation: -3.2, scale: 1.15, x: 30, y: -20 }, { rotation: 0, scale: 1.0, x: 0, y: 0, duration: 4.6, ease: 'power2.inOut' }, T);
-    tl.to(q('.cam'), { rotation: 2.2, scale: 1.065, x: -26, y: 10, duration: 8.4, ease: 'sine.inOut' }, T + 4.6);
-    tl.to(q('.cam'), { rotation: 0, scale: 1.03, x: 0, y: 0, duration: 6.8, ease: 'sine.inOut' }, T + 13.0);
+    tl.set(q('.sB'), { autoAlpha: 0 }, T);
+    tl.set(q('.sC'), { autoAlpha: 0 }, T);
+    tl.set(q('.sD'), { autoAlpha: 0 }, T);
 
-    /* tetapan awal transform watak */
-    tl.set(q('.walkb'), { rotation: 180 }, T);
-    tl.set(q('.walkp'), { rotation: 180 }, T);
+    /* ===== Shot A ===== */
+    tl.fromTo(q('.wA .machine'), { scale: 1.06, y: 0 }, { scale: 1.0, y: -10, duration: 10.4, ease: 'sine.inOut' }, T);
+    tl.to(q('.wA .m-socket-glow'), { opacity: 0.35, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 21, immediateRender: false }, T);
+    tl.to(q('.wA .redGlow'), { opacity: 0.9, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 21, immediateRender: false }, T);
+    tl.to(q('.wA .m-warn.l, .wA .m-warn.r'), { opacity: 0.25, duration: 0.3, ease: 'none', yoyo: true, repeat: 30, immediateRender: false }, T);
+    tl.to(q('.wA .m-needle'), { rotation: -34, duration: 0.6, ease: 'back.out(2)' }, T + 1.0);
+    tl.to(q('.wA .m-needle'), { rotation: 40, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 12 }, T + 2.2);
+    tl.to(q('.wA .m-ring.r1'), { rotation: 120, duration: 10.4, ease: 'none' }, T);
+    tl.to(q('.wA .m-ring.r2'), { rotation: -160, duration: 10.4, ease: 'none' }, T);
+    /* percikan 183.6, 185.0, 189.0 */
+    var sk = [3.6, 5.0, 9.0, 10.1];
+    for (var s = 0; s < sk.length; s++) {
+      for (var k = 0; k < spA.length; k++) {
+        if ((k + s) % 2 === 0) {
+          tl.fromTo(q('.wA .spk' + k), { opacity: 0, x: 0, y: 0, scale: 1 }, { opacity: 1, duration: 0.05 }, T + sk[s]);
+          tl.to(q('.wA .spk' + k), { x: spA[k][0] * 1.8, y: spA[k][1] * 1.8, opacity: 0, scale: 0.3, duration: 0.55, ease: 'power2.out' }, T + sk[s] + 0.05);
+        }
+      }
+      tl.to(q('.wA .machine'), { x: -5, duration: 0.06, yoyo: true, repeat: 3, ease: 'sine.inOut' }, T + sk[s]);
+    }
+    /* Tok melihat mesin, kemudian kanak-kanak */
+    B.look(tl, q, '.wA .rahim', -7, -3, T + 0.3);
+    tl.to(q('.wA .rahim .k-head'), { rotation: -8, duration: 0.5, ease: 'sine.inOut' }, T + 0.3);
+    tl.to(q('.wA .rahim .k-arm.l, .wA .rahim .k-arm.r'), { rotation: -26, duration: 0.5, ease: 'back.out(2)' }, T + 1.2);
+    tl.to(q('.wA .rahim .k-head'), { rotation: -2, duration: 0.5, ease: 'sine.inOut' }, T + 5.6);
 
-    /* titisan air naik ke siling */
-    tl.to(q('.drop'), { y: -1200, duration: 24, ease: 'none', stagger: { each: 0.85, from: 'random' } }, T);
-    tl.to(q('.bub'), { y: -900, duration: 22, ease: 'none', stagger: { each: 1.3, from: 'random' } }, T);
+    /* k07a Tok 186.8–190.4 */
+    var t7a = T + 6.8;
+    tl.to(q('.wA .rahim .k-head'), { rotation: 6, duration: 0.35, ease: 'sine.inOut' }, t7a - 0.35);
+    B.brows(tl, q, '.wA .rahim', false, t7a - 0.2);
+    B.say(tl, q, '.wA .rahim .k-mouth', t7a, 3.5);
+    tl.to(q('.wA .rahim .k-arm.r'), { rotation: -104, duration: 0.4, ease: 'back.out(2)' }, t7a + 0.1);
+    tl.to(q('.wA .rahim .k-arm.r'), { rotation: -88, duration: 0.32, ease: 'sine.inOut', yoyo: true, repeat: 4 }, t7a + 0.9);
+    tl.to(q('.wA .rahim .k-head'), { rotation: 10, y: 8, duration: 0.5, ease: 'sine.inOut' }, t7a + 2.2);
+    tl.to(q('.wA .rahim .k-arm.r'), { rotation: 0, duration: 0.4 }, t7a + 3.3);
 
-    /* Bobo berjalan di siling */
-    tl.to(q('.walkb'), { x: 360, duration: 7.6, ease: 'sine.inOut' }, T + 0.6);
-    tl.to(q('.walkb'), { y: 10, duration: 0.42, ease: 'sine.inOut', yoyo: true, repeat: 7, immediateRender: false }, T + 0.8);
-    tl.to(q('.walkb .b-leg.l'), { rotation: 22, duration: 0.38, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, T + 0.8);
-    tl.to(q('.walkb .b-leg.r'), { rotation: -22, duration: 0.38, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, T + 0.8);
-    tl.to(q('.walkb .b-arm.l'), { rotation: -26, duration: 0.38, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, T + 0.8);
-    tl.to(q('.walkb .b-arm.r'), { rotation: 26, duration: 0.38, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, T + 0.8);
+    /* ===== Shot B: Sara 190.6–195.3 ===== */
+    tl.to(q('.sA'), { autoAlpha: 0, duration: 0.35, ease: 'power1.inOut' }, T + 10.25);
+    tl.set(q('.sB'), { autoAlpha: 1 }, T + 10.55);
+    tl.fromTo(q('.sB'), { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1.0, duration: 0.5, ease: 'power2.out' }, T + 10.55);
+    tl.fromTo(q('.sB'), { x: 0 }, { x: -40, duration: 4.6, ease: 'sine.inOut' }, T + 10.6);
+    tl.to(q('.sB .m-socket-glow'), { opacity: 0.35, duration: 0.4, ease: 'sine.inOut', yoyo: true, repeat: 10, immediateRender: false }, T + 10.6);
+    B.kikoMood(tl, q, 'alert', T + 10.6);
+    B.say(tl, q, '.sB .sara .k-mouth', T + 11.6, 3.6);
+    tl.to(q('.sB .sara .k-head'), { rotation: -7, duration: 0.4, ease: 'back.out(2)' }, T + 11.4);
+    B.look(tl, q, '.sB .sara', -7, -2, T + 11.4);
+    B.brows(tl, q, '.sB .sara', true, T + 11.4, 10);
+    tl.to(q('.sB .sara .k-arm.r'), { rotation: -130, duration: 0.4, ease: 'back.out(2)' }, T + 11.5);
+    tl.to(q('.sB .sara .k-arm.r'), { rotation: -146, duration: 0.28, ease: 'sine.inOut', yoyo: true, repeat: 3 }, T + 12.2);
+    tl.to(q('.sB .rahim .k-head'), { rotation: 8, duration: 0.4 }, T + 11.7);
+    B.look(tl, q, '.sB .rahim', 6, 2, T + 11.7);
+    tl.to(q('.sB .sara .k-arm.r'), { rotation: 0, duration: 0.4 }, T + 15.0);
+    tl.to(q('.sB .sara .k-head'), { rotation: 0, duration: 0.35 }, T + 15.2);
 
-    /* Piko terapung */
-    tl.to(q('.walkp'), { y: -20, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 4, immediateRender: false }, T + 0.4);
-    tl.to(q('.walkp .p-glow'), { scaleX: 1.14, opacity: 0.7, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 13, immediateRender: false }, T + 1.0);
+    /* ===== Shot C: KIKO & kiraan 195.3–200.6 ===== */
+    tl.to(q('.sB'), { autoAlpha: 0, duration: 0.3, ease: 'power1.inOut' }, T + 15.1);
+    tl.set(q('.sC'), { autoAlpha: 1 }, T + 15.35);
+    tl.fromTo(q('.sC'), { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1.0, duration: 0.45, ease: 'power2.out' }, T + 15.35);
+    tl.set(q('.sC .cdWrap'), { autoAlpha: 0, scale: 0.6, y: 20 }, T + 15.35);
+    tl.to(q('.sC .cdWrap'), { autoAlpha: 1, scale: 1, y: 0, duration: 0.55, ease: 'back.out(1.6)' }, T + 15.6);
+    tl.to(q('.sC .cdWrap'), { scale: 1.03, duration: 0.4, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, T + 16.3);
+    tl.to(q('.sC .cdBox'), { boxShadow: '0 0 0 4px rgba(255,120,90,.75), 0 0 44px rgba(255,120,90,.6)', duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, T + 16.2);
+    B.kikoMood(tl, q, 'alert', T + 15.4);
+    B.say(tl, q, '.sC .kiko .kk-mouth', T + 16.0, 4.0);
+    tl.to(q('.sC .kiko .kk-mouth'), { scaleY: 2.2, duration: 0.1 }, T + 16.0);
+    tl.to(q('.sC .kikoWrap'), { x: -24, duration: 0.6, ease: 'sine.inOut' }, T + 16.0);
+    tl.to(q('.sC .kikoWrap'), { x: 24, duration: 0.6, ease: 'sine.inOut' }, T + 17.2);
+    tl.to(q('.sC .kikoWrap'), { x: 0, duration: 0.6, ease: 'sine.inOut' }, T + 18.4);
+    tl.to(q('.sC .kiko .kk-eye'), { scaleY: 1.2, duration: 0.4, ease: 'sine.inOut', yoyo: true, repeat: 4 }, T + 16.4);
+    tl.to(q('.sC .kiko .kk-mouth'), { scaleY: 1, duration: 0.2 }, T + 20.0);
+    tl.to(q('.sC .m-socket-glow'), { opacity: 0.3, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 12, immediateRender: false }, T + 15.4);
 
-    /* Bobo tergoyang & bertanya (6.0 s) */
-    tl.to(q('.walkb'), { rotation: 170, duration: 0.5, ease: 'sine.inOut' }, T + 5.2);
-    tl.to(q('.walkb'), { rotation: 191, duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: 4 }, T + 5.75);
-    tl.to(q('.walkb'), { rotation: 180, duration: 0.5, ease: 'sine.inOut' }, T + 8.55);
-    B.brows(tl, q, true, 16, T + 5.6);
-    B.say(tl, q, 'bobo', T + 6.0, 2.2);
-    B.look(tl, q, 'bobo', 4, -3, T + 6.0, 0.3);
-    tl.to(q('.walkb .b-arm.l'), { rotation: 88, duration: 0.35, ease: 'back.out(2)' }, T + 6.0);
-    tl.to(q('.walkb .b-arm.r'), { rotation: -88, duration: 0.35, ease: 'back.out(2)' }, T + 6.0);
-    tl.to(q('.walkb .b-arm.l'), { rotation: 10, duration: 0.5, ease: 'power2.out' }, T + 8.6);
-    tl.to(q('.walkb .b-arm.r'), { rotation: -10, duration: 0.5, ease: 'power2.out' }, T + 8.6);
-    B.blink(tl, q, 'bobo', T + 10.2);
+    /* ===== Shot D: seluruh pasukan 200.6–210 ===== */
+    tl.to(q('.sC'), { autoAlpha: 0, duration: 0.3, ease: 'power1.inOut' }, T + 20.3);
+    tl.set(q('.sD'), { autoAlpha: 1 }, T + 20.6);
+    tl.fromTo(q('.sD'), { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1.0, duration: 0.5, ease: 'power2.out' }, T + 20.6);
+    tl.fromTo(q('.sD .cdWrap'), { autoAlpha: 0, y: -40, scale: 0.8 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.6)' }, T + 20.7);
+    tl.set(q('.sD .cdB'), { opacity: 0 }, T + 20.6);
+    tl.to(q('.sD .cdA'), { opacity: 0, duration: 0.08 }, T + 28.2);
+    tl.to(q('.sD .cdB'), { opacity: 1, duration: 0.08 }, T + 28.2);
+    tl.fromTo(q('.sD .cdBox'), { scale: 1.0 }, { scale: 1.04, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 22 }, T + 21.2);
+    tl.to(q('.sD .m-socket-glow'), { opacity: 0.3, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 24, immediateRender: false }, T + 20.6);
+    tl.to(q('.sD .machine'), { y: -8, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 16, immediateRender: false }, T + 20.6);
+    tl.to(q('.sD .cdB'), { opacity: 1, duration: 0.08 }, T + 28.2);
+    B.float(tl, q, '.sD .kikoWrap', T + 20.8, -12, 1.0, 18);
+    B.kikoMood(tl, q, 'alert', T + 20.7);
 
-    /* Piko berputar tegak untuk menjawab (13.2 s) */
-    tl.to(q('.walkp'), { rotation: 360, duration: 1.1, ease: 'power2.inOut' }, T + 12.0);
-    B.pikoMood(tl, q, 'normal', T + 12.4, 0.3);
-    B.look(tl, q, 'piko', -5, 2, T + 12.8, 0.3);
-    B.say(tl, q, 'piko', T + 13.2, 2.24);
-    tl.to(q('.walkp .p-arm.l'), { rotation: -60, duration: 0.3, ease: 'back.out(2)' }, T + 13.2);
-    tl.to(q('.walkp .p-arm.r'), { rotation: 60, duration: 0.3, ease: 'back.out(2)' }, T + 13.2);
-    tl.to(q('.walkp .p-arm.l'), { rotation: 0, duration: 0.45, ease: 'power2.out' }, T + 15.9);
-    tl.to(q('.walkp .p-arm.r'), { rotation: 0, duration: 0.45, ease: 'power2.out' }, T + 15.9);
-    tl.to(q('.walkp'), { y: 0, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 3, immediateRender: false }, T + 13.6);
-    B.brows(tl, q, true, 10, T + 15.2);
-    B.look(tl, q, 'bobo', -7, 4, T + 13.6, 0.4);
-    B.blink(tl, q, 'bobo', T + 16.8);
-
-    /* Bobo cuba tegak semula (komedi) */
-    tl.to(q('.walkb'), { rotation: 195, duration: 0.7, ease: 'back.out(2)' }, T + 16.6);
-    tl.to(q('.walkb'), { rotation: 190, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 3 }, T + 17.5);
-    B.pikoMood(tl, q, 'happy', T + 17.4, 0.3);
-    tl.to(q('.walkp'), { x: 40, y: -30, duration: 0.8, ease: 'sine.inOut' }, T + 18.6);
-    B.look(tl, q, 'piko', -6, 0, T + 17.8, 0.4);
+    /* k07d Danial 201.4–205.0 */
+    var t7d = T + 21.4;
+    tl.to(q('.sD .danial .k-head'), { rotation: 8, duration: 0.35, ease: 'back.out(2)' }, t7d - 0.2);
+    B.look(tl, q, '.sD .danial', 4, -6, t7d - 0.2);
+    B.brows(tl, q, '.sD .danial', true, t7d - 0.2, 11);
+    B.say(tl, q, '.sD .danial .k-mouth', t7d, 3.5);
+    tl.to(q('.sD .danial .k-arm.l, .sD .danial .k-arm.r'), { rotation: -140, duration: 0.35, ease: 'back.out(2)' }, t7d + 0.4);
+    tl.to(q('.sD .danial .k-arm.l'), { rotation: -160, duration: 0.26, ease: 'sine.inOut', yoyo: true, repeat: 6 }, t7d + 1.0);
+    tl.to(q('.sD .danial .k-arm.r'), { rotation: -156, duration: 0.26, ease: 'sine.inOut', yoyo: true, repeat: 6 }, t7d + 1.0);
+    tl.to(q('.sD .danial .k-torso'), { rotation: -6, duration: 0.26, ease: 'sine.inOut', yoyo: true, repeat: 8 }, t7d + 0.8);
+    tl.to(q('.sD .sara .k-head'), { rotation: -8, duration: 0.4 }, t7d + 0.3);
+    B.look(tl, q, '.sD .sara', 5, 1, t7d + 0.3);
+    tl.to(q('.sD .amir .k-head'), { rotation: 8, duration: 0.4 }, t7d + 0.4);
+    B.look(tl, q, '.sD .amir', -5, 2, t7d + 0.4);
+    tl.to(q('.sD .rahim .k-head'), { rotation: 8, y: 8, duration: 0.5, ease: 'sine.inOut' }, t7d + 1.0);
+    tl.to(q('.sD .rahim .k-arm.l, .sD .rahim .k-arm.r'), { rotation: 30, duration: 0.4, ease: 'back.out(2)' }, t7d + 1.2);
+    /* Danial panik 206–210 */
+    tl.to(q('.sD .danial .k-head'), { rotation: 0, duration: 0.3 }, T + 25.6);
+    tl.to(q('.sD .danial .k-head'), { rotation: 9, duration: 0.18, ease: 'sine.inOut', yoyo: true, repeat: 13 }, T + 26.0);
+    tl.to(q('.sD .danial'), { x: 14, duration: 0.18, ease: 'sine.inOut', yoyo: true, repeat: 13 }, T + 26.0);
+    tl.to(q('.sD .sara .k-head'), { rotation: 0, duration: 0.4 }, T + 25.6);
+    tl.to(q('.sD .amir .k-head'), { rotation: 0, duration: 0.4 }, T + 25.6);
+    tl.to(q('.sD .amir .k-arm.r'), { rotation: -58, duration: 0.4, ease: 'back.out(2)' }, T + 26.2);
+    tl.to(q('.sD .amir .k-arm.r'), { rotation: -40, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 3 }, T + 27.0);
+    tl.to(q('.sD .sara .k-arm.l'), { rotation: -110, duration: 0.5, ease: 'back.out(2)' }, T + 26.4);
+    tl.to(q('.sD .sara .k-arm.l'), { rotation: -90, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 4 }, T + 27.2);
+    tl.to(q('.sD .cdWrap'), { scale: 1.08, duration: 0.5, ease: 'sine.inOut' }, T + 27.8);
+    tl.to(q('.sD'), { scale: 1.04, duration: 1.2, ease: 'sine.in' }, T + 28.8);
   }
 
   window.__scenes.push({ html: html, anim: anim });

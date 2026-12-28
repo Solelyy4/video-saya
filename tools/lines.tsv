@@ -1,30 +1,63 @@
-s01a	bobo	5.2	Piko, sejak bila rumah kita ada pintu ke dimensi lain?
-s01b	piko	12.0	Saya rasa ini bukan sebahagian daripada perabot kita.
-s02a	bobo	24.8	Wah! Kalau ini mimpi, jangan kejutkan aku!
-s02b	piko	32.0	Amaran! Kandungan gula di planet ini sangat mencurigakan.
-s03a	bobo	44.6	Kenapa makanan dekat sini cuba makan kita pula?!
-s03b	piko	53.2	Lari dahulu! Fikir kemudian!
-s04a	bobo	65.0	Piko, ikan tu lupa cara berenang ke?
-s04b	piko	72.8	Secara saintifik, saya sudah berputus asa.
-s05a	kucing	85.2	Selamat datang. Kamu ada temu janji?
-s05b	bobo	92.6	Tak. Tapi kalau ada makanan percuma, saya ada masa.
-s06a	piko	105.2	Bobo! Kamu tahu cara memandu kapal angkasa?
-s06b	bobo	112.8	Tak tahu. Tapi dalam permainan video, aku selalu menang!
-s07a	bobo	126.0	Kenapa semuanya terbalik?
-s07b	piko	133.2	Mungkin kita yang terbalik.
-s08a	bobo	145.4	Cantiknya tempat ni. Macam dunia dalam mimpi.
-s08b	piko	152.8	Akhirnya, sebuah tempat yang tidak cuba mengejar kita.
-s09a	bobo	166.0	Comelnya! Api kau dah habis ke?
-s09b	piko	173.2	Ini naga edisi mesra alam.
-s10a	bobo	185.4	Eh, kenapa aku bergerak perlahan sangat?
-s10b	piko	192.6	Masa di sini tidak mempunyai jadual yang tetap.
-s11a	bobo	205.4	Aku tak pernah tengok sotong masak mi sebelum ni.
-s11b	piko	212.6	Dengan lapan tangan, dia mungkin chef paling produktif.
-s12a	bobo	225.0	Tempat ni tukar suasana lebih cepat daripada aku tukar baju!
-s12b	piko	233.0	Realiti nampaknya sedang mengalami masalah teknikal.
-s13a	piko	245.2	Bobo! Kita perlu pulang sebelum portal ini tertutup!
-s13b	bobo	252.8	Baiklah! Tapi boleh aku bawa sedikit gula-gula?
-s14a	bobo	266.0	Akhirnya! Rumah yang normal.
-s14b	piko	272.4	Saya tidak akan membuka pintu misteri lagi.
-s15a	dino	285.4	Maaf, ini rumah siapa?
-s15b	bobo	293.0	Piko... tutup televisyen.
+k01a	danial	5.2	Cepatlah! Nanti nasi lemak Mak Cik Timah habis!
+k01b	amir	10.4	Kau ni, pagi-pagi dah fikir pasal makanan.
+k01c	danial	14.4	Sarapan itu penting untuk masa depan negara.
+k02a	amir	37.4	Korang nampak benda tadi?
+k02b	sara	40.6	Itu bukan burung. Cara pergerakannya terlalu pantas.
+k02c	danial	46.0	Kita habiskan nasi lemak dulu boleh tak?
+k03a	kiko	69.6	Memulakan semula sistem. Lokasi tidak dikenal pasti.
+k03b	amir	75.4	Wah, robot boleh bercakap!
+k03c	danial	79.0	Robot ni boleh buat roti canai tak?
+k03d	kiko	83.2	Permintaan tidak berkaitan dengan fungsi utama.
+k04a	sara	96.0	Isyarat ni datang dari bengkel Tok Rahim.
+k04b	amir	100.8	Jom kita pergi tengok!
+k04c	danial	104.0	Kenapa semua benda misteri mesti jauh daripada warung?
+k05a	rahim	128.0	Eh! Macam mana kamu semua jumpa robot ni?
+k05b	amir	134.2	Dia jatuh dari langit, Tok.
+k05c	rahim	138.4	Hmm... nampaknya kamu dah terjumpa sesuatu yang sepatutnya dirahsiakan.
+k06a	danial	164.0	Tok sebenarnya ejen rahsia ke?!
+k06b	rahim	168.4	Bukan. Tok cuma jurutera yang suka mencipta benda pelik.
+k06c	sara	174.6	Teknologi dekat sini memang luar biasa!
+k07a	rahim	186.8	Kristal tenaga mesin ni telah hilang.
+k07b	sara	191.6	Berapa lama sebelum ia menjadi tidak stabil?
+k07c	kiko	196.0	Anggaran masa berbaki: enam minit tiga puluh saat.
+k07d	danial	201.4	Kenapa masalah besar selalu ada kiraan masa?
+k08a	amir	224.0	Eh! Macam mana nak matikan benda ni?
+k08b	danial	229.0	Bagus! Lepas ni kau boleh kumpulkan semua sudu warung.
+k09a	sara	250.0	Isyarat semakin kuat!
+k09b	amir	253.2	Kita hampir sampai!
+k09c	danial	256.6	Boleh berhenti beli air kelapa kejap?
+k09d	duo	261.2	Tak boleh!
+k10a	danial	276.0	Aku suka durian, tapi bukan durian yang boleh terbang!
+k10b	kiko	281.4	Objek berduri dikesan dari tiga arah.
+k10c	amir	286.2	Semua tunduk!
+k11a	amir	303.6	Hei! Pulangkan benda tu!
+k11b	sara	306.9	Jangan takutkan dia!
+k11c	danial	309.6	Cuba tawarkan pisang!
+k11d	danial	322.4	Eh, pandai betul dia berniaga!
+k12a	sara	342.4	Amir! Pegang kuat-kuat!
+k12b	amir	346.4	Terima kasih, Sara!
+k12c	danial	350.8	Aku rasa tanah yang rata lebih sesuai dengan personaliti aku!
+k13a	sara	367.0	Cantiknya tempat ni!
+k13b	kiko	370.6	Kandungan mineral luar biasa dikesan.
+k13c	danial	375.2	Ada tak mineral yang boleh dimakan?
+k13d	kiko	379.6	Tidak disarankan.
+k14a	penjaga	395.6	Akses tidak dibenarkan.
+k14b	amir	400.0	Kami cuma nak ambil kristal tu!
+k14c	danial	404.6	Kami pelajar sekolah yang tidak berbahaya!
+k15a	danial	439.4	Aku rasa aku dah rosakkan dia.
+k15b	sara	443.4	Bukan rosak. Kau aktifkan mod hiburan!
+k16a	kiko	465.0	Amaran. Mesin tenaga semakin tidak stabil.
+k16b	amir	470.2	Kita dah dapat kristal. Sekarang kita kena balik!
+k17a	rahim	486.6	Cepat! Sistem tak boleh bertahan lama!
+k17b	sara	492.0	Kami dalam perjalanan, Tok!
+k17c	danial	496.6	Kenapa aku rasa macam tengah duduk dalam permainan video?!
+k18a	sara	516.4	Danial, tarik tuil sebelah kiri!
+k18b	danial	520.6	Kiri aku atau kiri kau?!
+k18c	sara	523.6	Kiri kau!
+k18d	amir	526.0	Dah masuk!
+k19a	rahim	545.0	Kamu semua berjaya sebab bekerjasama. Teknologi sahaja tak mencukupi.
+k19b	amir	553.6	Maksudnya kami dah boleh jadi pasukan misi rahsia?
+k19c	rahim	558.8	Kalau kerja sekolah kamu dah siap.
+k20a	kiko	577.2	Amaran. Objek tidak dikenal pasti semakin menghampiri planet ini.
+k20b	amir	584.0	Misi baharu?
+k20c	danial	586.2	Boleh tak bagi aku habiskan roti canai dulu?!

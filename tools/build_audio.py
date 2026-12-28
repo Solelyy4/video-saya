@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Bina runut bunyi asli (muzik + SFX + suara dubbing) untuk filem 300 saat.
+"""Bina runut bunyi asli (muzik + SFX + suara dubbing) untuk filem 600 saat.
 
 Output:
-  film/audio/score.mp3      - runut bunyi akhir 300.0 s (stereo 44.1 kHz)
+  film/audio/score.mp3      - runut bunyi akhir 600.0 s (stereo 44.1 kHz)
   film/subtitles.srt        - sari kata Bahasa Melayu (SRT)
   film/audio/timing.json    - jadual dialog (untuk rujukan)
 """
@@ -23,7 +23,7 @@ TMP = os.path.join(ROOT, ".audio_tmp")
 os.makedirs(TMP, exist_ok=True)
 
 SR = 44100
-DUR = 300.0
+DUR = 600.0
 N = int(SR * DUR)
 
 
@@ -52,18 +52,27 @@ def wav_write(path, data):
 
 # ---------------------------------------------------------------- dialog
 PITCH = {
-    "bobo": (1.12, "highpass=f=150"),
-    "piko": (1.34, "aecho=0.8:0.45:28|64:0.20|0.09,tremolo=f=24:d=0.10,highpass=f=330,lowpass=f=5600"),
-    "kucing": (0.86, "aecho=0.8:0.5:55:0.13,lowpass=f=5200"),
-    "dino": (0.76, "aecho=0.8:0.5:95:0.20,lowpass=f=4200"),
+    "amir": (1.28, "highpass=f=130,lowpass=f=7200"),
+    "sara": (1.14, "highpass=f=150,lowpass=f=7600"),
+    "danial": (1.36, "highpass=f=140,tremolo=f=6.5:d=0.05,lowpass=f=7200"),
+    "kiko": (1.22, "aecho=0.8:0.45:22|55:0.18|0.08,tremolo=f=28:d=0.08,highpass=f=420,lowpass=f=5200"),
+    "rahim": (0.78, "aecho=0.8:0.5:70:0.12,lowpass=f=4800,highpass=f=80"),
+    "penjaga": (0.68, "aecho=0.8:0.5:90|180:0.22|0.12,tremolo=f=18:d=0.12,lowpass=f=4200,highpass=f=70"),
+    "duo": (1.0, ""),
 }
-PAN = {"bobo": -0.10, "piko": 0.16, "kucing": -0.22, "dino": 0.12}
+PAN = {"amir": -0.16, "sara": 0.16, "danial": -0.04, "kiko": 0.24, "rahim": 0.0, "penjaga": 0.0, "duo": 0.0}
+ID_EXTRA = {
+    # suara Tok Rahim melalui alat komunikasi radio
+    "k17a": "highpass=f=340,lowpass=f=3300,aecho=0.8:0.4:35:0.14",
+}
 
 
-def process_voice(vid, spk):
-    src = os.path.join(VOICES, vid + ".mp3")
-    dst = os.path.join(TMP, vid + ".wav")
+def _voice_one(vid, spk, src=None):
+    src = src or os.path.join(VOICES, vid + ".mp3")
+    dst = os.path.join(TMP, vid + "_" + spk + ".wav")
     p, extra = PITCH.get(spk, (1.0, ""))
+    if vid in ID_EXTRA:
+        extra = ID_EXTRA[vid]
     chain = "aresample=48000,asetrate=%.0f,atempo=%.6f,aformat=channel_layouts=mono" % (48000 * p, 1.0 / p)
     if extra:
         chain += "," + extra
@@ -74,6 +83,15 @@ def process_voice(vid, spk):
         y[:f] *= np.linspace(0, 1, f, dtype=np.float32)
         y[-f:] *= np.linspace(1, 0, f, dtype=np.float32)
     return y
+
+
+def process_voice(vid, spk):
+    if spk == "duo":
+        a = _voice_one(vid, "amir")
+        b = _voice_one(vid, "sara")
+        n = min(len(a), len(b))
+        return (0.62 * (a[:n] + b[:n])).astype(np.float32)
+    return _voice_one(vid, spk)
 
 
 def read_lines():
@@ -192,42 +210,52 @@ def chord_notes(root, scale_name, degree, octave=0, size=3):
 # bpm, root, scale, progression (one chord per bar), arp kind, arp steps per beat, arp gain,
 # bass gain, perc pattern, pad gain, lead gain, lead octave
 SPECS = [
-    # 01 pintu misteri: rasa ingin tahu, lembut
-    dict(bpm=96, root=60, scale="major", prog=[0, 5, 3, 4], arp="bell", steps=2, arp_g=0.30, bass_g=0.24, perc="k.h.", pad_g=0.30, lead_g=0.0),
-    # 02 dunia gula-gari: ceria, bouncy
-    dict(bpm=124, root=65, scale="major", prog=[0, 3, 4, 0], arp="bell", steps=4, arp_g=0.34, bass_g=0.34, perc="k.h.s.hh", pad_g=0.20, lead_g=0.13),
-    # 03 donat hidup: aksi kejar-kejaran
-    dict(bpm=156, root=62, scale="minor", prog=[0, 5, 6, 4], arp="pluck", steps=4, arp_g=0.32, bass_g=0.44, perc="kssksssh", pad_g=0.12, lead_g=0.14),
-    # 04 lautan terapung: lapang, ajaib
-    dict(bpm=84, root=67, scale="lydian", prog=[0, 1, 4, 5], arp="bell", steps=2, arp_g=0.30, bass_g=0.22, perc="....", pad_g=0.42, lead_g=0.0),
-    # 05 bandar kucing: jazzy swing
-    dict(bpm=108, root=69, scale="dorian", prog=[0, 2, 3, 1], arp="pluck", steps=2, arp_g=0.28, bass_g=0.36, perc="k.hs.h.", pad_g=0.18, lead_g=0.10, swing=0.16),
-    # 06 perlumbaan angkasa: laju, sinematik
-    dict(bpm=144, root=64, scale="minor", prog=[0, 5, 3, 6], arp="lead", steps=4, arp_g=0.26, bass_g=0.42, perc="ksshkssh", pad_g=0.22, lead_g=0.13),
-    # 07 planet terbalik: pelik, lucu
-    dict(bpm=110, root=71, scale="minor", prog=[0, 3, 5, 2], arp="pluck", steps=4, arp_g=0.28, bass_g=0.34, perc="k.w.k.ww", pad_g=0.16, lead_g=0.10),
-    # 08 hutan cendawan: ambient tenang
-    dict(bpm=76, root=69, scale="major", prog=[0, 2, 5, 4], arp="bell", steps=2, arp_g=0.30, bass_g=0.20, perc="....", pad_g=0.46, lead_g=0.0),
-    # 09 naga mini: comel, main-main
-    dict(bpm=116, root=72, scale="major", prog=[0, 3, 4, 0], arp="pluck", steps=4, arp_g=0.26, bass_g=0.28, perc="k.hh..h.", pad_g=0.18, lead_g=0.14),
-    # 10 dunia jam: tik-tok mekanikal
-    dict(bpm=120, root=62, scale="dorian", prog=[0, 3, 6, 2], arp="pluck", steps=4, arp_g=0.30, bass_g=0.30, perc="w.h.w.hh", pad_g=0.18, lead_g=0.08),
-    # 11 bandar dalam air: gelembung lembut
-    dict(bpm=90, root=67, scale="major", prog=[0, 4, 5, 3], arp="bell", steps=2, arp_g=0.32, bass_g=0.26, perc="..h...h.", pad_g=0.38, lead_g=0.0),
-    # 12 dunia dinamik: bertenaga, berubah
-    dict(bpm=128, root=60, scale="major", prog=[0, 3, 4, 5], arp="lead", steps=4, arp_g=0.26, bass_g=0.36, perc="k.hsk.hs", pad_g=0.20, lead_g=0.12),
-    # 13 portal tidak stabil: tegang, glitchy
-    dict(bpm=140, root=66, scale="minor", prog=[0, 5, 6, 4], arp="pluck", steps=4, arp_g=0.28, bass_g=0.42, perc="ksskskss", pad_g=0.24, lead_g=0.0),
-    # 14 kepulangan epik: wira sinematik
-    dict(bpm=132, root=57, scale="minor", prog=[0, 5, 6, 4], arp="lead", steps=4, arp_g=0.26, bass_g=0.42, perc="ksshkssh", pad_g=0.30, lead_g=0.18),
-    # 15 plot twist: misteri lucu, penutup
-    dict(bpm=100, root=60, scale="major", prog=[0, 4, 5, 0], arp="bell", steps=2, arp_g=0.28, bass_g=0.22, perc="k...w...", pad_g=0.26, lead_g=0.10),
+    # 01 pagi di kampung: hangat, ceria
+    dict(bpm=100, root=60, scale="major", prog=[0, 4, 5, 3], arp="bell", steps=2, arp_g=0.30, bass_g=0.22, perc="k.h.w.h.", pad_g=0.28, lead_g=0.0),
+    # 02 objek misteri: ingin tahu
+    dict(bpm=98, root=62, scale="dorian", prog=[0, 3, 5, 1], arp="pluck", steps=2, arp_g=0.28, bass_g=0.24, perc="k...w...", pad_g=0.26, lead_g=0.06),
+    # 03 penemuan KIKO: comel, technology
+    dict(bpm=112, root=64, scale="major", prog=[0, 3, 4, 0], arp="pluck", steps=4, arp_g=0.28, bass_g=0.28, perc="k.hh.h.h", pad_g=0.18, lead_g=0.12),
+    # 04 isyarat rahsia: misteri teknologi
+    dict(bpm=118, root=62, scale="dorian", prog=[0, 2, 5, 4], arp="pluck", steps=4, arp_g=0.28, bass_g=0.32, perc="k.hsk.h.", pad_g=0.20, lead_g=0.10),
+    # 05 bengkel Tok Rahim: kampung, mesra
+    dict(bpm=94, root=57, scale="major", prog=[0, 4, 3, 5], arp="pluck", steps=2, arp_g=0.28, bass_g=0.22, perc="k...w.h.", pad_g=0.26, lead_g=0.0),
+    # 06 makmal bawah tanah: reveal sinematik
+    dict(bpm=108, root=60, scale="lydian", prog=[0, 4, 1, 5], arp="bell", steps=4, arp_g=0.28, bass_g=0.34, perc="k.h..h..", pad_g=0.34, lead_g=0.10),
+    # 07 masalah besar: tegang
+    dict(bpm=122, root=59, scale="minor", prog=[0, 5, 6, 4], arp="pluck", steps=4, arp_g=0.28, bass_g=0.40, perc="k.hsk.hs", pad_g=0.22, lead_g=0.08, pulse=True),
+    # 08 persediaan misi: ceria, bertenaga
+    dict(bpm=126, root=62, scale="major", prog=[0, 3, 4, 0], arp="pluck", steps=4, arp_g=0.30, bass_g=0.34, perc="k.hhks.h.", pad_g=0.16, lead_g=0.14, pulse=True),
+    # 09 menjejaki kristal: pengembaraan
+    dict(bpm=132, root=64, scale="major", prog=[0, 4, 5, 3], arp="lead", steps=4, arp_g=0.26, bass_g=0.36, perc="ksshks.h", pad_g=0.18, lead_g=0.14),
+    # 10 serangan durian: aksi pantas
+    dict(bpm=150, root=62, scale="minor", prog=[0, 5, 6, 4], arp="pluck", steps=4, arp_g=0.30, bass_g=0.42, perc="kssksssh", pad_g=0.12, lead_g=0.10, pulse=True),
+    # 11 kristal dicuri: kejar monyet, lucu
+    dict(bpm=144, root=65, scale="dorian", prog=[0, 2, 3, 1], arp="pluck", steps=4, arp_g=0.28, bass_g=0.38, perc="k.hks.hs", pad_g=0.14, lead_g=0.12, swing=0.08),
+    # 12 jambatan gantung: suspens
+    dict(bpm=126, root=57, scale="minor", prog=[0, 5, 3, 6], arp="bell", steps=2, arp_g=0.26, bass_g=0.30, perc="k...w.h.", pad_g=0.32, lead_g=0.0),
+    # 13 gua tersembunyi: ajaib, tenang
+    dict(bpm=86, root=65, scale="lydian", prog=[0, 1, 4, 5], arp="bell", steps=2, arp_g=0.32, bass_g=0.20, perc="....h...", pad_g=0.42, lead_g=0.0),
+    # 14 robot penjaga: ominous
+    dict(bpm=118, root=55, scale="minor", prog=[0, 1, 5, 6], arp="lead", steps=4, arp_g=0.26, bass_g=0.42, perc="kss.h.s.", pad_g=0.26, lead_g=0.06),
+    # 15 pertarungan teknologi: funky, komedi
+    dict(bpm=136, root=60, scale="minor", prog=[0, 3, 4, 0], arp="pluck", steps=4, arp_g=0.30, bass_g=0.36, perc="k.hhks.hh", pad_g=0.16, lead_g=0.14, swing=0.12),
+    # 16 menyelamatkan kristal: wira
+    dict(bpm=130, root=60, scale="major", prog=[0, 4, 5, 3], arp="lead", steps=4, arp_g=0.26, bass_g=0.36, perc="ksshkssh", pad_g=0.24, lead_g=0.16),
+    # 17 perlumbaan melawan masa: urgensi
+    dict(bpm=152, root=57, scale="minor", prog=[0, 5, 6, 4], arp="lead", steps=4, arp_g=0.28, bass_g=0.44, perc="ksskskss", pad_g=0.18, lead_g=0.12, pulse=True, glitch=True),
+    # 18 misi terakhir: klimaks
+    dict(bpm=142, root=59, scale="minor", prog=[0, 5, 6, 4], arp="lead", steps=4, arp_g=0.26, bass_g=0.42, perc="ksshkssh", pad_g=0.28, lead_g=0.14, pulse=True),
+    # 19 kampung kembali normal: lega, hangat
+    dict(bpm=102, root=60, scale="major", prog=[0, 4, 5, 0], arp="bell", steps=2, arp_g=0.30, bass_g=0.22, perc="k.h.w.h.", pad_g=0.28, lead_g=0.08),
+    # 20 pengakhiran & plot twist: hangat lalu misteri
+    dict(bpm=104, root=60, scale="major", prog=[0, 3, 4, 5], arp="bell", steps=2, arp_g=0.28, bass_g=0.22, perc="k...w...", pad_g=0.32, lead_g=0.06),
 ]
 
 
 def build_music():
     music = np.zeros((2, N), dtype=np.float32)
-    scene_len = 20.0
+    scene_len = 30.0
     for si, sp in enumerate(SPECS):
         s0 = si * scene_len
         ns = int(scene_len * SR)
@@ -271,7 +299,7 @@ def build_music():
                 tt = t_bar + st * step_dur
                 if tt >= scene_len - 0.05:
                     break
-                if si == 12 and (st % 8 in (3, 6)) and (b % 2 == 1):
+                if sp.get("glitch") and (st % 8 in (3, 6)) and (b % 2 == 1):
                     continue  # glitch rest
                 m = tones[seq[st % 8] % len(tones)]
                 if sp["arp"] == "lead":
@@ -288,7 +316,7 @@ def build_music():
                     tt = t_bar + q * beat
                     if tt >= scene_len - 0.05:
                         break
-                    if si in (2, 5, 12, 13):
+                    if sp.get("pulse"):
                         put(note(mf(bn[q]), beat * 0.92, "bass", 0.5), tt, sp["bass_g"], 0.0)
                         put(note(mf(bn[q]), beat * 0.4, "bass", 0.35), tt + beat * 0.5, sp["bass_g"] * 0.6, 0.0)
                     else:
@@ -474,23 +502,239 @@ def sfx_zap(dur=0.3, f0=1800.0, f1=220.0, amp=0.4):
     return (amp * y * np.exp(-t * 8)).astype(np.float32)
 
 
+def sfx_bird(dur=0.42, f0=2400.0, seed=51):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = f0 * (1.0 + 0.25 * np.sin(2 * np.pi * 11 * t)) * (1.0 + 0.18 * np.sin(2 * np.pi * 3.1 * t))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    e = np.sin(np.pi * np.clip(t / (dur * 0.6), 0, 1)) ** 1.2 * np.exp(-t * 4.0)
+    return (0.26 * y * e).astype(np.float32)
+
+
+def sfx_bikebell(amp=0.3):
+    n = int(0.9 * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    y = np.zeros(n, dtype=np.float32)
+    for t0 in (0.0, 0.22):
+        tt = np.clip(t - t0, 0, None)
+        m = t >= t0
+        y[m] += (np.sin(2 * np.pi * 1760 * tt[m]) + 0.5 * np.sin(2 * np.pi * 2637 * tt[m])
+                 + 0.25 * np.sin(2 * np.pi * 3520 * tt[m])) * np.exp(-tt[m] * 11) * 0.5
+    return (amp * y).astype(np.float32)
+
+
+def sfx_crash(dur=1.2, amp=0.6, seed=61):
+    rng = np.random.default_rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    x = rng.standard_normal(n).astype(np.float32)
+    x = np.diff(x, prepend=0)
+    low = np.sin(2 * np.pi * np.cumsum(55 + 160 * np.exp(-t * 14)) / SR)
+    y = x * 0.5 * np.exp(-t * 5) + low * np.exp(-t * 4) * 0.8
+    y *= np.minimum(1, t / 0.01)
+    return (amp * y).astype(np.float32)
+
+
+def sfx_monkey(dur=0.55, amp=0.3, seed=71):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = 900 + 500 * np.sin(2 * np.pi * 3.2 * t) + 140 * np.sin(2 * np.pi * 19 * t)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    e = np.sin(np.pi * t / dur) ** 0.8
+    return (amp * y * e).astype(np.float32)
+
+
+def sfx_motor(dur=1.4, amp=0.24):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = 150 + 45 * np.sin(2 * np.pi * 3.5 * t)
+    y = (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.55
+         + 0.25 * np.sin(2 * np.pi * np.cumsum(f * 2.01) / SR)
+         + 0.12 * np.sin(2 * np.pi * np.cumsum(f * 3.0) / SR))
+    e = np.minimum(1, t / 0.15) * np.minimum(1, (dur - t) / 0.3) * (0.8 + 0.2 * np.sin(2 * np.pi * 6 * t))
+    return (amp * y * e).astype(np.float32)
+
+
+def sfx_scan(dur=0.9, amp=0.22, f0=900.0, f1=2200.0):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = f0 * (f1 / f0) ** (0.5 - 0.5 * np.cos(2 * np.pi * t / dur))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.6 + 0.3 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR)
+    e = np.sin(np.pi * t / dur) ** 0.6
+    return (amp * y * e).astype(np.float32)
+
+
+def sfx_holo(dur=1.0, amp=0.2):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    y = (np.sin(2 * np.pi * (1.0 + 0.12 * np.sin(2 * np.pi * 7 * t)) * 1100 * t) * 0.5
+         + np.sin(2 * np.pi * (1.0 + 0.1 * np.sin(2 * np.pi * 5 * t)) * 1650 * t) * 0.3
+         + np.sin(2 * np.pi * 2200 * t) * 0.2)
+    e = np.minimum(1, t / 0.08) * np.minimum(1, (dur - t) / 0.25)
+    return (amp * y * e).astype(np.float32)
+
+
+def sfx_beep(freq=1250.0, dur=0.14, amp=0.22):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    y = np.sign(np.sin(2 * np.pi * freq * t)) * 0.25 + np.sin(2 * np.pi * freq * t) * 0.75
+    e = np.minimum(1, t / 0.005) * np.minimum(1, (dur - t) / 0.02)
+    return (amp * y * e).astype(np.float32)
+
+
+def sfx_alarm(dur=1.2, amp=0.22):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = np.where((t * 4) % 1 < 0.5, 880.0, 660.0)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    e = np.minimum(1, t / 0.02) * np.minimum(1, (dur - t) / 0.04) * (0.85 + 0.15 * np.sin(2 * np.pi * 8 * t))
+    return (amp * y * e).astype(np.float32)
+
+
+def sfx_creak(dur=0.7, amp=0.25):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = 140 + 60 * np.sin(2 * np.pi * 1.8 * t) + 30 * np.sin(2 * np.pi * 7 * t)
+    y = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.35 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5
+    e = np.sin(np.pi * t / dur) ** 0.8
+    return (amp * y * e).astype(np.float32)
+
+
+def sfx_electric(dur=0.55, amp=0.26, seed=81):
+    rng = np.random.default_rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    x = rng.standard_normal(n).astype(np.float32)
+    x = np.diff(x, prepend=0)
+    buzz = np.sign(np.sin(2 * np.pi * 110 * t)) * 0.4 + np.sin(2 * np.pi * 220 * t) * 0.3
+    gate = (np.sin(2 * np.pi * 17 * t) > 0.1).astype(np.float32)
+    y = (x * 0.7 + buzz) * gate
+    e = np.minimum(1, t / 0.01) * np.exp(-t * 3.0)
+    return (amp * y * e).astype(np.float32)
+
+
+def sfx_dance(dur=2.2, amp=0.30):
+    n = int(dur * SR)
+    y = np.zeros(n, dtype=np.float32)
+    seq = [72, 76, 79, 84, 79, 76, 72, 79, 76, 72, 76, 79, 84, 88]
+    step = dur / len(seq)
+    for k, m in enumerate(seq):
+        nn = note(mf(m), step * 1.6, "pluck", 0.5)
+        i = int(k * step * SR)
+        j = min(n, i + len(nn))
+        if j > i:
+            y[i:j] += nn[:j - i]
+    return (amp * y).astype(np.float32)
+
+
+def sfx_boom(dur=1.6, amp=0.55):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    f = 40 + 90 * np.exp(-t * 10)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.6)
+    rng = np.random.default_rng(91)
+    y += np.diff(rng.standard_normal(n).astype(np.float32), prepend=0) * 0.12 * np.exp(-t * 9)
+    return (amp * y).astype(np.float32)
+
+
+def sfx_amb_river(dur=4.4, amp=0.15, seed=101):
+    rng = np.random.default_rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    x = rng.standard_normal(n).astype(np.float32)
+    k = 180
+    c = np.cumsum(np.insert(x, 0, 0.0))
+    x = (c[k:] - c[:-k]) / k
+    x = np.pad(x, (k, 0))[:n]
+    y = x * (0.8 + 0.2 * np.sin(2 * np.pi * 0.4 * t))
+    e = np.minimum(1, t / 0.5) * np.minimum(1, (dur - t) / 0.7)
+    return (amp * y * e * 4.0).astype(np.float32)
+
+
+def sfx_amb_hum(dur=4.2, amp=0.10):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    y = (np.sin(2 * np.pi * 60 * t) * 0.5 + np.sin(2 * np.pi * 120 * t) * 0.3
+         + np.sin(2 * np.pi * 180.5 * t) * 0.15)
+    y *= 0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * t)
+    e = np.minimum(1, t / 0.4) * np.minimum(1, (dur - t) / 0.6)
+    return (amp * y * e).astype(np.float32)
+
+
+def sfx_amb_cave(dur=4.4, amp=0.16, seed=111):
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    rng = np.random.default_rng(seed)
+    y = np.sin(2 * np.pi * 52 * t) * 0.4 + np.sin(2 * np.pi * 78.5 * t) * 0.2
+    y *= 0.7 + 0.3 * np.sin(2 * np.pi * 0.25 * t)
+    e = np.minimum(1, t / 0.5) * np.minimum(1, (dur - t) / 0.7)
+    out = (amp * y * e).astype(np.float32)
+    for k in (0.8, 2.3, 3.5):
+        d = note(1200 + 200 * rng.random(), 0.5, "bell", 0.25 * amp * 8)
+        i = int((k + 0.2 * rng.random()) * SR)
+        j = min(n, i + len(d))
+        if j > i:
+            out[i:j] += d[:j - i]
+    return out
+
+
+def sfx_wind(dur=3.4, amp=0.10, seed=121):
+    rng = np.random.default_rng(seed)
+    n = int(dur * SR)
+    t = np.arange(n, dtype=np.float32) / SR
+    x = rng.standard_normal(n).astype(np.float32)
+    k = 420
+    c = np.cumsum(np.insert(x, 0, 0.0))
+    x = (c[k:] - c[:-k]) / k
+    x = np.pad(x, (k, 0))[:n]
+    y = x * (0.6 + 0.4 * np.sin(2 * np.pi * 0.3 * t))
+    e = np.minimum(1, t / 0.7) * np.minimum(1, (dur - t) / 0.9)
+    return (amp * y * e * 6.0).astype(np.float32)
+
+
 SFX_FUNCS = {
     "whoosh": sfx_whoosh, "portal": sfx_portal, "land": sfx_land, "boing": sfx_boing,
     "pop": sfx_pop, "sparkle": sfx_sparkle, "bubble": sfx_bubble, "chime": sfx_chime,
     "tick": sfx_tick, "tvstatic": sfx_tvstatic, "clink": sfx_clink, "step": sfx_step,
     "rocket": sfx_rocket, "riser": sfx_riser, "zap": sfx_zap,
+    "bird": sfx_bird, "bikebell": sfx_bikebell, "crash": sfx_crash, "monkey": sfx_monkey,
+    "motor": sfx_motor, "scan": sfx_scan, "holo": sfx_holo, "beep": sfx_beep,
+    "alarm": sfx_alarm, "creak": sfx_creak, "electric": sfx_electric, "dance": sfx_dance,
+    "boom": sfx_boom, "amb_river": sfx_amb_river, "amb_hum": sfx_amb_hum,
+    "amb_cave": sfx_amb_cave, "wind": sfx_wind,
 }
 
 
 def build_sfx():
     sfx = np.zeros((2, N), dtype=np.float32)
     events = []
-    # transisi portal di setiap sempadan babak
-    for si in range(1, 15):
-        t = si * 20.0
-        events.append((t - 0.75, "whoosh", 0.50, 0.0))
-        events.append((t - 0.55, "portal", 0.46, 0.0))
-        events.append((t + 0.20, "sparkle", 0.30, 0.15 if si % 2 else -0.15))
+    # peralihan lembut antara 20 babak (setiap 30 s)
+    for si in range(1, 20):
+        t = si * 30.0
+        events.append((t - 0.42, "whoosh", 0.30, 0.0))
+        events.append((t + 0.05, "sparkle", 0.12, 0.1 if si % 2 else -0.1))
+    rng = np.random.default_rng(777)
+    # burung dan angin kampung
+    for si in [0, 1, 3, 4, 8, 18, 19]:
+        t = si * 30.0 + 1.2
+        while t < si * 30.0 + 28.5:
+            events.append((t, "bird", 0.12 + 0.06 * rng.random(), -0.55 + 1.1 * rng.random()))
+            t += 2.6 + 2.4 * rng.random()
+    for si in [0, 8, 9, 11, 17, 18, 19]:
+        for k in range(8):
+            events.append((si * 30.0 + 0.6 + k * 3.6, "wind", 0.11, 0.0))
+    # sungai (babak 9 & 12)
+    for si in (8, 11):
+        for k in range(7):
+            events.append((si * 30.0 + 0.5 + k * 4.3, "amb_river", 0.17, 0.0))
+    # gua (babak 13-16)
+    for si in (12, 13, 14, 15):
+        for k in range(7):
+            events.append((si * 30.0 + 0.4 + k * 4.3, "amb_cave", 0.15, 0.0))
+    # dengung makmal (babak 6-8, 18-19)
+    for si in (5, 6, 7, 17, 18):
+        for k in range(7):
+            events.append((si * 30.0 + 0.3 + k * 4.25, "amb_hum", 0.11, 0.0))
     # fail tambahan jika ada
     extra = os.path.join(ROOT, "tools", "sfx.tsv")
     if os.path.exists(extra):
@@ -585,7 +829,7 @@ def main():
     wavp = os.path.join(TMP, "score.wav")
     wav_write(wavp, mix)
     mp3p = os.path.join(AUDIO, "score.mp3")
-    run(["ffmpeg", "-y", "-v", "error", "-i", wavp, "-c:a", "libmp3lame", "-b:a", "192k", "-ar", "44100", "-t", "300", mp3p])
+    run(["ffmpeg", "-y", "-v", "error", "-i", wavp, "-c:a", "libmp3lame", "-b:a", "192k", "-ar", "44100", "-t", "600", mp3p])
     print("Ditulis:", mp3p, os.path.getsize(mp3p), "bait")
 
     # SRT

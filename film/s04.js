@@ -1,180 +1,175 @@
-/* Scene 04 — Lautan Terapung (60–80s) */
+/* Babak 04 — Hologram Peta (01:30–02:00) */
 (function () {
   var B = window.__bm;
   window.__scenes = window.__scenes || [];
 
-  function fish(left, top, sc, c1, c2, id) {
-    return '<div class="fish f' + id + '" style="left:' + left + 'px;top:' + top + 'px;width:170px;height:96px;transform:scale(' + sc + ')">' +
-      '<div class="ft" style="background:linear-gradient(135deg,' + c1 + ' 0%,' + c2 + ' 100%)"></div>' +
-      '<div class="fb" style="background:radial-gradient(circle at 36% 28%,#ffffff 0%,' + c1 + ' 32%,' + c2 + ' 100%)"></div>' +
-      '<div class="fw" style="background:linear-gradient(180deg,' + c1 + ' 0%,' + c2 + ' 100%)"></div>' +
-      '<div class="fs"></div>' +
-      '<div class="fe"></div>' +
-    '</div>';
+  var pts = [[66, 196], [128, 178], [190, 160], [250, 142], [304, 126], [262, 96], [214, 112]];
+  var mapDots = '';
+  for (var i = 0; i < pts.length; i++) {
+    mapDots += '<div class="abs mdot' + i + '" style="left:' + pts[i][0] + 'px;top:' + pts[i][1] + 'px;width:10px;height:10px;border-radius:50%;background:#7dffd8;box-shadow:0 0 10px #7dffd8;"></div>';
   }
 
-  function islands(list) {
-    var out = '';
-    for (var i = 0; i < list.length; i++) {
-      var o = list[i], w = o.w, h = Math.round(w * 0.56);
-      out += '<div class="isl" style="position:absolute;left:' + o.x + 'px;top:' + o.y + 'px;width:' + w + 'px;height:' + (h + 150) + 'px">' +
-        '<div style="position:absolute;left:-46px;top:54px;width:96px;height:' + Math.round(w * 0.5) + 'px;border-radius:40%;background:linear-gradient(180deg,' + o.r1 + ',' + o.r2 + ');transform:rotate(28deg)"></div>' +
-        '<div style="position:absolute;left:' + (w - 70) + 'px;top:60px;width:90px;height:' + Math.round(w * 0.42) + 'px;border-radius:40%;background:linear-gradient(180deg,' + o.r1 + ',' + o.r2 + ');transform:rotate(-26deg)"></div>' +
-        '<div style="position:absolute;left:' + Math.round(w * 0.06) + 'px;top:' + Math.round(h * 0.24) + 'px;width:' + Math.round(w * 0.88) + 'px;height:' + Math.round(h * 0.78) + 'px;border-radius:12% 12% 50% 50% / 8% 8% 96% 96%;' +
-          'background:linear-gradient(180deg,' + o.r1 + ' 0%,' + o.r2 + ' 70%,#3a2258 100%);box-shadow:inset -16px -18px 0 rgba(20,8,50,.25),0 22px 0 rgba(20,10,60,.18)"></div>' +
-        '<div style="position:absolute;left:0;top:20px;width:' + w + 'px;height:' + Math.round(h * 0.44) + 'px;border-radius:50% 50% 44% 44%;' +
-          'background:radial-gradient(circle at 36% 24%,#eaffd0 0%,' + o.g1 + ' 34%,' + o.g2 + ' 100%);box-shadow:inset -12px -12px 0 rgba(10,70,50,.2),0 8px 0 rgba(20,10,60,.2)"></div>' +
-        '<div style="position:absolute;left:' + Math.round(w * 0.44) + 'px;top:' + Math.round(h * 0.5) + 'px;width:18px;height:' + Math.round(h * 0.85) + 'px;border-radius:10px;background:linear-gradient(90deg,rgba(180,240,255,.85),rgba(120,200,255,0))"></div>' +
-        '<div style="position:absolute;left:' + Math.round(w * 0.18) + 'px;top:' + Math.round(h * 0.54) + 'px;width:14px;height:44px;border-radius:7px;background:linear-gradient(180deg,#c79a62,#7a4a22)"></div>' +
-        '<div style="position:absolute;left:' + Math.round(w * 0.18 - 34) + 'px;top:' + Math.round(h * 0.54 - 70) + 'px;width:82px;height:82px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#d8ffb0 0%,' + o.g1 + ' 45%,' + o.g2 + ' 100%);box-shadow:0 8px 0 rgba(10,60,40,.25)"></div>' +
-        '<div style="position:absolute;left:' + Math.round(w * 0.68) + 'px;top:' + Math.round(h * 0.58) + 'px;width:12px;height:38px;border-radius:6px;background:linear-gradient(180deg,#c79a62,#7a4a22)"></div>' +
-        '<div style="position:absolute;left:' + Math.round(w * 0.68 - 26) + 'px;top:' + Math.round(h * 0.58 - 54) + 'px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff0b0 0%,#ffb347 48%,#e8751a 100%);box-shadow:0 6px 0 rgba(110,50,0,.25)"></div>' +
-      '</div>';
-    }
-    return out;
+  var holoInner =
+    '<div class="abs hlabel" style="left:20px;top:16px;width:168px;height:34px;border-radius:10px;font-size:19px;color:#9fe8ff;background:rgba(30,90,160,.55);border:2px solid rgba(120,230,255,.5);">PETA ISYARAT</div>' +
+    '<div class="abs" style="left:26px;top:60px;width:368px;height:206px;border-radius:14px;background:linear-gradient(180deg,rgba(30,80,130,.55),rgba(10,40,90,.6));box-shadow:inset 0 0 0 2px rgba(120,230,255,.35);">' +
+      '<div class="abs" style="left:10px;top:122px;width:330px;height:8px;border-radius:4px;background:rgba(120,230,255,.32);transform:rotate(-10deg);"></div>' +
+      '<div class="abs" style="left:40px;top:156px;width:270px;height:8px;border-radius:4px;background:rgba(120,230,255,.22);transform:rotate(-10deg);"></div>' +
+      mapDots +
+      '<div class="abs hdot" style="left:326px;top:94px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#ffffff,#ffcf4a 55%,#ff8a3a);box-shadow:0 0 0 10px rgba(255,207,74,.25),0 0 24px #ffcf4a;"></div>' +
+      '<div class="abs hring" style="left:309px;top:77px;width:60px;height:60px;border-radius:50%;border:3px solid rgba(255,207,74,.85);"></div>' +
+      '<div class="abs" style="left:196px;top:10px;width:128px;height:30px;border-radius:8px;font-size:17px;font-weight:800;color:#ffe9a8;background:rgba(10,30,60,.8);display:flex;align-items:center;justify-content:center;">BENGKEL TOK</div>' +
+    '</div>' +
+    '<div class="abs" style="left:28px;top:272px;width:360px;height:8px;border-radius:4px;background:linear-gradient(90deg,#35d6ff,rgba(53,214,255,.15));"></div>' +
+    '<div class="abs" style="left:28px;top:282px;font-size:15px;font-weight:600;color:#8fe8ff;letter-spacing:1px;">ISYARAT LOKASI: 98%</div>';
+
+  function rider(cls, x, top) {
+    return '<div class="rider ' + cls + '" style="left:' + x + 'px;top:' + top + 'px;">' +
+      B.bike('left:0;top:160px;') + B.kid(cls, 'left:38px;top:58px;transform:scale(.72);') + '</div>';
   }
 
-  var isl = islands([
-    { x: 90, y: 420, w: 430, g1: '#7de08f', g2: '#2f9a6a', r1: '#b58ae8', r2: '#6a44b8' },
-    { x: 700, y: 250, w: 240, g1: '#8cf0c8', g2: '#2fa6a0', r1: '#8fb8f0', r2: '#4a62b8' },
-    { x: 1470, y: 370, w: 370, g1: '#ffd67a', g2: '#e88a3a', r1: '#d6a2f0', r2: '#7a52c8' },
-    { x: 1660, y: 690, w: 210, g1: '#8fe0ff', g2: '#3a8bd8', r1: '#a8c8f8', r2: '#5068c0' },
-    { x: -60, y: 720, w: 300, g1: '#ff9fc8', g2: '#d85a9a', r1: '#c08ae8', r2: '#6a3aa8' }
-  ]);
-
-  /* paus bercahaya */
-  var spots = '', rw = B.rng(414);
-  for (var i = 0; i < 12; i++) {
-    var sw = (10 + rw() * 16).toFixed(0);
-    spots += '<div class="abs" style="left:' + (150 + rw() * 400).toFixed(0) + 'px;top:' + (120 + rw() * 170).toFixed(0) + 'px;width:' + sw + 'px;height:' + sw + 'px;border-radius:50%;' +
-      'background:radial-gradient(circle,#ffffff 0%,#b8f4ff 45%,rgba(140,220,255,0) 72%);opacity:' + (0.5 + rw() * 0.5).toFixed(2) + '"></div>';
+  var wTrees = '';
+  var tx = [40, 360, 700, 1050, 1420, 1800, 2160, 2520];
+  for (var t = 0; t < tx.length; t++) {
+    wTrees += B.tree(tx[t], 500 + (t % 3) * 30, 0.85 + (t % 2) * 0.16, t % 2 === 1);
   }
-  var whale =
-    '<div class="whale" style="position:absolute;left:900px;top:90px;width:720px;height:380px">' +
-      '<div class="abs" style="left:-130px;top:-100px;width:980px;height:600px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(120,200,255,.42) 0%,rgba(100,170,255,.16) 46%,rgba(100,170,255,0) 72%)"></div>' +
-      '<div class="abs" style="left:16px;top:120px;width:180px;height:120px;border-radius:70% 10% 70% 10%;transform:rotate(-24deg);background:linear-gradient(120deg,#9adcff 0%,#3f8fee 55%,#1f4fc0 100%);box-shadow:inset 8px 8px 0 rgba(255,255,255,.22)"></div>' +
-      '<div class="abs" style="left:30px;top:178px;width:150px;height:96px;border-radius:10% 70% 10% 70%;transform:rotate(12deg);background:linear-gradient(120deg,#6cc0ff 0%,#2f6fdc 60%,#173e9e 100%)"></div>' +
-      '<div class="abs" style="left:312px;top:280px;width:160px;height:96px;border-radius:24% 70% 80% 40%;transform:rotate(24deg);background:linear-gradient(180deg,#7ccaff 0%,#2f78e0 70%,#1a48a8 100%);box-shadow:inset 6px 6px 0 rgba(255,255,255,.2)"></div>' +
-      '<div class="abs" style="left:96px;top:74px;width:540px;height:256px;border-radius:50% 46% 46% 50% / 60% 60% 46% 46%;' +
-        'background:radial-gradient(circle at 34% 24%,#e6f9ff 0%,#8fd6ff 20%,#4796f0 48%,#2158c4 76%,#102f7a 100%);' +
-        'box-shadow:inset -26px -34px 0 rgba(8,26,90,.28),0 30px 0 rgba(10,30,90,.22),0 0 90px rgba(110,200,255,.5)"></div>' +
-      '<div class="abs" style="left:168px;top:206px;width:430px;height:118px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(190,230,255,.28));opacity:.55"></div>' +
-      spots +
-      '<div class="abs" style="left:190px;top:158px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffffff,#e2f3ff 70%,#b8d4f0 100%);box-shadow:0 5px 0 rgba(8,26,80,.3)">' +
-        '<div class="abs" style="left:14px;top:12px;width:20px;height:22px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#3b4a66,#0c1424 70%)">' +
-          '<div class="abs" style="left:4px;top:4px;width:7px;height:7px;border-radius:50%;background:#fff"></div></div></div>' +
-      '<div class="abs" style="left:176px;top:214px;width:96px;height:48px;border:8px solid transparent;border-bottom-color:#0e2c6e;border-radius:50%"></div>' +
-      '<div class="abs" style="left:252px;top:222px;width:26px;height:18px;border-radius:50%;background:rgba(255,130,160,.55)"></div>' +
-      B.sparkles(12, 60, 20, 620, 330, 88, 24) +
-    '</div>';
 
   var html =
   '<div class="cam">' +
-    '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,#1b2a6e 0%,#4148a8 22%,#8a6fd0 46%,#f09ac2 70%,#ffd6b0 100%)"></div>' +
-    B.stars(80, 1920, 620, 404, 4) +
-    /* planet cincin */
-    '<div class="abs" style="left:160px;top:70px;width:300px;height:300px">' +
-      '<div class="abs" style="left:-70px;top:96px;width:440px;height:110px;border-radius:50%;border:22px solid rgba(255,220,160,.65);transform:rotate(-18deg)"></div>' +
-      '<div class="abs" style="left:36px;top:36px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff3c8 0%,#ffc98a 30%,#e88a9a 62%,#8a58c8 100%);box-shadow:0 0 70px rgba(255,170,200,.4)"></div>' +
-      '<div class="abs" style="left:36px;top:120px;width:230px;height:26px;border-radius:50%;background:rgba(255,255,255,.22)"></div>' +
-      '<div class="abs" style="left:36px;top:168px;width:230px;height:22px;border-radius:50%;background:rgba(120,60,160,.25)"></div>' +
+    '<div class="shot sA">' +
+      B.sky('morning') +
+      '<div class="abs" style="left:0;top:720px;width:1920px;height:360px;background:linear-gradient(180deg,#8fd05a 0%,#5aa83e 45%,#3f8a32 100%);box-shadow:inset 0 14px 0 rgba(255,255,240,.22);"></div>' +
+      '<div class="abs" style="left:700px;top:860px;width:700px;height:120px;border-radius:50%;background:radial-gradient(ellipse,rgba(120,220,255,.35),rgba(120,220,255,0) 70%);"></div>' +
+      B.tree(1540, 420, 1.1, true) + B.tree(60, 430, 1.05, false) + B.coconut(1700, 330, 0.8, true) +
+      '<div class="bush" style="left:300px;top:760px;transform:scale(0.9);"></div>' +
+      '<div class="bush" style="left:1420px;top:770px;transform:scale(1.0);"></div>' +
+      /* KIKO & projektor */
+      '<div class="abs hbeam" style="left:950px;top:392px;width:180px;height:250px;transform:rotate(-14deg);background:linear-gradient(180deg,rgba(110,230,255,.4),rgba(110,230,255,0));border-radius:50%;"></div>' +
+      '<div class="kikoWrap" style="position:absolute;left:874px;top:566px;width:156px;height:150px;transform:scale(0.9);">' + B.kiko('left:0;top:0;') + '</div>' +
+      '<div class="kikoShadow" style="position:absolute;left:900px;top:700px;width:120px;height:24px;border-radius:50%;background:radial-gradient(ellipse,rgba(10,30,40,.4),rgba(10,30,40,0) 70%);"></div>' +
+      B.holoPanel('hMain', 'left:720px;top:118px;transform:scale(1.15);transform-origin:50% 100%;', holoInner) +
+      /* kanak-kanak */
+      '<div class="pSara" style="position:absolute;left:0;top:0;width:1920px;height:1080px;">' + B.kid('sara', 'left:120px;top:660px;transform:scale(.95);') + '</div>' +
+      '<div class="pAmir" style="position:absolute;left:0;top:0;width:1920px;height:1080px;">' + B.kid('amir', 'left:380px;top:684px;transform:scale(.95);') + '</div>' +
+      '<div class="pDan" style="position:absolute;left:0;top:0;width:1920px;height:1080px;">' + B.kid('danial', 'left:1440px;top:664px;transform:scale(.95);') + '</div>' +
     '</div>' +
-    /* awan lautan */
-    '<div class="cloud" style="left:-80px;top:820px;width:520px;height:110px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,200,225,.6))"></div>' +
-    '<div class="cloud" style="left:620px;top:900px;width:620px;height:120px;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,205,225,.55))"></div>' +
-    '<div class="cloud" style="left:1380px;top:850px;width:560px;height:110px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,205,225,.6))"></div>' +
-    '<div class="islwrap" style="position:absolute;left:0;top:0;width:1920px;height:1080px">' + isl + '</div>' +
-    whale +
-    fish(240, 300, 0.95, '#ffc26a', '#f06a1e', 1) +
-    fish(600, 500, 0.72, '#8ff0d8', '#1e9a9a', 2) +
-    fish(1480, 250, 0.85, '#ff9fc8', '#c83a8a', 3) +
-    fish(1720, 560, 0.68, '#d6c2ff', '#6a4ae0', 4) +
-    fish(880, 640, 0.62, '#ffe36b', '#e09a1e', 5) +
-    fish(60, 620, 0.78, '#9fe0ff', '#2a7ad6', 6) +
-    /* watak terapung di atas papan biskut */
-    '<div class="gsh" style="left:770px;top:806px;width:250px;height:40px;opacity:.4"></div>' +
-    B.bobo('left:770px;top:470px;transform:scale(1.04)') +
-    '<div class="board" style="left:790px;top:782px;width:214px;height:28px;transform:rotate(-5deg)">' +
-      '<div class="abs" style="left:36px;top:6px;width:18px;height:14px;border-radius:50%;background:#5a3215"></div>' +
-      '<div class="abs" style="left:132px;top:5px;width:16px;height:13px;border-radius:50%;background:#5a3215"></div>' +
+    '<div class="shot sB">' +
+      '<div class="abs" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(180deg,#4fa4ee 0%,#8fd0f8 38%,#d8f0fb 58%,#ffe9c2 80%,#ffd89c 100%);"></div>' +
+      '<div class="abs" style="left:1420px;top:80px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffbe0,#ffe680 52%,#ffb23c 100%);box-shadow:0 0 0 34px rgba(255,228,140,.2),0 0 100px 52px rgba(255,214,110,.3);"></div>' +
+      '<div class="cloud" style="left:180px;top:120px;width:290px;"></div><div class="cloud" style="left:860px;top:96px;width:210px;height:50px;"></div><div class="cloud" style="left:1160px;top:220px;width:240px;height:52px;"></div>' +
+      '<div class="abs" style="left:-160px;top:430px;width:1400px;height:400px;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:linear-gradient(180deg,#93d5ae 0%,#5fae8a 60%,#448e76 100%);"></div>' +
+      '<div class="abs" style="left:760px;top:390px;width:1500px;height:460px;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:linear-gradient(180deg,#7cc6a4 0%,#4f9e84 58%,#357a68 100%);"></div>' +
+      '<div class="world wB" style="width:3000px;height:1080px;">' +
+        '<div class="paddy" style="left:-100px;top:660px;width:3200px;height:210px;border-radius:0;"></div>' +
+        B.coconut(520, 320, 0.85, false) + B.coconut(1720, 300, 0.9, true) + B.coconut(2380, 320, 0.84, false) +
+        wTrees +
+        '<div class="abs" style="left:-100px;top:826px;width:3200px;height:150px;background:linear-gradient(180deg,#dcc298 0%,#c0a276 60%,#a08258 100%);box-shadow:inset 0 12px 0 rgba(255,250,235,.3);"></div>' +
+        '<div class="abs" style="left:-100px;top:862px;width:3200px;height:12px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.6) 0 90px,rgba(255,255,255,0) 90px 180px);"></div>' +
+        '<div class="abs" style="left:-100px;top:972px;width:3200px;height:140px;background:linear-gradient(180deg,#6fbb4a 0%,#3f8a30 100%);"></div>' +
+        '<div class="signpost" style="position:absolute;left:1460px;top:560px;width:330px;height:96px;">' +
+          '<div class="abs" style="left:150px;top:80px;width:20px;height:140px;border-radius:8px;background:linear-gradient(90deg,#a87848,#6a4624);"></div>' +
+          '<div class="abs hlabel" style="left:0;top:0;width:330px;height:88px;border-radius:14px;background:linear-gradient(180deg,#2f6f8f,#1f4a66);border:6px solid #f3d27a;font-size:30px;color:#ffe9a8;box-shadow:0 8px 0 rgba(20,10,0,.3);">BENGKEL →</div>' +
+        '</div>' +
+        rider('sara', 560, 590) + rider('amir', 900, 586) + rider('danial', 1240, 582) +
+      '</div>' +
     '</div>' +
-    '<div class="gsh" style="left:1080px;top:760px;width:190px;height:34px;opacity:.35"></div>' +
-    B.piko('left:1078px;top:520px;transform:scale(1.02)') +
-    '<div class="board" style="left:1096px;top:730px;width:178px;height:24px;transform:rotate(4deg)">' +
-      '<div class="abs" style="left:30px;top:5px;width:15px;height:12px;border-radius:50%;background:#5a3215"></div>' +
-      '<div class="abs" style="left:112px;top:4px;width:14px;height:11px;border-radius:50%;background:#5a3215"></div>' +
-    '</div>' +
-    B.sparkles(16, 80, 120, 1760, 760, 405, 22) +
   '</div>';
 
-  function anim(tl, q, t0) {
+  function anim(tl, q, t0, L) {
     var T = t0;
-    /* kamera orbit (rotationY) + tarik jauh untuk pertunjukan dunia */
-    tl.fromTo(q('.cam'), { transformPerspective: 1500, rotationY: 8, scale: 1.13, x: -24, y: 8 },
-      { rotationY: 0, scale: 1.0, x: 0, y: 0, duration: 7.4, ease: 'sine.inOut' }, T);
-    tl.to(q('.cam'), { rotationY: -6, scale: 1.08, x: 20, y: -10, duration: 8.4, ease: 'sine.inOut' }, T + 7.4);
-    tl.to(q('.cam'), { rotationY: 0, scale: 1.02, x: 0, y: 0, duration: 4.2, ease: 'sine.inOut' }, T + 15.8);
+    tl.set(q('.sB'), { autoAlpha: 0 }, T);
+    tl.to(q('.cam'), { scale: 1.03, duration: 9.2, ease: 'sine.out' }, T);
+    tl.to(q('.sA .sky .c1'), { x: 60, duration: 9.2, ease: 'none' }, T);
+    tl.to(q('.sA .sky .c3'), { x: -50, duration: 9.2, ease: 'none' }, T);
 
-    /* paus terbang perlahan */
-    tl.fromTo(q('.whale'), { x: 300 }, { x: -260, duration: 20, ease: 'none' }, T);
-    tl.to(q('.whale'), { y: -34, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: 7, immediateRender: false }, T + 0.2);
-    tl.to(q('.whale'), { rotation: -2, duration: 3.0, ease: 'sine.inOut', yoyo: true, repeat: 5, immediateRender: false }, T + 0.2);
+    /* hologram menyala 90.5–92 */
+    tl.set(q('.hMain'), { autoAlpha: 0, scale: 1.15 }, T);
+    tl.to(q('.hMain'), { autoAlpha: 1, duration: 0.25 }, T + 0.5);
+    tl.fromTo(q('.hMain'), { scaleY: 0.12, scaleX: 0.7 }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: 'back.out(1.6)' }, T + 0.5);
+    tl.to(q('.hMain'), { opacity: 0.82, duration: 0.1, yoyo: true, repeat: 5, ease: 'none' }, T + 1.2);
+    tl.fromTo(q('.hMain .hdot'), { scale: 0.4 }, { scale: 1.25, duration: 0.5, ease: 'back.out(3)' }, T + 1.1);
+    tl.fromTo(q('.hMain .hring'), { scale: 0.3, opacity: 0.9 }, { scale: 2.3, opacity: 0, duration: 1.5, ease: 'power1.out', repeat: 5 }, T + 1.2);
+    tl.fromTo(q('.hMain .mdot'), { opacity: 0.2 }, { opacity: 1, duration: 0.25, stagger: 0.09, ease: 'sine.out' }, T + 1.0);
+    B.kikoMood(tl, q, 'scan', T + 0.4);
+    tl.to(q('.hbeam'), { opacity: 0.7, duration: 0.12, yoyo: true, repeat: 9, ease: 'none' }, T + 0.6);
+    tl.to(q('.kikoWrap'), { y: -10, duration: 1.0, ease: 'sine.inOut', yoyo: true, repeat: 8, immediateRender: false }, T);
 
-    /* pulau terapung lembut */
-    tl.to(q('.isl'), { y: -20, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: 6, immediateRender: false }, T + 0.4);
-    tl.to(q('.islwrap'), { x: -60, duration: 20, ease: 'none' }, T);
+    B.look(tl, q, '.pSara .sara', 6, -5, T + 0.4);
+    B.look(tl, q, '.pAmir .amir', 6, -5, T + 0.4);
+    B.look(tl, q, '.pDan .danial', -6, -5, T + 0.4);
+    tl.to(q('.pAmir .amir .k-head'), { rotation: 8, duration: 0.5 }, T + 0.6);
+    tl.to(q('.pDan .danial .k-head'), { rotation: -8, duration: 0.5 }, T + 0.6);
+    tl.to(q('.pSara .sara .k-head'), { rotation: 7, duration: 0.5 }, T + 0.6);
+    B.brows(tl, q, '.pDan .danial', true, T + 1.6, 10);
+    tl.to(q('.pDan .danial .k-mouth'), { scaleY: 1.5, scaleX: 0.85, duration: 0.22, ease: 'back.out(2)' }, T + 1.8);
+    tl.to(q('.pDan .danial .k-mouth'), { scaleY: 1, scaleX: 1, duration: 0.25 }, T + 3.6);
 
-    /* ikan-ikan berenang */
-    var fs = ['.f1', '.f2', '.f3', '.f4', '.f5', '.f6'];
-    for (var i = 0; i < fs.length; i++) {
-      tl.to(q(fs[i]), { x: (i % 2 ? -1 : 1) * (150 + i * 30), duration: 3.2 + i * 0.4, ease: 'sine.inOut', yoyo: true, repeat: 4, immediateRender: false }, T + 0.3 + i * 0.2);
-      tl.to(q(fs[i]), { y: (i % 2 ? 1 : -1) * (46 + i * 6), duration: 1.7 + i * 0.2, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, T + 0.1 + i * 0.15);
-      tl.to(q(fs[i]), { rotation: (i % 2 ? -1 : 1) * 8, duration: 2.3, ease: 'sine.inOut', yoyo: true, repeat: 7, immediateRender: false }, T + 0.2 + i * 0.1);
-    }
+    /* k04a Sara 96.0 */
+    tl.to(q('.pSara .sara .k-head'), { rotation: 6, duration: 0.35, ease: 'back.out(2)' }, T + 5.8);
+    B.say(tl, q, '.pSara .sara .k-mouth', T + 6.0, 3.5);
+    tl.to(q('.pSara .sara .k-arm.r'), { rotation: -116, duration: 0.4, ease: 'back.out(2)' }, T + 6.0);
+    tl.to(q('.pSara .sara .k-arm.r'), { rotation: -132, duration: 0.28, ease: 'sine.inOut', yoyo: true, repeat: 3 }, T + 6.7);
+    tl.to(q('.pAmir .amir .k-head'), { rotation: 10, duration: 0.4 }, T + 6.3);
+    B.look(tl, q, '.pAmir .amir', 8, -6, T + 6.2);
+    B.look(tl, q, '.pDan .danial', -8, -6, T + 6.2);
+    tl.to(q('.hMain .hring'), { scale: 1.0, opacity: 0.8, duration: 0.4, ease: 'back.out(2)', yoyo: true, repeat: 3 }, T + 6.2);
+    tl.to(q('.pSara .sara .k-arm.r'), { rotation: 0, duration: 0.4, ease: 'sine.inOut' }, T + 9.9);
+    tl.to(q('.pSara .sara .k-head'), { rotation: 0, duration: 0.35 }, T + 10.3);
 
-    /* Bobo & Piko terapung */
-    tl.fromTo(q('.bobo'), { y: -420, rotation: -18 }, { y: 0, rotation: 0, duration: 2.4, ease: 'power2.out' }, T + 0.7);
-    tl.fromTo(q('.piko'), { y: -380, x: 120, rotation: 16 }, { y: 0, x: 0, rotation: 0, duration: 2.6, ease: 'power2.out' }, T + 0.9);
-    tl.to(q('.bobo'), { y: -22, duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, T + 3.2);
-    tl.to(q('.piko'), { y: -18, duration: 1.15, ease: 'sine.inOut', yoyo: true, repeat: 11, immediateRender: false }, T + 3.7);
-    tl.to(q('.p-glow'), { scaleX: 1.14, opacity: 0.7, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: 13, immediateRender: false }, T + 3.0);
-    tl.to(q('.board'), { y: -12, duration: 1.5, ease: 'sine.inOut', yoyo: true, repeat: 10, immediateRender: false }, T + 3.2);
+    /* k04b Amir 100.8 */
+    tl.to(q('.pAmir'), { y: -18, duration: 0.2, ease: 'power2.out' }, T + 10.6);
+    tl.to(q('.pAmir'), { y: 0, duration: 0.3, ease: 'bounce.out' }, T + 10.8);
+    tl.to(q('.pAmir .amir .k-arm.l, .pAmir .amir .k-arm.r'), { rotation: -128, duration: 0.35, ease: 'back.out(2)' }, T + 10.65);
+    tl.to(q('.pAmir .amir .k-head'), { rotation: -6, duration: 0.3, ease: 'back.out(2)' }, T + 10.65);
+    B.say(tl, q, '.pAmir .amir .k-mouth', T + 10.8, 2.25);
+    B.brows(tl, q, '.pAmir .amir', true, T + 10.6, 11);
+    B.look(tl, q, '.pSara .sara', 4, -2, T + 10.9);
+    B.look(tl, q, '.pDan .danial', -4, -2, T + 11.0);
+    tl.to(q('.pAmir .amir .k-arm.l, .pAmir .amir .k-arm.r'), { rotation: 0, duration: 0.4, ease: 'sine.inOut' }, T + 13.1);
+    tl.to(q('.pAmir .amir .k-head'), { rotation: 8, duration: 0.4 }, T + 13.4);
+    B.brows(tl, q, '.pAmir .amir', false, T + 13.5);
 
-    /* dialog 1 (Bobo 5.0 s) */
-    B.pikoMood(tl, q, 'wow', T + 3.4, 0.3);
-    B.brows(tl, q, true, 14, T + 4.6);
-    B.look(tl, q, 'bobo', -8, -4, T + 4.6, 0.4);
-    B.look(tl, q, 'bobo', 4, -2, T + 6.7, 0.5);
-    B.look(tl, q, 'bobo', 9, -1, T + 8.2, 0.45);
-    B.say(tl, q, 'bobo', T + 5.0, 3.37);
-    tl.to(q('.b-arm.r'), { rotation: -92, duration: 0.4, ease: 'back.out(2)' }, T + 5.0);
-    tl.to(q('.b-arm.r'), { rotation: -62, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 2 }, T + 5.7);
-    tl.to(q('.b-arm.r'), { rotation: -10, duration: 0.5, ease: 'power2.out' }, T + 8.6);
-    B.blink(tl, q, 'bobo', T + 9.6);
+    /* k04c Danial 104.0 */
+    tl.to(q('.pDan .danial .k-torso'), { rotation: 8, x: -14, duration: 0.4, ease: 'sine.inOut' }, T + 13.7);
+    tl.to(q('.pDan .danial .k-head'), { rotation: 10, duration: 0.4, ease: 'back.out(2)' }, T + 13.7);
+    B.say(tl, q, '.pDan .danial .k-mouth', T + 14.0, 4.4);
+    B.sad(tl, q, '.pDan .danial', true, T + 14.3);
+    tl.to(q('.pDan .danial .k-arm.l, .pDan .danial .k-arm.r'), { rotation: 30, duration: 0.45, ease: 'back.out(2)' }, T + 14.0);
+    tl.to(q('.pDan .danial .k-arm.l'), { rotation: 58, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 3 }, T + 15.1);
+    tl.to(q('.pDan .danial .k-arm.r'), { rotation: 58, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 3 }, T + 15.1);
+    B.look(tl, q, '.pSara .sara', -3, -3, T + 14.4);
+    B.look(tl, q, '.pAmir .amir', 8, -4, T + 14.6);
+    tl.to(q('.pSara .sara .k-head'), { rotation: -4, duration: 0.4 }, T + 14.8);
+    tl.to(q('.pAmir .amir .k-head'), { rotation: 0, duration: 0.4 }, T + 14.8);
+    tl.to(q('.pDan .danial .k-arm.l, .pDan .danial .k-arm.r'), { rotation: 0, duration: 0.4 }, T + 18.7);
+    B.sad(tl, q, '.pDan .danial', false, T + 19.0);
+    tl.to(q('.pDan .danial .k-head'), { rotation: 0, duration: 0.4 }, T + 19.0);
+    tl.to(q('.pDan .danial .k-torso'), { rotation: 0, x: 0, duration: 0.4 }, T + 19.0);
 
-    /* dialog 2 (Piko 12.8 s) */
-    B.look(tl, q, 'piko', -5, 0, T + 12.4, 0.35);
-    B.pikoMood(tl, q, 'panic', T + 12.5, 0.3);
-    B.say(tl, q, 'piko', T + 12.8, 4.01);
-    tl.to(q('.p-arm.l'), { rotation: -56, duration: 0.32, ease: 'back.out(2)' }, T + 12.8);
-    tl.to(q('.p-arm.r'), { rotation: 56, duration: 0.32, ease: 'back.out(2)' }, T + 12.8);
-    tl.to(q('.p-arm.l'), { rotation: -18, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 7 }, T + 13.2);
-    tl.to(q('.p-arm.r'), { rotation: 18, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 7 }, T + 13.2);
-    tl.to(q('.p-bulb'), { scale: 1.25, duration: 0.24, ease: 'sine.inOut', yoyo: true, repeat: 15 }, T + 12.8);
-    B.look(tl, q, 'bobo', 9, -3, T + 13.0, 0.4);
-    B.brows(tl, q, true, 4, T + 13.2);
-    B.pikoMood(tl, q, 'normal', T + 17.3, 0.4);
-    tl.to(q('.p-arm.l'), { rotation: 0, duration: 0.4, ease: 'power2.out' }, T + 17.3);
-    tl.to(q('.p-arm.r'), { rotation: 0, duration: 0.4, ease: 'power2.out' }, T + 17.3);
-    B.blink(tl, q, 'bobo', T + 18.2);
+    /* holo tutup 109.3 */
+    tl.to(q('.hMain'), { autoAlpha: 0, scaleY: 0.2, duration: 0.35, ease: 'power2.in' }, T + 19.3);
+    tl.to(q('.hbeam'), { opacity: 0, duration: 0.35 }, T + 19.3);
+    B.kikoMood(tl, q, 'normal', T + 19.8);
 
-    /* kilau */
-    tl.to(q('.spk'), { scale: 1.5, opacity: 0.3, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 9, immediateRender: false }, T + 0.6);
-
-    /* bersedia untuk lompatan portal */
-    tl.to(q('.bobo'), { y: -60, duration: 0.5, ease: 'power2.in' }, T + 19.0);
-    tl.to(q('.piko'), { y: -54, duration: 0.5, ease: 'power2.in' }, T + 19.05);
-    B.pikoMood(tl, q, 'wow', T + 19.0, 0.25);
+    /* ---- Shot B: berbasikal ke bengkel 110–120 ---- */
+    tl.to(q('.sA'), { autoAlpha: 0, duration: 0.45, ease: 'power1.inOut' }, T + 19.6);
+    tl.set(q('.sB'), { autoAlpha: 1 }, T + 20.05);
+    tl.fromTo(q('.sB'), { opacity: 0 }, { opacity: 1, duration: 0.45 }, T + 20.0);
+    tl.fromTo(q('.sB .wB'), { x: 0 }, { x: -760, duration: 9.5, ease: 'none' }, T + 20.0);
+    tl.to(q('.sB .rider'), { x: 420, duration: 9.5, ease: 'none' }, T + 20.0);
+    tl.to(q('.sB .bk-wheel'), { rotation: 760, duration: 9.5, ease: 'none' }, T + 20.0);
+    tl.to(q('.sB .rider'), { y: -7, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 30, immediateRender: false }, T + 20.0);
+    tl.to(q('.sB .rider .k-leg.l'), { rotation: 26, duration: 0.28, ease: 'sine.inOut', yoyo: true, repeat: 32, immediateRender: false }, T + 20.0);
+    tl.to(q('.sB .rider .k-leg.r'), { rotation: -22, duration: 0.28, ease: 'sine.inOut', yoyo: true, repeat: 32, immediateRender: false }, T + 20.0);
+    /* kanak-kanak bercakap sesama sendiri semasa berbasikal */
+    tl.to(q('.sB .danial .k-head'), { rotation: -8, duration: 0.35, ease: 'back.out(2)' }, T + 21.6);
+    B.say(tl, q, '.sB .danial .k-mouth', T + 21.8, 1.8);
+    tl.to(q('.sB .danial .k-head'), { rotation: 0, duration: 0.35 }, T + 24.0);
+    tl.to(q('.sB .sara .k-head'), { rotation: -8, duration: 0.35, ease: 'back.out(2)' }, T + 25.4);
+    B.say(tl, q, '.sB .sara .k-mouth', T + 25.6, 1.7);
+    tl.to(q('.sB .sara .k-head'), { rotation: 0, duration: 0.35 }, T + 27.6);
+    tl.to(q('.sB .amir .k-arm.r'), { rotation: -86, duration: 0.3, ease: 'back.out(2)' }, T + 27.8);
+    tl.to(q('.sB .amir .k-arm.r'), { rotation: 0, duration: 0.3 }, T + 28.5);
+    tl.to(q('.sB .sBsign, .sB .signpost'), { scaleX: 1.06, duration: 0.2, yoyo: true, repeat: 3, ease: 'sine.inOut' }, T + 25.0);
   }
 
   window.__scenes.push({ html: html, anim: anim });
