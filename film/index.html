@@ -176,7 +176,8 @@
 
   /* ---------- sari kata ---------- */
   #capWrap { position: absolute; left: 0; top: 924px; width: 1920px; height: 120px; z-index: 20; text-align: center; }
-  .cap { display: inline-block; opacity: 0; background: #fffdf4; border: 5px solid #22335c;
+  .cap { position: absolute; left: 50%; top: 0; display: inline-block; opacity: 0; white-space: nowrap;
+    background: #fffdf4; border: 5px solid #22335c;
     border-radius: 48px; padding: 20px 46px; font-weight: 800; font-size: 40px; line-height: 1.2;
     color: #22335c; box-shadow: 0 10px 0 rgba(20,35,80,0.2); transform-origin: 50% 100%; }
 
@@ -187,6 +188,10 @@
   #kicker span { display: inline-block; background: rgba(255,255,255,0.92); color: #e85d04;
     font-family: Outfit, sans-serif; font-weight: 700; font-size: 32px; letter-spacing: 6px;
     padding: 14px 38px; border-radius: 999px; box-shadow: 0 8px 0 rgba(20,60,100,0.18); }
+  #titleBack { position: absolute; left: 50%; top: 262px; width: 1400px; height: 356px; margin-left: -700px;
+    border-radius: 70px; background: linear-gradient(180deg, #16295e 0%, #0e1d48 58%, #0a1638 100%);
+    border: 6px solid #ffd23f;
+    box-shadow: 0 22px 0 rgba(8,16,44,0.5), 0 40px 70px rgba(8,20,60,0.35), inset 0 6px 0 rgba(255,255,255,0.12); }
   #titleTilt { position: absolute; left: 0; top: 300px; width: 1920px; text-align: center;
     transform-origin: 50% 50%; }
   #titleText { font-family: 'Archivo Black', Outfit, sans-serif; font-weight: 900; font-size: 224px;
@@ -374,6 +379,7 @@
 
   <div id="titleCard">
     <div id="kicker"><span>FILEM PENDEK 3D · 60 SAAT</span></div>
+    <div id="titleBack"></div>
     <div id="titleTilt">
       <div id="titleText"></div>
     </div>
@@ -408,8 +414,8 @@
 
   /* ---------- pembantu ---------- */
   function caption(sel, a, b) {
-    tl.fromTo(sel, { opacity: 0, y: 30, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.38, ease: 'back.out(2.2)' }, a);
-    tl.to(sel, { opacity: 0, y: -16, scale: 0.94, duration: 0.3, ease: 'power2.in' }, b);
+    tl.fromTo(sel, { opacity: 0, y: 30, scale: 0.86, xPercent: -50 }, { opacity: 1, y: 0, scale: 1, xPercent: -50, duration: 0.38, ease: 'back.out(2.2)' }, a);
+    tl.to(sel, { opacity: 0, y: -16, scale: 0.94, xPercent: -50, duration: 0.3, ease: 'power2.in' }, b);
   }
   function blink(t) {
     tl.to('.eye', { scaleY: 0.1, duration: 0.09, ease: 'power2.in' }, t);
@@ -471,6 +477,7 @@
 
   /* ---------- babak 1: tajuk (0 - 6.6) ---------- */
   tl.from('#kicker', { y: -70, opacity: 0, duration: 0.7, ease: 'back.out(2)' }, 0.15);
+  tl.from('#titleBack', { opacity: 0, scale: 0.8, duration: 0.55, ease: 'back.out(1.8)' }, 0.05);
   var ltrs = document.querySelectorAll('#titleText .ltr');
   for (var j = 0; j < ltrs.length; j++) {
     tl.from(ltrs[j], { y: -340, opacity: 0, rotationX: -100, duration: 0.95, ease: 'bounce.out' }, 0.35 + j * 0.075);
