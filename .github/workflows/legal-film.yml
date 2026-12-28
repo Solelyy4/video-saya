@@ -1,0 +1,308 @@
+name: Filem 3D Sistem Perundangan Malaysia (60 minit)
+
+on:
+  workflow_dispatch:
+    inputs:
+      at:
+        description: "Snapshot pada saat tertentu sahaja (cth: 2,26,72; kosong = render penuh 60 segmen)"
+        default: ""
+      quality:
+        description: "Kualiti render"
+        type: choice
+        options:
+          - draft
+          - high
+        default: draft
+      resolution:
+        description: "Resolusi"
+        type: choice
+        options:
+          - "720p"
+          - "1080p"
+        default: "720p"
+
+permissions:
+  contents: write
+
+env:
+  BLOODMOTION_VERSION: 0.5.0
+
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pasang bloodmotion 0.5.0
+        run: |
+          curl -fsSL "https://github.com/bikinmotion/bloodmotion/releases/download/v${BLOODMOTION_VERSION}/install.sh" | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Pasang ffmpeg & espeak-ng
+        run: |
+          if ! command -v ffmpeg > /dev/null || ! command -v espeak-ng > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg espeak-ng
+          fi
+          ffmpeg -version | head -1
+          espeak-ng --version | head -1 || true
+
+      - name: Pasang pakej Python
+        run: |
+          python3 --version
+          python3 -m pip install --quiet --upgrade numpy edge-tts gTTS
+
+      - name: Cache klip suara neural
+        if: inputs.at == ''
+        uses: actions/cache@v4
+        with:
+          path: law3d/audio/voices
+          key: law-voices-${{ hashFiles('law3d/script.js', 'tools/gen_tts.py') }}
+
+      - name: Jana masa (anggaran) untuk snapshot
+        if: inputs.at != ''
+        run: |
+          python3 tools/gen_tts.py --timing-only
+          wc -c law3d/timing.js law3d/subtitles.srt
+
+      - name: Jana suara neural + runut bunyi penuh (3600 s)
+        if: inputs.at == ''
+        run: |
+          python3 tools/gen_tts.py --workers 8
+          python3 tools/build_law_audio.py
+          ls -lh law3d/timing.js law3d/subtitles.srt law3d/audio/score.mp3 law3d/audio/audio_report.json
+
+      - name: Doctor
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          bloodmotion --version
+          bloodmotion doctor
+
+      - name: Semak law3d dengan bloodmotion
+        id: check
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          set +e
+          bloodmotion check law3d/ --json > check.json
+          code=$?
+          set -e
+          if [ "$code" -eq 2 ]; then
+            echo "::error::bloodmotion check: usage error"
+            exit 1
+          fi
+          if ! jq -e '.ok == true' check.json > /dev/null; then
+            jq '{ok, errors, warnings: (.warnings[:12]), unsupported}' check.json || cat check.json
+            echo "::error::bloodmotion check melaporkan ralat pada law3d"
+            exit 1
+          fi
+          jq '{ok, errorCount: (.errors|length), warningCount: (.warnings|length), unsupported}' check.json
+          cp check.json check_law3d.json
+
+      - name: Snapshot review
+        if: always()
+        continue-on-error: true
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          AT="${{ inputs.at }}"
+          if [ -z "$AT" ]; then
+            AT="1.4,2.6,6.8,22,33,47,59.9,60.2"
+            i=1
+            while [ "$i" -le 58 ]; do
+              base=$((i * 60))
+              if [ $((i % 3)) -eq 1 ]; then
+                AT="$AT,$((base + 7)),$((base + 33))"
+              else
+                AT="$AT,$((base + 7))"
+              fi
+              i=$((i + 1))
+            done
+            AT="$AT,3543,3574,3592,3598.6,3599.6,3599.9"
+          fi
+          echo "Snapshot pada: $AT"
+          mkdir -p review sheets
+          bloodmotion snapshot law3d/ --at "$AT" --json --out review | tee snapshot.json
+          ls -la review | head -30
+          if ls review/*.jpg >/dev/null 2>&1; then
+            ffmpeg -y -v error -framerate 1 -pattern_type glob -i 'review/*.jpg' -vf "scale=640:360,tile=4x3" -q:v 3 sheets/sheet_%02d.jpg || true
+          elif ls review/*.png >/dev/null 2>&1; then
+            ffmpeg -y -v error -framerate 1 -pattern_type glob -i 'review/*.png' -vf "scale=640:360,tile=4x3" -q:v 3 sheets/sheet_%02d.jpg || true
+          fi
+          ls -la sheets | head -20
+
+      - name: Upload artifak audio & semakan
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: law_audio
+          if-no-files-found: warn
+          path: |
+            law3d/timing.js
+            law3d/subtitles.srt
+            law3d/audio/score.mp3
+            law3d/audio/audio_report.json
+            law3d/audio/voices_report.json
+            check.json
+            snapshot.json
+            review/
+            sheets/
+
+  segments:
+    needs: prep
+    if: github.event_name == 'workflow_dispatch' && inputs.at == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        seg: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+              20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39,
+              40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pasang bloodmotion 0.5.0
+        run: |
+          curl -fsSL "https://github.com/bikinmotion/bloodmotion/releases/download/v${BLOODMOTION_VERSION}/install.sh" | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Pasang ffmpeg
+        run: |
+          if ! command -v ffmpeg > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - name: Muat turun timing & audio
+        uses: actions/download-artifact@v4
+        with:
+          name: law_audio
+          path: .
+
+      - name: Render segmen 60 saat
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          SEG=${{ matrix.seg }}
+          S=$((SEG * 60))
+          E=$((S + 60))
+          QUALITY="${{ inputs.quality || 'draft' }}"
+          RES="${{ inputs.resolution || '720p' }}"
+          NAME=$(printf "seg_%02d" "$SEG")
+          echo "Render $NAME: $S..$E kualiti=$QUALITY res=$RES"
+          bloodmotion render law3d/ -o "$NAME.mp4" --quality "$QUALITY" --resolution "$RES" --start "$S" --end "$E" --progress
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$NAME.mp4" | tee "$NAME.txt"
+
+      - name: Upload segmen
+        uses: actions/upload-artifact@v4
+        with:
+          name: seg_${{ matrix.seg }}
+          if-no-files-found: error
+          path: |
+            seg_*.mp4
+            seg_*.txt
+
+  finalize:
+    needs: [prep, segments]
+    if: github.event_name == 'workflow_dispatch' && inputs.at == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pasang ffmpeg
+        run: |
+          if ! command -v ffmpeg > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      - name: Muat turun semua segmen
+        uses: actions/download-artifact@v4
+        with:
+          pattern: seg_*
+          path: segs
+          merge-multiple: true
+
+      - name: Muat turun artifak audio & semakan
+        uses: actions/download-artifact@v4
+        with:
+          name: law_audio
+          path: .
+
+      - name: Gabung segmen + mux audio
+        run: |
+          set -euo pipefail
+          RES="${{ inputs.resolution || '720p' }}"
+          FINAL="Sistem_Perundangan_Malaysia_${RES}60.mp4"
+          ls -lh segs | head -12
+          : > list.txt
+          i=0
+          while [ "$i" -lt 60 ]; do
+            f=$(printf "segs/seg_%02d.mp4" "$i")
+            test -s "$f" || { echo "::error::Segmen hilang: $f"; exit 1; }
+            dur=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$f")
+            echo "seg $i: ${dur}s"
+            awk -v d="$dur" 'BEGIN { if (d < 59.0 || d > 61.0) exit 1 }' || { echo "::error::Durasi segmen $i luar jangkaan: $dur"; exit 1; }
+            echo "file 'segs/seg_$(printf '%02d' "$i").mp4'" >> list.txt
+            i=$((i + 1))
+          done
+          test -s law3d/audio/score.mp3
+          test -s law3d/timing.js
+          ffmpeg -y -v warning -f concat -safe 0 -i list.txt -c copy joined.mp4
+          echo "Saiz joined.mp4: $(stat -c%s joined.mp4) bait"
+          ffmpeg -y -v warning -i joined.mp4 -i law3d/audio/score.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 160k -ar 44100 -ac 2 -t 3600 -movflags +faststart muxed.mp4
+          SZ=$(stat -c%s muxed.mp4)
+          echo "Saiz muxed.mp4: $SZ bait"
+          if [ "$SZ" -gt 1850000000 ]; then
+            echo "Fail melebihi 1.85 GB - mengekod semula dengan had kadar bit 3.9 Mbps..."
+            ffmpeg -y -v warning -i joined.mp4 -i law3d/audio/score.mp3 -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 23 -maxrate 3900k -bufsize 7800k -pix_fmt yuv420p -r 60 -c:a aac -b:a 160k -ar 44100 -ac 2 -t 3600 -movflags +faststart "$FINAL"
+          else
+            cp muxed.mp4 "$FINAL"
+          fi
+          ls -lh "$FINAL"
+          ffprobe -v error -show_entries format=duration,size,bit_rate:stream=index,codec_name,codec_type,width,height,r_frame_rate,pix_fmt,sample_rate,channels -of default=noprint_wrappers=1 "$FINAL" | tee ffprobe_final.txt
+          cp law3d/subtitles.srt Sari_Kata_3D_Bahasa_Melayu.srt
+          ffmpeg -y -v error -ss 2 -i "$FINAL" -vf "fps=1/100,scale=320:-1,tile=6x6" -frames:v 1 -q:v 3 Kontak_Sentuh_60_Minit.jpg
+          ls -lh "$FINAL" Sari_Kata_3D_Bahasa_Melayu.srt Kontak_Sentuh_60_Minit.jpg
+          echo "FINAL_FILE=$FINAL" >> "$GITHUB_ENV"
+
+      - name: Terbitkan GitHub Release v4.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RES="${{ inputs.resolution || '720p' }}"
+          FINAL="Sistem_Perundangan_Malaysia_${RES}60.mp4"
+          test -s "$FINAL"
+          gh release view v4.0 > /dev/null 2>&1 || gh release create v4.0 --title "Sistem Perundangan Malaysia — Filem Animasi 3D (60 minit)" --notes-file law3d/release_notes_v4.md
+          gh release upload v4.0 "$FINAL" Sari_Kata_3D_Bahasa_Melayu.srt Kontak_Sentuh_60_Minit.jpg ffprobe_final.txt --clobber
+          gh release view v4.0 --json url,assets --jq '{url: .url, assets: [.assets[] | {name, size}]}'
+
+      - name: Upload artifak log & video akhir
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: law_final_logs
+          if-no-files-found: warn
+          path: |
+            ffprobe_final.txt
+            check.json
+            law3d/audio/audio_report.json
+            law3d/timing.js
+            Sari_Kata_3D_Bahasa_Melayu.srt
+            Kontak_Sentuh_60_Minit.jpg
+
+      - name: Upload salinan video akhir (sandaran)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: law_final_video
+          if-no-files-found: warn
+          compression-level: 1
+          path: |
+            Sistem_Perundangan_Malaysia_*60.mp4
