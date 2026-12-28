@@ -269,7 +269,7 @@
   // CINCIN PENUTUR
   // =====================================================================
   var ringMat = new THREE.MeshBasicMaterial({
-    color: F.C(0xffdf9a), transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false
+    color: F.C(0x00ffff), transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false
   });
   var ring = new THREE.Mesh(new THREE.RingGeometry(0.44, 0.58, 44), ringMat);
   ring.rotation.x = -HALF_PI;
@@ -592,7 +592,7 @@
     }
     if (ringHas) {
       ring.visible = true;
-      ring.position.set(z.x + ringOut.x, ringOut.y + 0.035, ringOut.z);
+      ring.position.set(z.x + ringOut.x, ringOut.y + 2.2, ringOut.z);
       ring.scale.setScalar(1 + 0.05 * Math.sin(t * 3.1));
       ringMat.opacity = 0.72 * envFade * (0.75 + 0.25 * Math.sin(t * 4.2));
     } else {
