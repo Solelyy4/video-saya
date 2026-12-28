@@ -1,61 +1,88 @@
-# Buat video dengan bloodmotion (HTML → MP4)
+# Filem animasi bloodmotion (HTML → MP4)
 
-Projek ini ialah templat filem [bloodmotion](https://github.com/bikinmotion/bloodmotion) 0.5.0:
-satu halaman HTML (dengan GSAP) dirender menjadi `film.mp4` tanpa browser.
+Projek filem [bloodmotion](https://github.com/bikinmotion/bloodmotion) 0.5.0: halaman HTML + CSS + GSAP
+dirender terus menjadi `film.mp4` tanpa pelayar.
 
-- `film/index.html` — filem pendek animasi 3D kartun *SI BULAT* (60 saat, 1920×1080, 60fps, 9 sari kata dalam Bahasa Melayu).
-- `film/gsap.min.js` — GSAP 3.15.1, disimpan setempat (enjin tidak membaca rangkaian).
-- `.github/workflows/render-video.yml` — render automatik di GitHub Actions (Ubuntu 24.04).
+## Filem utama — *Pengembaraan Paling Pelik di Alam Semesta*
+
+- **300 saat (5 minit)**, 16:9, sasaran **4K UHD (3840×2160) 60 fps**, kualiti tinggi.
+- **15 babak** (20 saat setiap satu): Pintu Misteri, Dunia Gula-gula, Donat Hidup, Lautan Terapung,
+  Bandar Kucing, Perlumbaan Angkasa, Planet Terbalik, Hutan Cendawan Bercahaya, Naga Mini,
+  Dunia Dalam Jam, Bandar Bawah Laut, Empat Zon Pelik, Portal Tidak Stabil, Pulang ke Rumah,
+  Tetamu daripada TV.
+- **Watak:** Bobo (anak panda berhod kuning, beg biru, kasut merah) dan Piko (robot terapung biru).
+- **Dubbing Bahasa Melayu** (30 dialog), **sari kata** putih beroutline hitam di bawah tengah
+  (maksimum 2 baris) + fail **SRT** berasingan (`film/subtitles.srt`).
+- **Muzik latar + SFX** asli yang dijana secara prosedur oleh `tools/build_audio.py` (numpy/ffmpeg).
+- Skrip babak, garis masa, dan gaya ada dalam `film/`:
+  - `index.html`, `style.css`, `core.js` (watak & pembantu), `assemble.js` (dialog, transisi, garis masa)
+  - `s01.js`–`s15.js` (satu fail setiap babak), `audio/voices/*.mp3` (klip suara)
+- `tools/lines.tsv` — senarai 30 dialog; `tools/build_audio.py` — bina runut bunyi, SRT dan `timing.json`.
+- `.github/workflows/render-video.yml` — bina audio, semak filem (`bloodmotion check`), rakam lembaran
+  pratonton, render MP4 dan muat naik artifak `video` (`film.mp4`, `check.json`, `snapshot.json`,
+  `review/`, `subtitles.srt`).
+
+### Muat turun
+
+Hasil render 4K dimuat naik sebagai aset **GitHub Release**:
+<https://github.com/Solelyy4/video-saya/releases/latest>
+
+### Render semula di GitHub Actions
+
+Tab **Actions → Render video (bloodmotion) → Run workflow**:
+
+- `quality`: `high` (akhir) atau `draft` (cepat)
+- `resolution`: `4k`, `1080p`, atau `720p`
+- `start` / `end`: potong julat saat tertentu (pilihan)
+- `at`: rakam snapshot pada saat tertentu sahaja, cth. `3,10,16` (tidak render MP4)
+
+Push yang mengubah `film/**`, `tools/**` atau workflow akan menjalankan semakan + audio + snapshot
+sahaja (render MP4 penuh hanya melalui *workflow_dispatch* atau mesej commit `[render]`).
+
+### Nota jujur tentang hasil
+
+- Visual ialah animasi **2.5D kartun** (HTML/CSS/GSAP: gradien, bayang, perspektif, lapisan parallax,
+  squash & stretch) — bukan 3D ray-traced atau motion blur sebenar.
+- Suara dubbing ialah **TTS sintetik**; penyegerakan bibir adalah anggaran mengikut tempoh klip.
+- Sari kata guna **font sans-serif sistem** kerana enjin render tiada font Montserrat/Nunito.
+- `bloodmotion check` melaporkan `ok: true` dengan amaran susun atur (bukan ralat).
+
+## Projek terdahulu — *SI BULAT*
+
+Filem pendek 60 saat, 1920×1080, 60 fps, 9 sari kata Melayu (Release v1.0). Kod asalnya telah diganti
+oleh filem 300 saat di atas; versi lama kekal dalam sejarah Git.
+
+## Kenapa render di GitHub Actions, bukan di telefon?
+
+Aplikasi OpenCode berjalan dalam sandbox Android: storan boleh tulis dipasang `noexec`, dan binari
+Linux bloodmotion memerlukan glibc 2.39 (Android guna bionic). Jadi filem ditulis di sini dan
+dirender di GitHub Actions (Ubuntu 24.04).
+
+- `film/gsap.min.js` — GSAP 3.15.1 disimpan setempat (enjin tidak membaca rangkaian).
 - Skill `bloodmotion` sudah dipasang di OpenCode (`config/opencode/skills/bloodmotion/SKILL.md`).
 
-> Kenapa bukan terus di telefon ini? Aplikasi OpenCode berjalan dalam sandbox Android:
-> storan yang boleh ditulis dipasang `noexec`, dan binari Linux bloodmotion memerlukan
-> glibc 2.39 (Android guna bionic). Jadi kita tulis filem di sini, dan render di
-> GitHub Actions / komputer / Termux.
-
-## 1. GitHub Actions (disyorkan, tiada komputer diperlukan)
-
-1. Cipta repositori kosong di GitHub (contoh: `video-saya`).
-2. Muat naik projek ini ke repositori itu. Dua cara:
-   - **Minta saya push:** beri URL repositori dan token GitHub (fine-grained token,
-     permission *Contents: Read and write* pada repo itu sahaja). Saya push dan cetuskan render.
-   - **Manual di telefon:** di halaman repo, tekan **Add file → Upload files** dan muat naik
-     `film/index.html`, `film/gsap.min.js`, `README.md`. Untuk workflow, tekan
-     **Add file → Create new file**, taip `.github/workflows/render-video.yml` sebagai nama fail,
-     dan tampal kandungannya.
-3. Di GitHub: tab **Actions → Render video (bloodmotion) → Run workflow** (pilih `high` atau `draft`).
-   Workflow juga berjalan automatik setiap kali `film/` berubah.
-4. Bila selesai, buka run tersebut → bahagian **Artifacts** → muat turun **video** (zip).
-   Di dalamnya: `film.mp4`, `check.json`, `snapshot.json`, dan `review/` (lembaran gambar pratonton).
-
-Kos: percuma untuk repositori awam; repo peribadi menggunakan kuota minit Actions.
-Masa render: beberapa minit untuk filem 60 saat (runner 4 teras CPU).
-
-## 2. Komputer sendiri
+## Komputer sendiri
 
 Perlu: Linux x86-64/arm64 dengan glibc 2.39+ (Ubuntu 24.04, Debian 13, Fedora 40+),
 macOS 15+ (Apple silicon), atau Windows 10/11 x86-64 — dan `ffmpeg`.
 
 ```sh
-# Linux / macOS
 curl -fsSL https://github.com/bikinmotion/bloodmotion/releases/latest/download/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 sudo apt install ffmpeg          # macOS: brew install ffmpeg
-bloodmotion doctor               # semak semuanya lengkap
+bloodmotion doctor               # semak keperluan
 
-cd folder-projek
+python3 -m pip install numpy
+python3 tools/build_audio.py     # bina score.mp3, subtitles.srt, timing.json
 bloodmotion check film/ --json
 bloodmotion snapshot film/ --review --json --out review
-bloodmotion render film/ -o film.mp4 --quality draft   # cepat semasa mengedit
-bloodmotion render film/ -o film.mp4 --quality high    # render akhir
+bloodmotion render film/ -o film.mp4 --resolution 4k --quality high --progress
 ```
 
 Windows (PowerShell): `irm https://github.com/bikinmotion/bloodmotion/releases/latest/download/install.ps1 | iex`
 dan `winget install Gyan.FFmpeg`.
 
-## 3. Termux + Ubuntu (render dalam telefon yang sama)
-
-Pasang Termux (F-Droid), kemudian:
+## Termux + Ubuntu
 
 ```sh
 pkg install proot-distro
@@ -64,34 +91,18 @@ proot-distro login ubuntu \
   --bind /storage/emulated/0/Android/data/ai.opencode.android/files/workspace:/workspace
 ```
 
-Dalam Ubuntu:
+Dalam Ubuntu: `apt update && apt install -y ffmpeg curl python3-numpy`, pasang bloodmotion seperti
+di atas, kemudian jalankan `python3 tools/build_audio.py` dan `bloodmotion render ...`. CPU telefon
+lebih perlahan; guna `--quality draft` atau `--resolution 720p` semasa mencuba.
 
-```sh
-apt update && apt install -y ffmpeg curl
-curl -fsSL https://github.com/bikinmotion/bloodmotion/releases/latest/download/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-cd /workspace
-bloodmotion doctor
-bloodmotion check film/ --json
-bloodmotion render film/ -o film.mp4 --quality draft
-```
+## Menyunting filem
 
-CPU telefon lebih perlahan daripada komputer; guna `--quality draft` atau
-`--resolution 720p` semasa mencuba.
-
-## Pratonton pantas dalam pelayar
-
-Buka `film/index.html` dalam Chrome dengan `?preview` di hujung URL untuk melihat animasi
-bermain dalam gelung. (Render sebenar tidak menggunakan parameter ini.)
-
-## Menukar video
-
-Semua kandungan dan animasi ada dalam `film/index.html`:
-
-- Setiap babak ialah `.clip` dengan `data-start`, `data-duration`, `data-track-index`.
-- Semua gerakan berada dalam satu garis masa GSAP (`window.__timelines.main`) dan mesti
-  deterministik — tiada `setTimeout`, `Date.now()` atau `Math.random()` tanpa seed.
-- Saiz/tempoh filem: atribut `data-duration`, `data-width`, `data-height`, `data-fps` pada `#root`.
-- Untuk muzik: letak fail audio dalam `film/` dan tambah
-  `<audio src="muzik.mp3" data-start="0" data-duration="60" data-track-index="5" data-volume="0.6"></audio>`
-  dalam `#root`.
+- Setiap babak didaftarkan ke `window.__scenes` melalui `film/sXX.js`; `assemble.js` menyusun
+  15 babak (mula setiap 20 s), dialog, transisi portal dan pudar akhir.
+- Semua gerakan berada dalam garis masa GSAP dan mesti **deterministik** — tiada `setTimeout`,
+  `Date.now()` atau `Math.random()` tanpa benih (`B.rng(seed)` disediakan dalam `core.js`).
+- Saiz/tempoh filem: atribut `data-duration="300"`, `data-width="1920"`, `data-height="1080"`,
+  `data-fps="60"` pada `#root`.
+- Dialog dan masa mula ada dalam `tools/lines.tsv` serta jadual `LINES` dalam `assemble.js`
+  (masa tamat mesti sepadan dengan log `python3 tools/build_audio.py`).
+- Untuk pratonton pantas dalam pelayar: buka `film/index.html` dengan `?preview` di Chrome.
