@@ -499,7 +499,15 @@ def sfx_whoosh(dur=0.85, f0=260.0, f1=2100.0, seed=7):
 
 
 def sfx_chime(base=784.0, amp=0.22):
-    return (note(base, 1.4, "bell", amp) + note(base * 1.5, 1.4, "bell", amp * 0.55) + note(base * 2.0, 1.2, "bell", amp * 0.28)).astype(np.float32)
+    notes = [
+        note(base, 1.4, "bell", amp),
+        note(base * 1.5, 1.4, "bell", amp * 0.55),
+        note(base * 2.0, 1.2, "bell", amp * 0.28),
+    ]
+    out = np.zeros(max(len(x) for x in notes), dtype=np.float32)
+    for x in notes:
+        out[:len(x)] += x
+    return out.astype(np.float32)
 
 
 def sfx_gavel(seed=11):
