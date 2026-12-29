@@ -66,6 +66,20 @@ sahaja (render MP4 penuh hanya melalui *workflow_dispatch* atau mesej commit `[r
 - Muat turun: <https://github.com/Solelyy4/video-saya/releases/tag/v3.1>
   (`Ujian_3D_WebGL_10s_720p.mp4` + `Lembaran_Sentuh_Ujian_3D.jpg`).
 
+## Filem penuh 3D WebGL — Release v4.0
+
+- Folder `film3d/` ialah filem penuh **Three.js/WebGL sebenar** selama 600 saat (10 minit), 20 babak
+  dan 63 dialog Bahasa Melayu. Watak, robot, warung, bengkel, hutan dan gua dibina daripada primitif
+  3D low-poly dengan kamera, lampu, bayang dan zarah.
+- Hasil akhir: **1280×720, 60 fps, H.264 + audio stereo**, dengan sari kata SRT berasingan.
+- Render berlaku di GitHub Actions dalam **30 segmen 20 saat** supaya render panjang stabil. `check3d.json`
+  melaporkan `ok: true`, 0 ralat dan 0 amaran; semua segmen berjaya digabungkan menjadi video 600 saat.
+- Muat turun: <https://github.com/Solelyy4/video-saya/releases/tag/v4.0>
+  (`Misi_Rahsia_Kampung_Seri_Embun_3D_720p.mp4`, `Subtitle_3D_Bahasa_Melayu.srt` dan lembaran sentuh).
+
+Nota: gaya visual 3D ini ialah low-poly WebGL, bukan CGI ray-traced. Suara ialah TTS sintetik dan muzik
+latar dijana secara prosedur.
+
 ## Projek terdahulu
 
 - *Pengembaraan Paling Pelik di Alam Semesta* — 300 saat (5 minit), 4K UHD 60 fps, 15 babak, 30 dialog
