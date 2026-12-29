@@ -2,27 +2,29 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
-  <title>Bobo &amp; Piko: Pensyen Ajaib — 3D</title>
+  <title>Sistem Perundangan Malaysia — 3D</title>
   <link rel="stylesheet" href="style.css" />
-  <script src="three.min.js?v=10"></script>
+  <script src="three.min.js"></script>
   <script src="lib/GLTFLoader.js"></script>
 </head>
 <body>
   <div id="viewport" data-composition-id="main" data-start="0"
-       data-width="1280" data-height="720" data-duration="180">
+       data-width="1280" data-height="720" data-duration="600">
     <div id="stage"></div>
     <canvas id="overlay" width="1280" height="720" data-layout-allow-overflow></canvas>
 
-    <div class="hud" id="hud-title">
-      <div class="hud-logo" data-layout-allow-overflow data-layout-allow-occlusion>Bobo &amp; Piko</div>
-      <div class="hud-sub">Pensyen Ajaib</div>
+    <div class="hud hud-title" id="hud-title">
+      <div class="hud-logo" data-layout-allow-overflow data-layout-allow-occlusion>Sistem Perundangan Malaysia</div>
+      <div class="hud-sub">Mahkamah, Undang-undang &amp; Keadilan</div>
     </div>
 
     <div class="hud hud-bottom" id="hud-caption"></div>
 
+    <div class="hud hud-badge" id="hud-badge"></div>
+
     <div class="hud hud-center" id="hud-big">
-      <div class="hud-logo" data-layout-allow-overflow>Bobo &amp; Piko</div>
-      <div class="hud-sub">Pensyen Ajaib</div>
+      <div class="hud-logo" data-layout-allow-overflow>Sistem Perundangan Malaysia</div>
+      <div class="hud-sub">Mahkamah, Undang-undang &amp; Keadilan</div>
     </div>
 
     <div class="hud hud-card" id="hud-card"></div>
@@ -31,13 +33,27 @@
 
     <div class="hud hud-center" id="hud-finale">
       <div class="hud-logo" data-layout-allow-overflow>TAMAT</div>
-      <div class="hud-sub">Bobo &amp; Piko: Pensyen Ajaib</div>
+      <div class="hud-sub">Sistem Perundangan Malaysia — 3D</div>
     </div>
 
     <div id="loader">Memuatkan model 3D… <span id="loader-count">0 / 0</span></div>
   </div>
 
-  <script src="scenes.js"></script>
-  <script src="film3d.js"></script>
+  <script src="lawscenes.js"></script>
+  <script src="lawfilm3d.js"></script>
+  <script>
+    (function () {
+      var SCENES = [
+        ["courthouse", 0], ["exterior", 30], ["dewan", 60], ["pendengar", 90],
+        ["pengesahan", 120], ["penjelasan", 150], ["hujah", 180], ["saksi", 210],
+        ["pendakwaan", 240], ["pembelaan", 270], ["hukuman", 300], ["penghakiman", 330],
+        ["rayuan", 360], ["semak_mula", 390], ["pendua", 420], ["kamus", 450],
+        ["ordinan", 480], ["federal", 510], ["sivil", 540], ["kriminal", 570]
+      ];
+      var DUR = 30, END = 600;
+      var TL = SCENES.map(function (e) { return { at: e[1], dur: e[0] === "kriminal" ? END - e[1] : DUR, scene: e[0] }; });
+      window.filmInit(TL);
+    })();
+  </script>
 </body>
 </html>

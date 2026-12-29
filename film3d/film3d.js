@@ -23,7 +23,12 @@
     };
   }
 
-  var $ = function (id) { return document.getElementById(id); };
+  var $ = function (id) {
+    if (typeof document !== "undefined") return document.getElementById(id);
+    return { textContent: "", innerHTML: "",
+      classList: { toggle: function () {}, add: function () {}, remove: function () {} },
+      style: {} };
+  };
 
   // ---------- model store ----------
   var MODELS = {};
@@ -196,9 +201,10 @@
 
   // ---------- overlay canvas ----------
   var overlay = $("overlay");
-  var ctx = overlay.getContext("2d");
+  var ctx = (overlay && overlay.getContext) ? overlay.getContext("2d") : null;
 
   function drawOverlay(fn) {
+    if (!ctx) return;
     ctx.clearRect(0, 0, V.w, V.h);
     if (fn) fn(ctx, t);
   }

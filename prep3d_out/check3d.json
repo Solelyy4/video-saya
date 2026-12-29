@@ -1,0 +1,385 @@
+{
+  "ok": false,
+  "supported": false,
+  "engine": "bloodmotion",
+  "strict": false,
+  "unsupported": [
+    {
+      "kind": "file",
+      "name": "not found: style.css",
+      "where": "link",
+      "count": 1,
+      "effect": "picture differs"
+    }
+  ],
+  "errors": [
+    "blank_film: Every picture that was looked at has one colour: the film shows nothing."
+  ],
+  "warnings": [
+    "sweep_static: Nothing on screen moved under seek."
+  ],
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 5,
+    "findings": [
+      {
+        "code": "sweep_static",
+        "severity": "warning",
+        "message": "Nothing on screen moved under seek.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If the composition is meant to be still, add `data-no-timeline` to the element with `data-composition-id`. Otherwise confirm it seeks a paused GSAP/CSS timeline under `data-*` timing attributes rather than only autoplaying."
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 10,
+        "selector": "#hud-title > div:nth-of-type(2)",
+        "containerSelector": "#viewport",
+        "text": "Pensyen Ajaib",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 0,
+          "top": 743,
+          "right": 91.99,
+          "bottom": 760,
+          "width": 91.99,
+          "height": 17
+        },
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "overflow": {
+          "bottom": 40
+        },
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "firstSeen": 10,
+        "lastSeen": 179.967,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          10,
+          30,
+          50,
+          70,
+          90,
+          110,
+          130,
+          150,
+          170,
+          179.967
+        ],
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 743,
+          "width": 91.99,
+          "height": 17
+        }
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 10,
+        "selector": "#hud-big > div:nth-of-type(2)",
+        "containerSelector": "#viewport",
+        "text": "Pensyen Ajaib",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 0,
+          "top": 779,
+          "right": 91.99,
+          "bottom": 796,
+          "width": 91.99,
+          "height": 17
+        },
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "overflow": {
+          "bottom": 76
+        },
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "firstSeen": 10,
+        "lastSeen": 179.967,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          10,
+          30,
+          50,
+          70,
+          90,
+          110,
+          130,
+          150,
+          170,
+          179.967
+        ],
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 779,
+          "width": 91.99,
+          "height": 17
+        }
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 10,
+        "selector": "#hud-finale > div:nth-of-type(2)",
+        "containerSelector": "#viewport",
+        "text": "Bobo & Piko: Pensyen Ajaib",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 0,
+          "top": 815,
+          "right": 184.9,
+          "bottom": 832,
+          "width": 184.9,
+          "height": 17
+        },
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "overflow": {
+          "bottom": 112
+        },
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "firstSeen": 10,
+        "lastSeen": 179.967,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          10,
+          30,
+          50,
+          70,
+          90,
+          110,
+          130,
+          150,
+          170,
+          179.967
+        ],
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 815,
+          "width": 184.9,
+          "height": 17
+        }
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 10,
+        "selector": "#loader",
+        "containerSelector": "#viewport",
+        "text": "Memuatkan model 3D…",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 0,
+          "top": 833,
+          "right": 163.97,
+          "bottom": 850,
+          "width": 163.97,
+          "height": 17
+        },
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "overflow": {
+          "bottom": 130
+        },
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "firstSeen": 10,
+        "lastSeen": 179.967,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          10,
+          30,
+          50,
+          70,
+          90,
+          110,
+          130,
+          150,
+          170,
+          179.967
+        ],
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 833,
+          "width": 163.97,
+          "height": 17
+        }
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 10,
+        "selector": "#loader-count",
+        "containerSelector": "#viewport",
+        "text": "0 / 0",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 163.97,
+          "top": 833,
+          "right": 192.41,
+          "bottom": 850,
+          "width": 28.44,
+          "height": 17
+        },
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "overflow": {
+          "bottom": 130
+        },
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "firstSeen": 10,
+        "lastSeen": 179.967,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          10,
+          30,
+          50,
+          70,
+          90,
+          110,
+          130,
+          150,
+          170,
+          179.967
+        ],
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 163.97,
+          "y": 833,
+          "width": 28.44,
+          "height": 17
+        }
+      }
+    ],
+    "duration": 180,
+    "samples": [
+      10,
+      30,
+      50,
+      70,
+      90,
+      110,
+      130,
+      150,
+      170,
+      179.967
+    ],
+    "tolerance": 2,
+    "totalIssueCount": 6,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      10,
+      50,
+      90,
+      130,
+      170
+    ],
+    "checked": 0,
+    "passed": 0
+  },
+  "craft": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "blank_film",
+        "severity": "error",
+        "message": "Every picture that was looked at has one colour: the film shows nothing.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ],
+    "enabled": true,
+    "step": 0.75,
+    "samples": 247
+  }
+}

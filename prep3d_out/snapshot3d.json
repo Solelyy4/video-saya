@@ -1,0 +1,111 @@
+{
+  "ok": true,
+  "outputDir": "/home/runner/work/video-saya/video-saya/review3d",
+  "frames": [
+    {
+      "time": 2,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-00-at-2.0s.png"
+    },
+    {
+      "time": 26,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-01-at-26.0s.png"
+    },
+    {
+      "time": 42,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-02-at-42.0s.png"
+    },
+    {
+      "time": 56,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-03-at-56.0s.png"
+    },
+    {
+      "time": 72,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-04-at-72.0s.png"
+    },
+    {
+      "time": 104,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-05-at-104.0s.png"
+    },
+    {
+      "time": 132,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-06-at-132.0s.png"
+    },
+    {
+      "time": 170,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-07-at-170.0s.png"
+    },
+    {
+      "time": 192,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-08-at-192.0s.png"
+    },
+    {
+      "time": 228,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-09-at-228.0s.png"
+    },
+    {
+      "time": 254,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-10-at-254.0s.png"
+    },
+    {
+      "time": 280,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-11-at-280.0s.png"
+    },
+    {
+      "time": 308,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-12-at-308.0s.png"
+    },
+    {
+      "time": 326,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-13-at-326.0s.png"
+    },
+    {
+      "time": 348,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-14-at-348.0s.png"
+    },
+    {
+      "time": 376,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-15-at-376.0s.png"
+    },
+    {
+      "time": 400,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-16-at-400.0s.png"
+    },
+    {
+      "time": 442,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-17-at-442.0s.png"
+    },
+    {
+      "time": 470,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-18-at-470.0s.png"
+    },
+    {
+      "time": 496,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-19-at-496.0s.png"
+    },
+    {
+      "time": 520,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-20-at-520.0s.png"
+    },
+    {
+      "time": 548,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-21-at-548.0s.png"
+    },
+    {
+      "time": 582,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-22-at-582.0s.png"
+    },
+    {
+      "time": 596,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-23-at-596.0s.png"
+    },
+    {
+      "time": 179.75,
+      "path": "/home/runner/work/video-saya/video-saya/review3d/frame-24-at-179.8s.png"
+    }
+  ],
+  "contactSheets": [
+    "/home/runner/work/video-saya/video-saya/review3d/contact-sheet-1.jpg",
+    "/home/runner/work/video-saya/video-saya/review3d/contact-sheet-2.jpg",
+    "/home/runner/work/video-saya/video-saya/review3d/contact-sheet-3.jpg"
+  ]
+}

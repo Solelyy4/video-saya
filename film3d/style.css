@@ -1,0 +1,115 @@
+/* ============================================================
+   BOBO & PIKO: PENSYEN AJAIB — 3D (bloodmotion, 1280x720)
+   ============================================================ */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: #0a0f1c;
+  font-family: sans-serif;
+}
+
+#stage {
+  position: relative; width: 1280px; height: 720px;
+  overflow: hidden; background: #0a1330;
+}
+#overlay {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
+  pointer-events: none; z-index: 30;
+}
+
+/* ---------- loader ---------- */
+#loader {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
+  z-index: 100; background: #0a1330;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; transition: opacity .5s ease; color: #ffe9a8;
+}
+#loader .loader-title { font-size: 54px; font-weight: 800; letter-spacing: 2px; }
+#loader .loader-sub { font-size: 22px; color: #9fe8ff; }
+#loader.done { opacity: 0; pointer-events: none; }
+
+/* ---------- HUD ---------- */
+.hud {
+  position: absolute; z-index: 50; pointer-events: none;
+  opacity: 0; transition: opacity .4s ease;
+  text-align: center;
+}
+.hud.show { opacity: 1; }
+
+#hud-title {
+  left: 0; top: 46px; width: 1280px;
+}
+#hud-title .hud-logo {
+  display: inline-block; padding: 14px 44px 16px; border-radius: 26px;
+  font-size: 56px; font-weight: 800; letter-spacing: 2px; color: #ffe9a8;
+  background: linear-gradient(180deg, rgba(8,16,40,.62), rgba(8,16,40,.34));
+  text-shadow: 0 4px 0 rgba(0,0,0,.5), 0 0 30px rgba(255,210,110,.45);
+}
+#hud-title .hud-sub {
+  margin-top: 8px; font-size: 24px; font-weight: 600; letter-spacing: 6px;
+  color: #9fe8ff; text-shadow: 0 3px 0 rgba(0,0,0,.5);
+}
+
+#hud-big { left: 0; top: 200px; width: 1280px; }
+#hud-big .hud-logo {
+  display: inline-block; padding: 16px 48px 18px; border-radius: 26px;
+  font-size: 64px; font-weight: 800; letter-spacing: 2px; color: #ffe9a8;
+  background: linear-gradient(180deg, rgba(8,16,40,.7), rgba(8,16,40,.4));
+  text-shadow: 0 5px 0 rgba(0,0,0,.5), 0 0 36px rgba(255,210,110,.5);
+}
+#hud-big .hud-sub {
+  margin-top: 10px; font-size: 26px; font-weight: 600; letter-spacing: 7px;
+  color: #9fe8ff; text-shadow: 0 3px 0 rgba(0,0,0,.5);
+}
+
+#hud-caption {
+  left: 60px; bottom: 30px; width: 1160px;
+}
+#hud-caption > span,
+#hud-caption b,
+#hud-caption i {
+  display: inline-block; padding: 8px 28px 10px; border-radius: 18px;
+  font-weight: 600; font-size: 30px; line-height: 1.3; color: #fff;
+  background: rgba(10,14,26,.6);
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000,
+    2px 2px 0 #000, 0 4px 8px rgba(0,0,0,.55);
+}
+
+/* ---------- badge (label laluan / kesusahan / idea) ---------- */
+.badge {
+  left: 50%; transform: translateX(-50%); top: 590px;
+}
+.badge > * ,
+.badge span,
+.badge b {
+  display: inline-block; padding: 8px 26px 10px; border-radius: 18px;
+  font-weight: 700; font-size: 28px; color: #fff;
+  background: rgba(10,14,26,.6);
+  text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
+}
+.badge.danger span, .badge.danger b { background: rgba(120,26,26,.72); }
+.badge.idea span, .badge.idea b { background: rgba(24,84,60,.72); }
+.badge.win span, .badge.win b { background: rgba(30,90,140,.75); }
+
+#hud-card {
+  left: 240px; top: 260px; width: 800px; padding: 24px 36px;
+  border-radius: 24px; font-size: 30px; font-weight: 700; color: #ffe9a8;
+  background: rgba(10,14,26,.7);
+  text-shadow: 0 3px 0 rgba(0,0,0,.5);
+}
+
+#hud-recap {
+  left: 100px; top: 300px; width: 1080px; padding: 26px 40px;
+  border-radius: 26px; font-size: 34px; font-weight: 700; line-height: 1.4;
+  color: #fff; background: rgba(10,14,26,.72);
+  text-shadow: 0 3px 0 rgba(0,0,0,.55);
+}
+
+#hud-finale {
+  left: 0; top: 240px; width: 1280px;
+}
+#hud-finale .hud-logo {
+  display: inline-block; padding: 20px 60px 22px; border-radius: 30px;
+  font-size: 84px; font-weight: 800; letter-spacing: 6px; color: #ffe9a8;
+  background: linear-gradient(180deg, rgba(8,16,40,.72), rgba(8,16,40,.42));
+  text-shadow: 0 5px 0 rgba(0,0,0,.5), 0 0 44px rgba(255,210,110,.55);
+}
