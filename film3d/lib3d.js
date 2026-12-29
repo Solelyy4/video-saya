@@ -412,6 +412,109 @@
   };
 
   // =====================================================================
+  // VOID (alam gelap: padang hitam + pokok gelap)
+  // =====================================================================
+  F.buildVoid = function () {
+    var group = new THREE.Group();
+    var refs = { group: group, trees: [], orbs: [] };
+
+    // tanah gelap + padang pusat
+    var ground = F.mesh(group, new THREE.PlaneGeometry(80, 80, 1, 1), F.mat(0x14101e, { roughness: 1 }), 0, 0, 0, false, true);
+    ground.rotation.x = -Math.PI / 2;
+    var disc = F.mesh(group, new THREE.CircleGeometry(5.5, 28), F.mat(0x1d1730, { roughness: 1 }), 0, 0.015, 0, false, true);
+    disc.rotation.x = -Math.PI / 2;
+
+    // bukit horizon hitam (flat shading, low-poly)
+    var hillGeo = new THREE.SphereGeometry(1, 12, 8);
+    var hillA = F.mat(0x0c0916, { roughness: 1, flatShading: true });
+    var hillB = F.mat(0x110d20, { roughness: 1, flatShading: true });
+    var hills = [
+      [-20, -1.5, -30, 14, 7, 8, hillA], [0, -2.0, -34, 17, 8.5, 9, hillB],
+      [18, -1.5, -28, 13, 6, 8, hillA], [-8, -2.5, -24, 10, 4.2, 6, hillB],
+      [30, -1.5, -32, 12, 5.5, 7, hillB], [-30, -1.5, -32, 12, 5.5, 7, hillA]
+    ];
+    for (var hi = 0; hi < hills.length; hi++) {
+      var hd = hills[hi];
+      var hm = new THREE.Mesh(hillGeo, hd[6]);
+      hm.position.set(hd[0], hd[1], hd[2]);
+      hm.scale.set(hd[3], hd[4], hd[5]);
+      hm.castShadow = false; hm.receiveShadow = false;
+      group.add(hm);
+    }
+
+    // matahari suria gelap (cahaya malap purple)
+    var sun = new THREE.Mesh(new THREE.SphereGeometry(2.4, 20, 12), new THREE.MeshBasicMaterial({ color: F.C(0x3a2455), fog: false }));
+    sun.position.set(-17, 7.0, -40);
+    group.add(sun);
+    refs.sun = sun;
+    // lingkaran cahaya malap di sekeliling matahari
+    var haloMat = new THREE.MeshBasicMaterial({ color: F.C(0x6a3fa8), transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    var halo = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.3, 8, 26), haloMat);
+    halo.position.copy(sun.position);
+    halo.rotation.x = Math.PI / 2;
+    group.add(halo);
+    refs.halo = halo;
+
+    // pokok gelap (cerobong tinggi + kanopi berduri)
+    var trunkMat = F.mat(0x171221, { roughness: 0.95 });
+    var leafMat = F.mat(0x221a38, { roughness: 0.95, flatShading: true });
+    var tipMat = new THREE.MeshStandardMaterial({ color: F.C(0x8ff4ff), emissive: F.C(0x27c8f5), emissiveIntensity: 1.2, roughness: 0.3 });
+    var treeDefs = [
+      [-3.8, -4.2, 1.5], [3.4, -5.0, 1.6], [-6.2, -1.4, 1.3], [5.8, -2.0, 1.4],
+      [-4.6, 3.6, 1.2], [5.2, 3.8, 1.25], [0.2, -7.6, 1.8], [-8.4, -7.0, 1.5], [8.0, -7.2, 1.55]
+    ];
+    refs.tips = [];
+    for (var ti = 0; ti < treeDefs.length; ti++) {
+      var td = treeDefs[ti];
+      var tg = new THREE.Group();
+      tg.position.set(td[0], 0, td[1]);
+      var s = td[2];
+      var trunk = F.mesh(tg, new THREE.CylinderGeometry(0.09 * s, 0.2 * s, 3.4 * s, 7), trunkMat, 0, 1.7 * s, 0);
+      trunk.rotation.z = 0.03;
+      var f1 = F.mesh(tg, new THREE.IcosahedronGeometry(0.75 * s, 0), leafMat, 0, 3.1 * s, 0);
+      f1.scale.set(1.0, 1.5, 1.0);
+      var f2 = F.mesh(tg, new THREE.IcosahedronGeometry(0.42 * s, 0), leafMat, 0.5 * s, 2.4 * s, 0.15 * s);
+      f2.scale.set(1.0, 1.6, 1.0);
+      var tip = F.mesh(tg, new THREE.ConeGeometry(0.07 * s, 0.6 * s, 6), tipMat, 0, 4.15 * s, 0, false, false);
+      refs.tips.push(tip);
+      tg.userData = { phase: ti * 0.9 };
+      group.add(tg);
+      refs.trees.push(tg);
+    }
+
+    // batu tajam (obelisk) di padang
+    var obeliskMat = F.mat(0x2a2140, { roughness: 0.9, flatShading: true });
+    var obDefs = [[-2.6, 1.8, 0.5], [2.8, 1.2, 0.42], [-1.8, 3.4, 0.38], [3.6, -1.6, 0.55]];
+    for (var oi = 0; oi < obDefs.length; oi++) {
+      var od = obDefs[oi];
+      var ob = F.mesh(group, new THREE.ConeGeometry(od[2], 1.7 + od[2] * 2, 5), obeliskMat, od[0], (1.7 + od[2] * 2) / 2, od[1]);
+      ob.rotation.y = oi * 0.8;
+    }
+
+    // zarah ungu terapung
+    var orbPos = new Float32Array(26 * 3);
+    var orbRnd = F.rng(31337);
+    for (var op = 0; op < 26; op++) {
+      orbPos[op * 3] = orbRnd() * 14 - 7;
+      orbPos[op * 3 + 1] = 0.4 + orbRnd() * 3.2;
+      orbPos[op * 3 + 2] = orbRnd() * 10 - 6;
+    }
+    var orbGeo = new THREE.BufferGeometry();
+    orbGeo.setAttribute("position", new THREE.BufferAttribute(orbPos, 3));
+    refs.orbMat = new THREE.PointsMaterial({ color: F.C(0xb579ff), size: 0.12, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+    refs.orbs = new THREE.Points(orbGeo, refs.orbMat);
+    group.add(refs.orbs);
+
+    // lampu ungu malap
+    var voidLight = new THREE.PointLight(F.C(0x9a6ad8), 0.5, 14, 2);
+    voidLight.position.set(0, 3.2, 1.0);
+    group.add(voidLight);
+    refs.voidLight = voidLight;
+
+    return refs;
+  };
+
+  // =====================================================================
   // WORKSHOP
   // =====================================================================
   F.buildWorkshop = function () {

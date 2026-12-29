@@ -55,6 +55,8 @@
         window.__filmStarted = true;
         window.filmInit();
       }
+      // fully hide after fade so layout checks never see the opaque screen
+      setTimeout(function () { loaderEl.classList.add("gone"); }, 700);
     }
   }
 

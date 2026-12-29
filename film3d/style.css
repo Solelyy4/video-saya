@@ -26,6 +26,7 @@ html, body {
 #loader .loader-title { font-size: 54px; font-weight: 800; letter-spacing: 2px; }
 #loader .loader-sub { font-size: 22px; color: #9fe8ff; }
 #loader.done { opacity: 0; pointer-events: none; }
+#loader.gone { visibility: hidden; }
 
 /* ---------- HUD ---------- */
 .hud {

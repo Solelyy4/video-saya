@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var F = window.F3D, S = window.STORY3D;
-  var CH = { scenes: [], zx: { village: 0, workshop: 100, forest: 200, cave: 300 } };
+  var CH = { scenes: [], zx: { village: 0, workshop: 100, forest: 200, cave: 300, void: 400 } };
   window.CHOREO3D = CH;
   var PI = Math.PI;
 
