@@ -1,0 +1,49 @@
+name: Mint 3D
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "film3d/mint_list.txt"
+      - ".github/workflows/mint3d.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download models
+        run: |
+          set -e
+          BASE="https://raw.githubusercontent.com/mintdotgg/free-low-poly-models/main/glb"
+          mkdir -p out
+          while read -r b; do
+            [ -n "$b" ] || continue
+            if [ -s "film3d/models/$b" ]; then
+              cp "film3d/models/$b" "out/$b"
+            elif curl -sL --fail -o "out/$b" "$BASE/$b"; then
+              echo "ok $b"
+            else
+              echo "FAIL $b"
+            fi
+          done < film3d/mint_list.txt
+          echo "downloaded: $(ls out | wc -l) / $(wc -l < film3d/mint_list.txt)"
+
+      - name: Zip
+        run: |
+          set -e
+          cd out && zip -q ../mint3d.zip *.glb && cd ..
+          ls -lh mint3d.zip
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mint3d
+          if-no-files-found: error
+          path: mint3d.zip
