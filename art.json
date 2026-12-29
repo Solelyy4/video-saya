@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 18132801081,
+      "node_id": "MDg6QXJ0aWZhY3QxODEzMjgwMTA4MQ==",
+      "name": "prep3d",
+      "size_in_bytes": 31072,
+      "url": "https://api.github.com/repos/Solelyy4/video-saya/actions/artifacts/18132801081",
+      "archive_download_url": "https://api.github.com/repos/Solelyy4/video-saya/actions/artifacts/18132801081/zip",
+      "expired": false,
+      "digest": "sha256:22bfaed86c8c9823119aaab366c59e8d11dd366df3cee5d4390a2d5bcd0288ea",
+      "created_at": "2026-12-29T09:29:30Z",
+      "updated_at": "2026-12-29T09:29:30Z",
+      "expires_at": "2027-03-29T09:28:50Z",
+      "workflow_run": {
+        "id": 52491349188,
+        "repository_id": 1515232797,
+        "head_repository_id": 1515232797,
+        "head_branch": "main",
+        "head_sha": "607d0229f6bda186769dcea0e86ee531d6228df2"
+      }
+    }
+  ]
+}
